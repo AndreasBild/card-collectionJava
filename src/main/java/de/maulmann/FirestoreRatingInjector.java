@@ -1,5 +1,6 @@
 package de.maulmann;
 
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.google.cloud.firestore.Firestore;
 import com.google.cloud.firestore.QueryDocumentSnapshot;
 import com.google.cloud.firestore.QuerySnapshot;
@@ -13,7 +14,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.ExecutionException;
@@ -194,7 +194,8 @@ public class FirestoreRatingInjector {
                     Element productScript = templateScript;
                     if (productScript == null) {
                         for (Element script : doc.select("script[type=application/ld+json]")) {
-                            if (script.html().contains("\"@type\": \"Product\"")) {
+                            // Parsed, not text-matched: independent of the generator's whitespace/layout.
+                            if (JsonLd.isProduct(script.html())) {
                                 productScript = script;
                                 break;
                             }
@@ -202,18 +203,10 @@ public class FirestoreRatingInjector {
                     }
 
                     if (productScript != null) {
-                        String jsonContent = productScript.html();
-                        int lastBraceIndex = jsonContent.lastIndexOf("}");
-                        if (lastBraceIndex != -1 && !jsonContent.contains("\"aggregateRating\"")) {
-                            String ratingInjection = String.format(Locale.US,
-                                    ",\n  \"aggregateRating\": {\n" +
-                                            "    \"@type\": \"AggregateRating\",\n" +
-                                            "    \"ratingValue\": %.1f,\n" +
-                                            "    \"reviewCount\": %d\n" +
-                                            "  }\n", averageRating, ratingCount);
-
-                            jsonContent = jsonContent.substring(0, lastBraceIndex) + ratingInjection + "}";
-                            productScript.text(jsonContent);
+                        ObjectNode product = JsonLd.parseObject(productScript.html());
+                        if (product != null && !product.has("aggregateRating")) {
+                            product.set("aggregateRating", JsonLd.aggregateRating(averageRating, ratingCount));
+                            productScript.text("\n" + JsonLd.toJson(product) + "\n");
                             productScript.attr("type", "application/ld+json");
                             productScript.removeAttr("id");
                             modified = true;
