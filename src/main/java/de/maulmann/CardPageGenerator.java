@@ -10,13 +10,10 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
@@ -31,14 +28,12 @@ import org.slf4j.LoggerFactory;
 public class CardPageGenerator {
 
     private static final String BASE_FOLDER = "output/cards";
-    private static final String RELATIVE_IMAGES_PATH = "../../images";
     private static final String BASE_URL = CardUtils.BASE_URL;
     private static final Logger log = LoggerFactory.getLogger(CardPageGenerator.class);
     public static final String ROOT = "../../";
 
     private static final List<String> duplicateLog = Collections.synchronizedList(new ArrayList<>());
     private static final TriviaManager triviaManager = TriviaManager.getInstance();
-    private static final FirebaseConfigManager firebaseConfigManager = new FirebaseConfigManager();
     private static TimestampTracker timestampTracker;
 
 
@@ -293,183 +288,8 @@ public class CardPageGenerator {
     }
 
     private static void createSubPage(CardData c, Path path, CardData prev, CardData next, CardIndex cardIndex, String overviewPage, Set<String> rareCardIds) {
-        String h1Title = generateH1(c);
-        String browserTitle = generateBrowserTitle(c, overviewPage);
-        String metaDesc = generateMetaDescription(c);
-
-        String seasonImgFolder = RELATIVE_IMAGES_PATH + "/" + c.seasonFolder;
-        String imageBaseName = c.getRawImageBase();
-        String resolvedImageBase = resolveDiskImageBase(c.seasonFolder, imageBaseName, c);
-
-        String frontImgPath = seasonImgFolder + "/" + resolvedImageBase + "-front.avif";
-        String backImgPath = seasonImgFolder + "/" + resolvedImageBase + "-back.avif";
-
-        Map<String, Object> data = new HashMap<>();
-        data.put("cardId", c.stableId);
-
-        CardSchemaGenerator.CachedRatingData cachedRating = CardSchemaGenerator.getCachedRating(c);
-        data.put("initialRatingCount", cachedRating.ratingCount());
-        data.put("initialRatingAverage", String.format(Locale.US, "%.1f", cachedRating.average()));
-        data.put("initialRatingPercentage", (int) Math.round(cachedRating.percentage()));
-
-        var faqItems = CardSchemaGenerator.computeFaqItems(c);
-        String faqHtml = CardSchemaGenerator.generateFaqHtml(faqItems);
-        String frontImgUrl = BASE_URL + "/images/" + c.seasonFolder + "/" + resolvedImageBase + "-front.avif";
-        boolean isLandscape = isImageLandscape(c.seasonFolder, resolvedImageBase, "front");
-        int ogWidth = isLandscape ? 1680 : 1200;
-        int ogHeight = isLandscape ? 1200 : 1680;
-        String frontAlt = generateAltText(c, "front");
-
-        data.put("headHtml", SharedTemplates.getHead(browserTitle, metaDesc, ROOT, c.fullRelativePath, frontImgUrl, "", ogWidth, ogHeight, frontAlt));
-        data.put("jsonLd", CardSchemaGenerator.generateJsonLd(c, metaDesc, h1Title, overviewPage, resolvedImageBase, faqItems));
-        String collectionName = "Collection";
-        String activeNav = "collection";
-        if ("Flawless.html".equals(overviewPage)) {
-            collectionName = "Flawless";
-            activeNav = "flawless";
-        } else if ("Baseball.html".equals(overviewPage)) {
-            collectionName = "Baseball";
-            activeNav = "baseball";
-        } else if ("Panini.html".equals(overviewPage)) {
-            collectionName = "Panini";
-            activeNav = "panini";
-        } else if ("Wantlist.html".equals(overviewPage)) {
-            collectionName = "Wantlist";
-            activeNav = "wantlist";
-        }
-
-        data.put("topNavHtml", SharedTemplates.getTopNav(ROOT, activeNav));
-
-        List<Map<String, String>> breadcrumbItems = new ArrayList<>();
-        breadcrumbItems.add(Map.of("name", "Home", "link", ROOT + "index.html"));
-        breadcrumbItems.add(Map.of("name", collectionName, "link", ROOT + overviewPage));
-        breadcrumbItems.add(Map.of("name", c.get("Season"), "link", ROOT + overviewPage + "#" + c.seasonFolder.toLowerCase()));
-        breadcrumbItems.add(Map.of("name", h1Title, "link", ""));
-        data.put("breadcrumbHtml", SharedTemplates.getBreadcrumb(breadcrumbItems));
-
-        data.put("footerHtml", SharedTemplates.getFooter(ROOT));
-
-        data.put("overviewPage", overviewPage);
-        data.put("prevLink", prev != null ? "../" + prev.seasonFolder + "/" + prev.filename : null);
-        data.put("nextLink", next != null ? "../" + next.seasonFolder + "/" + next.filename : null);
-
-        data.put("h1Title", h1Title);
-        data.put("h1Html", generateH1Html(c));
-        data.put("aiSnapshotText", generateAiSnapshotText(c));
-
-        data.put("frontImgPath", frontImgPath);
-        data.put("backImgPath", backImgPath);
-        data.put("frontAlt", generateAltText(c, "front"));
-        data.put("backAlt", generateAltText(c, "back"));
-        data.put("frontImgTitle", getPrimaryPlayer(c) + " Private Collection - Front scan: " + formatMulti(c.get("Player")) + " " + c.get("Season") + " " + c.get("Brand") + " " + c.get("Variant"));
-        data.put("backImgTitle", getPrimaryPlayer(c) + " Private Collection - Back scan: " + formatMulti(c.get("Player")) + " " + c.get("Season") + " " + c.get("Brand") + " " + c.get("Variant"));
-
-        data.put("player", isValid(c.get("Player")) ? formatMulti(c.get("Player")) : "-");
-        data.put("season", isValid(c.get("Season")) ? c.get("Season") : "-");
-        data.put("team", isValid(c.get("Team")) ? formatMulti(c.get("Team")) : "-");
-        data.put("company", isValid(c.get("Company")) ? c.get("Company") : "-");
-        data.put("brand", isValid(c.get("Brand")) ? c.get("Brand") : "-");
-        data.put("theme", isValid(c.get("Theme")) ? c.get("Theme") : "-");
-        data.put("variant", isValid(c.get("Variant")) ? c.get("Variant") : "-");
-        data.put("number", isValid(c.get("Number")) ? c.get("Number") : "-");
-        data.put("rookie", c.has("Rookie") ? c.get("Rookie") : "-");
-        data.put("memorabilia", c.has("Memorabilia") ? c.get("Memorabilia") : "-");
-        data.put("autograph", c.has("Autograph") ? c.get("Autograph") : "-");
-
-        String combined = c.get("Serial/Print Run");
-        String serialDisplay = "—";
-        if (isValid(combined)) {
-            serialDisplay = combined;
-        } else if (c.has("Serial") || c.has("Print Run")) {
-            serialDisplay = (c.has("Serial") ? c.get("Serial") : "—") + " / " + (c.has("Print Run") ? c.get("Print Run") : "—");
-        }
-        data.put("serialDisplay", serialDisplay);
-        data.put("packOdds", isValid(c.get("Pack Odds")) ? c.get("Pack Odds") : (isValid(c.get("Ratio")) ? c.get("Ratio") : "—"));
-
-        String grading = c.get("Grading Co.") + " " + c.get("Grade");
-        data.put("grading", (grading.trim().length() > 1 && !grading.trim().equals("null null")) ? grading : "");
-
-        data.put("hobbyTrivia", triviaManager.getTrivia("hobbyTrivia", c.attributes));
-        data.put("techTrivia", triviaManager.getTrivia("techTrivia", c.attributes));
-        data.put("playerHighlights", getSeasonHighlights(c, overviewPage));
-        data.put("eraContext", getEraContext(c, overviewPage));
-        String primaryP = CardMetadataRenderer.getPrimaryPlayerName(c.get("Player"));
-        boolean isBaseball = "Baseball.html".equals(overviewPage) || CardMetadataRenderer.isBaseballPlayer(primaryP);
-        data.put("eraTitle", isBaseball ? "&#x26BE; MLB Era & Pop Culture" : "&#x1F3C0; NBA Era & Pop Culture");
-        data.put("cardBackText", "");
-
-        List<Map<String, String>> sameBrandCards = findSameBrandCards(c, cardIndex, 6);
-        Set<String> brandCardIds = sameBrandCards.stream().map(m -> m.get("stableId")).filter(Objects::nonNull).collect(Collectors.toSet());
-        List<Map<String, String>> sameCompanyCards = findSameCompanyCards(c, cardIndex, brandCardIds, 6);
-
-        String sameBrandTitle = isValid(c.get("Season")) ? "More from " + c.get("Season") + " " + c.get("Brand") : "More from " + c.get("Brand");
-        String sameCompanyTitle = isValid(c.get("Season")) ? "More from " + c.get("Season") + " " + c.get("Company") : "More from " + c.get("Company");
-
-        data.put("sameBrandCards", sameBrandCards);
-        data.put("sameBrandTitle", sameBrandTitle);
-        data.put("sameCompanyCards", sameCompanyCards);
-        data.put("sameCompanyTitle", sameCompanyTitle);
-
-        data.put("relatedCards", findRelatedCards(c, cardIndex, 6, rareCardIds));
-        data.put("externalLinks", generateExternalLinks(c));
-
-        data.put("faqHtml", faqHtml);
-        data.put("firebaseConfig", firebaseConfigManager.getConfig());
-
-        String fullCardUrl = BASE_URL + "/cards/" + c.seasonFolder + "/" + c.filename;
-        String fullImageUrl = BASE_URL + "/" + frontImgPath.replace("../../", "");
-        String bbCode = "[url=" + fullCardUrl + "][img]" + fullImageUrl + "[/img][/url]\n[b]" + h1Title + "[/b]";
-        String markdownCode = "[![" + h1Title + "](" + fullImageUrl + ")](" + fullCardUrl + ")";
-
-        data.put("fullCardUrl", fullCardUrl);
-        data.put("fullImageUrl", fullImageUrl);
-        data.put("bbCode", bbCode);
-        data.put("markdownCode", markdownCode);
-        data.put("cardStableId", c.stableId);
-
-        // Collector & Pricing Suite data
-        String sparklineSvg = SvgSparklineGenerator.generateSparkline(c.priceHistory, c.stableId);
-        data.put("sparklineSvg", sparklineSvg);
-        data.put("hasPriceHistory", !c.priceHistory.isEmpty());
-        data.put("priceHistory", c.priceHistory);
-        data.put("estimatedValueFormatted", CardPricingService.formatUsd(c.estimatedValue));
-        data.put("lastSoldPriceFormatted", CardPricingService.formatUsd(c.lastSoldPrice));
-        data.put("purchasePriceFormatted", CardPricingService.formatUsd(c.purchasePrice));
-        data.put("beckettValueFormatted", CardPricingService.formatUsd(c.beckettValue));
-        data.put("hasBeckettValue", c.beckettValue != null && c.beckettValue > 0);
-        data.put("isBeckettEstimated", c.estimatedValue != null && c.beckettValue != null && c.estimatedValue.equals(c.beckettValue) && c.lastSoldPrice == null);
-        data.put("lastSoldDate", c.lastSoldDate != null ? c.lastSoldDate : "");
-
-        Double growthPct = CardPricingService.calculateGrowthPct(c);
-        if (growthPct != null) {
-            data.put("growthPctFormatted", String.format(Locale.US, "%s%.1f%%", growthPct >= 0 ? "+" : "", growthPct));
-            data.put("isGrowthPositive", growthPct >= 0);
-        } else {
-            data.put("growthPctFormatted", "");
-            data.put("isGrowthPositive", true);
-        }
-        data.put("hasPricing", (c.estimatedValue != null && c.estimatedValue > 0)
-                || (c.lastSoldPrice != null && c.lastSoldPrice > 0)
-                || (c.purchasePrice != null && c.purchasePrice > 0)
-                || (c.beckettValue != null && c.beckettValue > 0)
-                || (c.priceHistory != null && !c.priceHistory.isEmpty()));
-
-        data.put("point130Url", MarketPriceFetcher.build130PointUrl(c));
-        data.put("ebaySoldUrl", MarketPriceFetcher.buildEbaySoldUrl(c));
-        data.put("psaAprUrl", MarketPriceFetcher.buildPsaAprUrl(c));
-        data.put("fanaticsUrl", MarketPriceFetcher.buildFanaticsCollectUrl(c));
-
-        data.put("certNumber", c.certNumber != null ? c.certNumber : "");
-        data.put("verificationUrl", c.getVerificationUrl() != null ? c.getVerificationUrl() : "");
-        data.put("popTotal", c.popTotal != null ? String.valueOf(c.popTotal) : "");
-        data.put("popHigher", c.popHigher != null ? String.valueOf(c.popHigher) : "");
-        data.put("hasPopReport", c.popTotal != null || c.popHigher != null || (c.certNumber != null && !c.certNumber.isBlank()) || c.isGraded());
-
-
-        data.put("isJerseyNumber", c.isJerseyNumberMatch());
-        data.put("isOneOfOne", c.isOneOfOne());
-        data.put("isBookendSerial", c.isBookendSerial());
-        data.put("isRefractorOrFoil", c.isRefractorOrFoil());
+        Map<String, Object> data = CardPageModel.build(c, prev, next, cardIndex, overviewPage, rareCardIds);
+        String fullCardUrl = CardPageModel.fullCardUrl(c);
 
         try {
             Template template = fmConfig.getTemplate("card-detail.ftlh");
