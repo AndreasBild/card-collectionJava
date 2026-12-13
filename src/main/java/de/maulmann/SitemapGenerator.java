@@ -1,5 +1,6 @@
 package de.maulmann;
 
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
 import java.io.File;
@@ -542,22 +543,17 @@ public class SitemapGenerator {
             bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
             bcItems.add(Map.of("name", "Sitemap", "link", BASE_URL + "/sitemap.html"));
 
-            String jsonLd = "<script type=\"application/ld+json\">\n" +
-                    "{\n" +
-                    "  \"@context\": \"https://schema.org\",\n" +
-                    "  \"@graph\": [\n" +
-                    "    " + SharedTemplates.getBreadcrumbJsonLd(bcItems, BASE_URL + "/sitemap.html#breadcrumb") + ",\n" +
-                    "    {\n" +
-                    "      \"@type\": \"WebPage\",\n" +
-                    "      \"@id\": \"" + BASE_URL + "/sitemap.html\",\n" +
-                    "      \"url\": \"" + BASE_URL + "/sitemap.html\",\n" +
-                    "      \"name\": \"" + title + "\",\n" +
-                    "      \"description\": \"" + description + "\",\n" +
-                    "      \"publisher\": { \"@type\": \"Person\", \"name\": \"Mauli Maulmann\" }\n" +
-                    "    }\n" +
-                    "  ]\n" +
-                    "}\n" +
-                    "</script>";
+            ObjectNode sitemapPage = JsonLd.object();
+            sitemapPage.put("@type", "WebPage");
+            sitemapPage.put("@id", BASE_URL + "/sitemap.html");
+            sitemapPage.put("url", BASE_URL + "/sitemap.html");
+            sitemapPage.put("name", title);
+            sitemapPage.put("description", description);
+            sitemapPage.set("publisher", JsonLd.person("Mauli Maulmann", null));
+
+            String jsonLd = JsonLd.scriptBlock(
+                    JsonLd.LD_JSON_OPEN,
+                    JsonLd.graph(JsonLd.breadcrumb(bcItems, BASE_URL + "/sitemap.html#breadcrumb"), sitemapPage));
 
             data.put("headHtml", headHtml);
             data.put("jsonLd", jsonLd);

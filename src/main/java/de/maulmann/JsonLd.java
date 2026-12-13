@@ -84,7 +84,64 @@ final class JsonLd {
 
     /** {@code openingTag} + JSON + closing tag, each on its own line, ready to drop into a template. */
     static String script(String openingTag, JsonNode node) {
-        return openingTag + "\n" + toJson(node) + "\n</script>\n";
+        return scriptBlock(openingTag, node) + "\n";
+    }
+
+    /** Same as {@link #script} but without a trailing newline (for templates that supply their own). */
+    static String scriptBlock(String openingTag, JsonNode node) {
+        return openingTag + "\n" + toJson(node) + "\n</script>";
+    }
+
+    /** A Schema.org {@code @graph} document wrapping the given nodes. */
+    static ObjectNode graph(JsonNode... nodes) {
+        ObjectNode doc = object();
+        doc.put("@context", "https://schema.org");
+        ArrayNode graph = doc.putArray("@graph");
+        for (JsonNode node : nodes) {
+            graph.add(node);
+        }
+        return doc;
+    }
+
+    /** Schema.org {@code ItemList}; add {@code itemListElement} entries with {@link #addListItem}. */
+    static ObjectNode itemList(String name, int numberOfItems) {
+        ObjectNode list = object();
+        list.put("@type", "ItemList");
+        list.put("name", s(name));
+        list.put("numberOfItems", numberOfItems);
+        return list;
+    }
+
+    /** Appends a {@code ListItem} (1-based position) to an {@code itemListElement} array. */
+    static void addListItem(ArrayNode elements, int position, String name, String url) {
+        ObjectNode item = elements.addObject();
+        item.put("@type", "ListItem");
+        item.put("position", position);
+        item.put("name", s(name));
+        item.put("url", s(url));
+    }
+
+    /** Schema.org {@code Person}; {@code url} is omitted when null. */
+    static ObjectNode person(String name, String url) {
+        ObjectNode person = object();
+        person.put("@type", "Person");
+        person.put("name", s(name));
+        if (url != null) {
+            person.put("url", url);
+        }
+        return person;
+    }
+
+    /** Parses any JSON value; returns {@code null} if the text is blank or not valid JSON. */
+    static JsonNode parse(String json) {
+        if (json == null || json.isBlank()) {
+            return null;
+        }
+        try {
+            return MAPPER.readTree(json);
+        } catch (JsonProcessingException e) {
+            return null;
+        }
     }
 
     /** Parses a JSON object; returns {@code null} if the text is not a JSON object. */

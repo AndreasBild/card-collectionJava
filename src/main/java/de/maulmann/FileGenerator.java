@@ -1,5 +1,7 @@
 package de.maulmann;
 
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import freemarker.template.Template;
 import java.io.IOException;
 import java.io.StringWriter;
@@ -74,44 +76,27 @@ public class FileGenerator {
                     .limit(10)
                     .toList();
 
-            StringBuilder itemListSb = new StringBuilder();
-            itemListSb.append("{\n");
-            itemListSb.append("        \"@type\": \"ItemList\",\n");
-            itemListSb.append("        \"name\": \"Juwan Howard Trading Card Collection\",\n");
-            itemListSb.append("        \"numberOfItems\": ").append(jsonCards.size()).append(",\n");
-            itemListSb.append("        \"itemListElement\": [\n");
-
+            ObjectNode itemList = JsonLd.itemList("Juwan Howard Trading Card Collection", jsonCards.size());
+            ArrayNode itemElements = itemList.putArray("itemListElement");
             for (int i = 0; i < masterpieceCards.size(); i++) {
                 CardJson c = masterpieceCards.get(i);
                 CardData cd = CardPageGenerator.computeCardData(c);
                 String cardTitle = CardData.cleanPlayerName(c.player()) + " " + (c.season() != null ? c.season() : "") + " " + (c.brand() != null ? c.brand() : "") + " " + (c.variant() != null ? c.variant() : "") + " #" + (c.cardNumber() != null ? c.cardNumber() : "");
                 String cardUrl = BASE_URL + "/" + cd.fullRelativePath.replace("../../", "");
-                itemListSb.append("          {\n");
-                itemListSb.append("            \"@type\": \"ListItem\",\n");
-                itemListSb.append("            \"position\": ").append(i + 1).append(",\n");
-                itemListSb.append("            \"name\": \"").append(CardUtils.escapeJson(cardTitle.trim())).append("\",\n");
-                itemListSb.append("            \"url\": \"").append(CardUtils.escapeJson(cardUrl)).append("\"\n");
-                itemListSb.append("          }").append(i < masterpieceCards.size() - 1 ? "," : "").append("\n");
+                JsonLd.addListItem(itemElements, i + 1, cardTitle.trim(), cardUrl);
             }
-            itemListSb.append("        ]\n");
-            itemListSb.append("      }");
 
-            String jsonLd = "<script type=\"application/ld+json\">\n" +
-                    "{\n" +
-                    "  \"@context\": \"https://schema.org\",\n" +
-                    "  \"@graph\": [\n" +
-                    "    " + SharedTemplates.getBreadcrumbJsonLd(bcItems, BASE_URL + "/Juwan-Howard-Collection.html#breadcrumb") + ",\n" +
-                    "    {\n" +
-                    "      \"@type\": \"CollectionPage\",\n" +
-                    "      \"@id\": \"" + BASE_URL + "/Juwan-Howard-Collection.html\",\n" +
-                    "      \"name\": \"Juwan Howard Private Collection\",\n" +
-                    "      \"description\": \"A massive private collection featuring 1,000+ unique cards, including 1/1 Masterpieces, PMGs, Rubies, and rare 90s basketball inserts.\",\n" +
-                    "      \"publisher\": { \"@type\": \"Person\", \"name\": \"Mauli Maulmann\" },\n" +
-                    "      \"mainEntity\": " + itemListSb + "\n" +
-                    "    }\n" +
-                    "  ]\n" +
-                    "}\n" +
-                    "</script>";
+            ObjectNode collectionPage = JsonLd.object();
+            collectionPage.put("@type", "CollectionPage");
+            collectionPage.put("@id", BASE_URL + "/Juwan-Howard-Collection.html");
+            collectionPage.put("name", "Juwan Howard Private Collection");
+            collectionPage.put("description", "A massive private collection featuring 1,000+ unique cards, including 1/1 Masterpieces, PMGs, Rubies, and rare 90s basketball inserts.");
+            collectionPage.set("publisher", JsonLd.person("Mauli Maulmann", null));
+            collectionPage.set("mainEntity", itemList);
+
+            String jsonLd = JsonLd.scriptBlock(
+                    JsonLd.LD_JSON_OPEN,
+                    JsonLd.graph(JsonLd.breadcrumb(bcItems, BASE_URL + "/Juwan-Howard-Collection.html#breadcrumb"), collectionPage));
             data.put("jsonLd", jsonLd);
             data.put("stats", computeCollectionStats(jsonCards));
             List<Map<String, String>> seasons = new ArrayList<>();

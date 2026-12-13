@@ -80,6 +80,69 @@ class JsonLdTest {
     }
 
     @Test
+    @DisplayName("graph wraps nodes under @context/@graph and keeps their order")
+    void graphKeepsOrder() throws Exception {
+        ObjectNode a = JsonLd.object();
+        a.put("@type", "A");
+        ObjectNode b = JsonLd.object();
+        b.put("@type", "B");
+
+        JsonNode doc = READER.readTree(JsonLd.toJson(JsonLd.graph(a, b)));
+
+        assertEquals("https://schema.org", doc.get("@context").asText());
+        assertEquals(2, doc.get("@graph").size());
+        assertEquals("A", doc.get("@graph").get(0).get("@type").asText());
+        assertEquals("B", doc.get("@graph").get(1).get("@type").asText());
+    }
+
+    @Test
+    @DisplayName("itemList numbers entries from 1 and an empty list still reports numberOfItems")
+    void itemList() throws Exception {
+        ObjectNode list = JsonLd.itemList("Cards List", 2);
+        JsonLd.addListItem(list.putArray("itemListElement"), 1, "First", "https://x/1");
+        JsonLd.addListItem(list.withArray("itemListElement"), 2, "Second", "https://x/2");
+
+        JsonNode parsed = READER.readTree(JsonLd.toJson(list));
+        assertEquals("ItemList", parsed.get("@type").asText());
+        assertEquals(2, parsed.get("numberOfItems").asInt());
+        assertEquals(2, parsed.get("itemListElement").get(1).get("position").asInt());
+        assertEquals("https://x/2", parsed.get("itemListElement").get(1).get("url").asText());
+
+        JsonNode empty = READER.readTree(JsonLd.toJson(JsonLd.itemList("Empty", 0)));
+        assertEquals(0, empty.get("numberOfItems").asInt());
+        assertFalse(empty.has("itemListElement"));
+    }
+
+    @Test
+    @DisplayName("person omits url when null and never emits a null name")
+    void person() throws Exception {
+        JsonNode p = READER.readTree(JsonLd.toJson(JsonLd.person("Mauli", null)));
+        assertEquals("Person", p.get("@type").asText());
+        assertFalse(p.has("url"));
+        assertEquals("", READER.readTree(JsonLd.toJson(JsonLd.person(null, "https://x"))).get("name").asText());
+    }
+
+    @Test
+    @DisplayName("parse tolerates blank and malformed input and returns null instead of throwing")
+    void parseIsLenient() {
+        assertNull(JsonLd.parse(null));
+        assertNull(JsonLd.parse("   "));
+        assertNull(JsonLd.parse("{\"a\": "));
+        assertNotNull(JsonLd.parse("{\"@type\":\"FAQPage\"}"));
+    }
+
+    @Test
+    @DisplayName("an embedded, parsed FAQ node can never inject markup into the page JSON-LD")
+    void embeddedParsedNodeIsEscaped() {
+        JsonNode faq = JsonLd.parse("{\"@type\":\"FAQPage\",\"name\":\"</script><b>x</b>\"}");
+        String html = JsonLd.scriptBlock(JsonLd.LD_JSON_OPEN, JsonLd.graph(faq));
+        String body = html.substring(JsonLd.LD_JSON_OPEN.length(), html.lastIndexOf("</script>"));
+        assertFalse(body.contains("<"), body);
+        assertTrue(html.endsWith("</script>"));
+        assertFalse(html.endsWith("\n"), "scriptBlock supplies no trailing newline");
+    }
+
+    @Test
     @DisplayName("isProduct and parseObject read the parsed @type, not the text layout")
     void productDetectionIsLayoutIndependent() {
         assertTrue(JsonLd.isProduct("{\"@type\":\"Product\"}"));

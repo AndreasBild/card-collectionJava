@@ -1,7 +1,6 @@
 package de.maulmann;
 
 import static de.maulmann.CardUtils.escapeHtml;
-import static de.maulmann.CardUtils.escapeJson;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -217,40 +216,6 @@ public class SharedTemplates {
             }
         }
         return template.replace("{{ITEMS}}", sb.toString().trim());
-    }
-
-    public static String getBreadcrumbJsonLd(List<Map<String, String>> items) {
-        return getBreadcrumbJsonLd(items, null);
-    }
-
-    public static String getBreadcrumbJsonLd(List<Map<String, String>> items, String id) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("    {\n");
-        sb.append("      \"@type\": \"BreadcrumbList\",\n");
-        if (id != null && !id.isEmpty()) {
-            sb.append("      \"@id\": \"").append(escapeJson(id)).append("\",\n");
-        }
-        sb.append("      \"name\": \"Breadcrumbs\",\n");
-        sb.append("      \"itemListElement\": [\n");
-
-        for (int i = 0; i < items.size(); i++) {
-            Map<String, String> item = items.get(i);
-            String rawName = item.get("name");
-            String name = escapeJson(rawName);
-            String link = item.get("link");
-
-            sb.append("        { \"@type\": \"ListItem\", \"position\": ").append(i + 1).append(", \"name\": \"").append(name).append("\"");
-            if (link != null && !link.isEmpty()) {
-                sb.append(", \"item\": \"").append(escapeJson(link)).append("\"");
-            }
-            sb.append(" }");
-            if (i < items.size() - 1) sb.append(",");
-            sb.append("\n");
-        }
-
-        sb.append("      ]\n");
-        sb.append("    }");
-        return sb.toString();
     }
 
     public static String getTopNav(String root, String activePage) {
