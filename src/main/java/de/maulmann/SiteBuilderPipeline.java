@@ -6,9 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
@@ -18,7 +16,6 @@ import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-import java.util.stream.Gatherers;
 import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,44 +23,23 @@ import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProviderChain;
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.ProfileCredentialsProvider;
-import software.amazon.awssdk.core.async.AsyncRequestBody;
 import software.amazon.awssdk.http.nio.netty.NettyNioAsyncHttpClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.cloudfront.CloudFrontClient;
 import software.amazon.awssdk.services.cloudfront.model.CreateInvalidationRequest;
 import software.amazon.awssdk.services.cloudfront.model.InvalidationBatch;
 import software.amazon.awssdk.services.s3.S3AsyncClient;
-import software.amazon.awssdk.services.s3.model.Delete;
-import software.amazon.awssdk.services.s3.model.DeleteObjectsRequest;
-import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
-import software.amazon.awssdk.services.s3.model.ListObjectsV2Response;
-import software.amazon.awssdk.services.s3.model.ObjectIdentifier;
-import software.amazon.awssdk.services.s3.model.PutObjectRequest;
-import software.amazon.awssdk.services.s3.model.S3Object;
-import software.amazon.awssdk.services.s3.model.StorageClass;
 
 public class SiteBuilderPipeline {
 
     private static final String OUTPUT_DIR = "output";
     private static final String IMAGES_DIR = "output/images";
-    private static final String BUCKET_NAME = "maulmann.de";
     private static final Region REGION = Region.EU_CENTRAL_1;
 
     // --- CLOUDFRONT CONFIG ---
     private static final String CLOUDFRONT_DIST_ID = "E2R4RQKEX6C6Y6";
 
-    // --- CACHE CONTROL CONSTANTS ---
-    private static final String CACHE_LONG = "public, max-age=31536000, immutable";
-    private static final String CACHE_SHORT = "max-age=0, must-revalidate";
     private static final Logger log = LoggerFactory.getLogger(SiteBuilderPipeline.class);
-
-    // --- BEST-PRACTICE SECURITY HEADERS ---
-    private static final Map<String, String> SECURITY_METADATA = Map.of(
-            "x-content-type-options", "nosniff",
-            "x-frame-options", "SAMEORIGIN",
-            "referrer-policy", "strict-origin-when-cross-origin",
-            "strict-transport-security", "max-age=63072000; includeSubDomains; preload"
-    );
 
     public static class DeploymentMetrics {
         public long phase1_2Ms = 0;
@@ -171,7 +147,7 @@ public class SiteBuilderPipeline {
                     // --- PHASE 4.5: Clean up Orphaned Files on S3 ---
                     log.info("\n[PHASE 4.5] Sweeping S3 for ghost files...");
                     long p45Start = System.currentTimeMillis();
-                    cleanOrphanedS3Files(s3AsyncClient, metrics);
+                    S3Uploader.cleanOrphanedS3Files(s3AsyncClient, metrics);
                     metrics.phase45Ms = System.currentTimeMillis() - p45Start;
 
                     // --- PHASE 5: Compress & Upload Sitemap GZ ---
@@ -244,9 +220,9 @@ public class SiteBuilderPipeline {
 
                     executor.submit(() -> {
                         try {
-                            WebAssetSpec spec = resolveWebAsset(fileName);
+                            WebAssetSpec spec = WebAssetUploader.resolveWebAsset(fileName);
                             if (spec != null) {
-                                uploadWebAsset(s3Client, file, s3Key, spec, metrics, tracker, currentHash);
+                                WebAssetUploader.uploadWebAsset(s3Client, file, s3Key, spec, metrics, tracker, currentHash);
                             }
                         } catch (Exception e) {
                             if (!isSdkClientException(e)) {
@@ -264,34 +240,6 @@ public class SiteBuilderPipeline {
         }
     }
 
-    public static Set<String> fetchExistingS3Keys(S3AsyncClient s3Client, String prefix) {
-        Set<String> keys = new HashSet<>();
-        if (s3Client == null) return keys;
-        try {
-            String continuationToken = null;
-            boolean isDone = false;
-            while (!isDone) {
-                ListObjectsV2Request.Builder reqBuilder = ListObjectsV2Request.builder()
-                        .bucket(BUCKET_NAME)
-                        .prefix(prefix);
-                if (continuationToken != null) {
-                    reqBuilder.continuationToken(continuationToken);
-                }
-                ListObjectsV2Response res = s3Client.listObjectsV2(reqBuilder.build()).join();
-                for (S3Object obj : res.contents()) {
-                    keys.add(obj.key());
-                }
-                if (res.nextContinuationToken() == null) {
-                    isDone = true;
-                } else {
-                    continuationToken = res.nextContinuationToken();
-                }
-            }
-        } catch (Exception e) {
-            log.warn("Could not fetch existing S3 keys for prefix {}: {}", prefix, e.getMessage());
-        }
-        return keys;
-    }
 
     private static void processAndUploadImages(S3AsyncClient s3Client, FileTracker tracker, DeploymentMetrics metrics) throws Exception {
         processAndUploadImages(s3Client, tracker, metrics, false, false);
@@ -311,8 +259,8 @@ public class SiteBuilderPipeline {
 
         Set<String> existingRemoteKeys = null;
         if (reconcile && s3Client != null) {
-            log.info("-> [Reconciliation] Auditing remote S3 images in bucket '{}'...", BUCKET_NAME);
-            existingRemoteKeys = fetchExistingS3Keys(s3Client, "images/");
+            log.info("-> [Reconciliation] Auditing remote S3 images in bucket '{}'...", S3Uploader.BUCKET_NAME);
+            existingRemoteKeys = S3Uploader.fetchExistingS3Keys(s3Client, "images/");
             log.info("-> [Reconciliation] Found {} existing image objects in S3.", existingRemoteKeys.size());
         }
 
@@ -322,7 +270,7 @@ public class SiteBuilderPipeline {
             try (Stream<Path> paths = Files.walk(imagesDir)) {
                 paths.filter(Files::isRegularFile).forEach(file -> {
                     String fileName = file.getFileName().toString().toLowerCase();
-                    String contentType = determineImageContentType(fileName);
+                    String contentType = WebAssetUploader.determineImageContentType(fileName);
 
                     if (contentType != null) {
                         String s3Key = outputDir.relativize(file).toString().replace("\\", "/");
@@ -342,7 +290,7 @@ public class SiteBuilderPipeline {
                         executor.submit(() -> {
                             try {
                                 metrics.imageBytes.addAndGet(Files.size(file));
-                                uploadRawFile(s3Client, file, s3Key, contentType, CACHE_LONG, uploadCount, tracker, currentHash);
+                                S3Uploader.uploadRawFile(s3Client, file, s3Key, contentType, WebAssetUploader.CACHE_LONG, uploadCount, tracker, currentHash);
                             } catch (Exception e) {
                                 log.error("Failed to process upload for image {}: {}", fileName, e.getMessage());
                             }
@@ -358,74 +306,6 @@ public class SiteBuilderPipeline {
         }
     }
 
-    private static void cleanOrphanedS3Files(S3AsyncClient s3Client, DeploymentMetrics metrics) {
-        try {
-            Path localOutputDir = Paths.get(OUTPUT_DIR);
-            List<ObjectIdentifier> objectsToDelete = new ArrayList<>();
-
-            log.info("-> Scanning S3 bucket for pagination...");
-
-            boolean isDone = false;
-            String continuationToken = null;
-            int totalS3FilesScanned = 0;
-
-            while (!isDone) {
-                ListObjectsV2Request.Builder reqBuilder = ListObjectsV2Request.builder()
-                        .bucket(BUCKET_NAME);
-
-                if (continuationToken != null) {
-                    reqBuilder.continuationToken(continuationToken);
-                }
-
-                ListObjectsV2Response listRes = s3Client.listObjectsV2(reqBuilder.build()).join();
-
-                for (S3Object s3Object : listRes.contents()) {
-                    totalS3FilesScanned++;
-                    String s3Key = s3Object.key();
-
-                    if (s3Key.endsWith("-hashes.properties") || s3Key.endsWith("-timestamps.properties")) {
-                        continue;
-                    }
-
-                    Path expectedLocalFile = localOutputDir.resolve(s3Key);
-                    if (!Files.exists(expectedLocalFile)) {
-                        objectsToDelete.add(ObjectIdentifier.builder().key(s3Key).build());
-                    }
-                }
-
-                if (listRes.nextContinuationToken() == null) {
-                    isDone = true;
-                } else {
-                    continuationToken = listRes.nextContinuationToken();
-                }
-            }
-
-            log.info("-> Finished scanning {} objects in S3.", totalS3FilesScanned);
-
-            if (!objectsToDelete.isEmpty()) {
-                log.info("-> Found {} orphaned files. Deleting from S3 in batches...", objectsToDelete.size());
-                metrics.orphansSwept.set(objectsToDelete.size());
-
-                objectsToDelete.stream()
-                        .gather(Gatherers.windowFixed(1000))
-                        .forEach(batch -> {
-                            DeleteObjectsRequest deleteReq = DeleteObjectsRequest.builder()
-                                    .bucket(BUCKET_NAME)
-                                    .delete(Delete.builder().objects(batch).build())
-                                    .build();
-
-                            s3Client.deleteObjects(deleteReq).join();
-                            log.info("       Deleted batch of {} files.", batch.size());
-                        });
-                log.info("-> S3 Cleanup complete.");
-            } else {
-                log.info("-> S3 is perfectly in sync. No ghost files found.");
-            }
-
-        } catch (Exception e) {
-            log.error("-> WARNING: Failed to clean orphaned S3 files: {}", e.getMessage());
-        }
-    }
 
     private static void processAndUploadSitemapGz(S3AsyncClient s3Client, FileTracker tracker, DeploymentMetrics metrics) throws Exception {
         Path outputDir = Paths.get(OUTPUT_DIR);
@@ -451,13 +331,11 @@ public class SiteBuilderPipeline {
             String s3Key = sitemapFile.getName();
             String currentHash = tracker.getHash(sitemapFile.toPath());
 
-            uploadRawFile(s3Client, sitemapFile.toPath(), s3Key, "application/xml; charset=utf-8", CACHE_SHORT, count, tracker, currentHash);
+            S3Uploader.uploadRawFile(s3Client, sitemapFile.toPath(), s3Key, "application/xml; charset=utf-8", WebAssetUploader.CACHE_SHORT, count, tracker, currentHash);
             log.info("-> Uploaded sitemap {} to S3", s3Key);
         }
     }
 
-    private static final int MAX_UPLOAD_RETRIES = 3;
-    private static final long INITIAL_RETRY_BACKOFF_MS = 250;
 
     private static void invalidateCloudFrontCache() {
         log.info("\n[PHASE 6] Invalidating CloudFront Edge Caches...");
@@ -496,31 +374,6 @@ public class SiteBuilderPipeline {
         }
     }
 
-    private static void executeWithRetry(String s3Key, Runnable action) {
-        int attempt = 0;
-        long backoffMs = INITIAL_RETRY_BACKOFF_MS;
-        while (true) {
-            attempt++;
-            try {
-                action.run();
-                return;
-            } catch (Exception e) {
-                if (attempt >= MAX_UPLOAD_RETRIES) {
-                    log.error("Failed to upload {} to S3 after {} attempts: {}", s3Key, attempt, e.getMessage());
-                    throw e;
-                }
-                log.warn("Upload attempt {} failed for {}: {}. Retrying in {} ms...",
-                        attempt, s3Key, e.getMessage(), backoffMs);
-                try {
-                    Thread.sleep(backoffMs);
-                } catch (InterruptedException ie) {
-                    Thread.currentThread().interrupt();
-                    throw new RuntimeException("Upload interrupted for " + s3Key, ie);
-                }
-                backoffMs *= 2;
-            }
-        }
-    }
 
     /** How a web asset is prepared before upload. */
     enum AssetTransform { MINIFY_HTML, MINIFY_CSS, NONE }
@@ -531,48 +384,43 @@ public class SiteBuilderPipeline {
      */
     record WebAssetSpec(String contentType, String cacheControl, AssetTransform transform, boolean brotli) {}
 
-    /** Quality used for Brotli compression during uploads (speed/size trade-off for CI runs). */
-    private static final int BROTLI_UPLOAD_QUALITY = 9;
 
-    /** Returns the upload rules for a (lower-cased) file name, or null if the type is not uploaded. */
+
+    // ------------------------------------------------------------------------------------------------------
+    // API kept for stability. Implementations live in S3Uploader / WebAssetUploader; these delegates mean the
+    // existing callers and tests did not have to change when this class was split.
+    // ------------------------------------------------------------------------------------------------------
+
+    /** @see WebAssetUploader#resolveWebAsset(String) */
     static WebAssetSpec resolveWebAsset(String fileName) {
-        int dot = fileName.lastIndexOf('.');
-        String ext = dot >= 0 ? fileName.substring(dot + 1) : "";
-        return switch (ext) {
-            case "html" -> new WebAssetSpec("text/html; charset=utf-8", CACHE_SHORT, AssetTransform.MINIFY_HTML, true);
-            case "css" -> new WebAssetSpec("text/css; charset=utf-8", CACHE_LONG, AssetTransform.MINIFY_CSS, true);
-            case "js" -> new WebAssetSpec("application/javascript; charset=utf-8",
-                    fileName.equals("serviceworker.js") ? CACHE_SHORT : CACHE_LONG, AssetTransform.NONE, true);
-            case "json" -> new WebAssetSpec("application/json; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, true);
-            case "xml", "xsl" -> new WebAssetSpec("application/xml; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, true);
-            case "ico" -> new WebAssetSpec("image/x-icon", CACHE_LONG, AssetTransform.NONE, false);
-            case "txt" -> new WebAssetSpec("text/plain; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, false);
-            default -> null;
-        };
+        return WebAssetUploader.resolveWebAsset(fileName);
     }
 
-    /** Prepares (minify + Brotli, or raw) and uploads one web asset, recording byte metrics. */
+    /** @see WebAssetUploader#uploadWebAsset(S3AsyncClient, Path, String, WebAssetSpec, DeploymentMetrics, FileTracker, String) */
     static void uploadWebAsset(S3AsyncClient s3Client, Path file, String s3Key, WebAssetSpec spec,
                                DeploymentMetrics metrics, FileTracker tracker, String currentHash) throws Exception {
-        if (!spec.brotli()) {
-            long size = Files.size(file);
-            metrics.rawWebBytes.addAndGet(size);
-            metrics.compressedWebBytes.addAndGet(size);
-            uploadRawFile(s3Client, file, s3Key, spec.contentType(), spec.cacheControl(),
-                    metrics.webFilesUploaded, tracker, currentHash);
-            return;
-        }
+        WebAssetUploader.uploadWebAsset(s3Client, file, s3Key, spec, metrics, tracker, currentHash);
+    }
 
-        byte[] raw = switch (spec.transform()) {
-            case MINIFY_HTML -> HTMLMinifier.minifyHTMLToBytes(file.toFile());
-            case MINIFY_CSS -> CSSMinifier.minifyCSSToBytes(file.toFile());
-            case NONE -> Files.readAllBytes(file);
-        };
-        metrics.rawWebBytes.addAndGet(raw.length);
-        byte[] brData = BrotliCompressor.compressBytes(raw, BROTLI_UPLOAD_QUALITY);
-        metrics.compressedWebBytes.addAndGet(brData.length);
-        uploadBytes(s3Client, s3Key, brData, spec.contentType(), "br", spec.cacheControl(),
-                metrics.webFilesUploaded, tracker, file, currentHash);
+    /** @see S3Uploader#fetchExistingS3Keys(S3AsyncClient, String) */
+    public static Set<String> fetchExistingS3Keys(S3AsyncClient s3Client, String prefix) {
+        return S3Uploader.fetchExistingS3Keys(s3Client, prefix);
+    }
+
+    /** @see S3Uploader#uploadBytes(S3AsyncClient, String, byte[], String, String, String, AtomicInteger, FileTracker, Path, String) */
+    static void uploadBytes(S3AsyncClient s3Client, String s3Key, byte[] data, String contentType,
+                            String contentEncoding, String cacheControl, AtomicInteger counter,
+                            FileTracker tracker, Path localFile, String preCalculatedHash) {
+        S3Uploader.uploadBytes(s3Client, s3Key, data, contentType, contentEncoding, cacheControl, counter,
+                tracker, localFile, preCalculatedHash);
+    }
+
+    /** @see S3Uploader#uploadRawFile(S3AsyncClient, Path, String, String, String, AtomicInteger, FileTracker, String) */
+    static void uploadRawFile(S3AsyncClient s3Client, Path localFile, String s3Key, String contentType,
+                              String cacheControl, AtomicInteger counter, FileTracker tracker,
+                              String preCalculatedHash) {
+        S3Uploader.uploadRawFile(s3Client, localFile, s3Key, contentType, cacheControl, counter, tracker,
+                preCalculatedHash);
     }
 
     /**
@@ -585,47 +433,6 @@ public class SiteBuilderPipeline {
                 || (e.getCause() != null && e.getCause().toString().contains("SdkClientException"));
     }
 
-    static void uploadBytes(S3AsyncClient s3Client, String s3Key, byte[] data, String contentType, String contentEncoding, String cacheControl, AtomicInteger counter, FileTracker tracker, Path localFile, String preCalculatedHash) {
-        if (s3Client == null) return;
-
-        PutObjectRequest request = PutObjectRequest.builder()
-                .bucket(BUCKET_NAME)
-                .key(s3Key)
-                .contentType(contentType)
-                .contentEncoding(contentEncoding)
-                .contentLanguage("en-US")
-                .cacheControl(cacheControl)
-                .metadata(SECURITY_METADATA)
-                .build();
-
-        executeWithRetry(s3Key, () -> s3Client.putObject(request, AsyncRequestBody.fromBytes(data)).join());
-
-        if (tracker != null && localFile != null) {
-            tracker.updateHash(localFile, preCalculatedHash);
-        }
-        counter.incrementAndGet();
-    }
-
-    static void uploadRawFile(S3AsyncClient s3Client, Path localFile, String s3Key, String contentType, String cacheControl, AtomicInteger counter, FileTracker tracker, String preCalculatedHash) {
-        if (s3Client == null) return;
-
-        PutObjectRequest request = PutObjectRequest.builder()
-                .bucket(BUCKET_NAME)
-                .key(s3Key)
-                .contentType(contentType)
-                .contentLanguage("en-US")
-                .cacheControl(cacheControl)
-                .metadata(SECURITY_METADATA)
-                .storageClass(StorageClass.INTELLIGENT_TIERING)
-                .build();
-
-        executeWithRetry(s3Key, () -> s3Client.putObject(request, AsyncRequestBody.fromFile(localFile)).join());
-
-        if (tracker != null && localFile != null) {
-            tracker.updateHash(localFile, preCalculatedHash);
-        }
-        counter.incrementAndGet();
-    }
 
     public static void printDeploymentReport(long totalMs, DeploymentMetrics metrics, boolean isProd) {
         long rawWeb = metrics.rawWebBytes.get();
@@ -671,16 +478,6 @@ public class SiteBuilderPipeline {
         log.info(sb.toString());
     }
 
-    private static String determineImageContentType(String fileName) {
-        if (fileName.endsWith(".avif")) return "image/avif";
-        if (fileName.endsWith(".webp")) return "image/webp";
-        if (fileName.endsWith(".png")) return "image/png";
-        if (fileName.endsWith(".jpg") || fileName.endsWith(".jpeg")) return "image/jpeg";
-        if (fileName.endsWith(".gif")) return "image/gif";
-        if (fileName.endsWith(".svg")) return "image/svg+xml";
-        if (fileName.endsWith(".ico")) return "image/x-icon";
-        return null;
-    }
 
     /**
      * Builds all local HTML files, sitemaps, and images.
