@@ -33,7 +33,6 @@ public class CardPageGenerator {
     public static final String ROOT = "../../";
 
     private static final List<String> duplicateLog = Collections.synchronizedList(new ArrayList<>());
-    private static final TriviaManager triviaManager = TriviaManager.getInstance();
     private static TimestampTracker timestampTracker;
 
 
@@ -337,48 +336,8 @@ public class CardPageGenerator {
         return CardMetadataRenderer.generateMetaDescription(c);
     }
 
-    public static String generateAltText(CardData c, String view) {
-        return CardMetadataRenderer.generateAltText(c, view);
-    }
-
-    public static String generateAiSnapshotText(CardData c) {
-        return CardMetadataRenderer.generateAiSnapshotText(c);
-    }
-
-    public static List<Map<String, String>> findRelatedCards(CardData target, List<CardData> pool, int limit, Set<String> rareCardIds) {
-        return CardMetadataRenderer.findRelatedCards(target, new CardIndex(pool), limit, rareCardIds);
-    }
-
-    public static List<Map<String, String>> findRelatedCards(CardData target, CardIndex index, int limit, Set<String> rareCardIds) {
-        return CardMetadataRenderer.findRelatedCards(target, index, limit, rareCardIds);
-    }
-
-    public static boolean isRareParallel(CardData c) {
-        return CardMetadataRenderer.isRareParallel(c);
-    }
-
-    public static List<Map<String, String>> generateExternalLinks(CardData c) {
-        return CardMetadataRenderer.generateExternalLinks(c);
-    }
-
-    public static String getSeasonHighlights(CardData c, String overviewPage) {
-        return CardMetadataRenderer.getSeasonHighlights(c, overviewPage, triviaManager);
-    }
-
-    public static String getEraContext(CardData c, String overviewPage) {
-        return CardMetadataRenderer.getEraContext(c, overviewPage, triviaManager);
-    }
-
     public static String cleanPlayerName(String player) {
         return CardData.cleanPlayerName(player);
-    }
-
-    private static String getPrimaryPlayer(CardData c) {
-        return CardMetadataRenderer.getPrimaryPlayer(c);
-    }
-
-    private static String formatMulti(String val) {
-        return CardUtils.formatMulti(val);
     }
 
     private static boolean isValid(String value) {
