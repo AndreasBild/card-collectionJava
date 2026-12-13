@@ -4,23 +4,18 @@ import static de.maulmann.CardUtils.escapeHtml;
 import static de.maulmann.CardUtils.escapeJson;
 
 import de.maulmann.TriviaManager.FaqItem;
-import java.io.InputStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Properties;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * Isolated service for generating JSON-LD Schema.org metadata and FAQ sections for card detail pages.
@@ -29,62 +24,44 @@ public class CardSchemaGenerator {
 
     private static final String BASE_URL = CardUtils.BASE_URL;
     private static final TriviaManager TRIVIA_MANAGER = TriviaManager.getInstance();
-    private static final Properties RATING_CACHE = new Properties();
-    private static final Logger log = LoggerFactory.getLogger(CardSchemaGenerator.class);
-    /** volatile: read lock-free on the hot render path, written under the class lock. */
-    private static volatile boolean ratingCacheLoaded = false;
+    private static final Path RATING_CACHE_PATH = Paths.get("output", "rating-cache.properties");
 
+    /**
+     * Current immutable rating snapshot; {@code null} until first use. Readers (the per-card hot path) take a
+     * lock-free volatile read of a fully-built snapshot, writers publish a new snapshot atomically, so a
+     * reader can never observe a half-loaded cache.
+     */
+    private static volatile RatingCache ratingCache;
+
+    /** (Re)loads the snapshot from {@code output/rating-cache.properties}; never throws. */
     public static synchronized void loadRatingCache() {
-        Path cachePath = Paths.get("output", "rating-cache.properties");
-        if (Files.exists(cachePath)) {
-            try (InputStream in = Files.newInputStream(cachePath)) {
-                RATING_CACHE.clear();
-                RATING_CACHE.load(in);
-            } catch (Exception e) {
-                log.warn("Could not load rating cache {}: {}", cachePath, e.getMessage());
-            }
-        }
-        ratingCacheLoaded = true;
+        ratingCache = RatingCache.load(RATING_CACHE_PATH);
     }
 
+    /** Test/injection hook: adds or replaces one raw {@code "count:sum"} entry. */
     public static synchronized void setRatingProperty(String key, String value) {
-        RATING_CACHE.setProperty(key, value);
-        ratingCacheLoaded = true;
+        RatingCache current = ratingCache;
+        ratingCache = (current != null ? current : RatingCache.empty()).with(key, value);
     }
 
     public static synchronized void clearRatingCache() {
-        RATING_CACHE.clear();
-        ratingCacheLoaded = true;
+        ratingCache = RatingCache.empty();
     }
 
     public record CachedRatingData(long ratingCount, double ratingSum, double average, double percentage) {}
 
     public static CachedRatingData getCachedRating(CardData c) {
-        if (c == null) return new CachedRatingData(0, 0.0, 0.0, 0.0);
-        if (!ratingCacheLoaded) {
-            loadRatingCache();
-        }
-        String cachedRating = c.stableId != null ? RATING_CACHE.getProperty(c.stableId) : null;
-        if (cachedRating == null && c.filename != null) {
-            cachedRating = RATING_CACHE.getProperty(c.filename);
-        }
-        if (cachedRating != null) {
-            String[] parts = cachedRating.split(":", 2);
-            if (parts.length == 2) {
-                try {
-                    long count = Long.parseLong(parts[0]);
-                    double sum = Double.parseDouble(parts[1]);
-                    if (count > 0 && sum >= 0 && Double.isFinite(sum)) {
-                        double avg = sum / count;
-                        double pct = Math.min(100.0, (avg / 5.0) * 100.0);
-                        return new CachedRatingData(count, sum, avg, pct);
-                    }
-                } catch (NumberFormatException e) {
-                    log.debug("Malformed rating cache entry '{}': {}", cachedRating, e.getMessage());
+        if (c == null) return RatingCache.NONE;
+        RatingCache snapshot = ratingCache;
+        if (snapshot == null) {
+            synchronized (CardSchemaGenerator.class) {
+                if (ratingCache == null) {
+                    loadRatingCache();
                 }
+                snapshot = ratingCache;
             }
         }
-        return new CachedRatingData(0, 0.0, 0.0, 0.0);
+        return snapshot.lookup(c.stableId, c.filename);
     }
 
     public static List<FaqItem> computeFaqItems(CardData c) {
