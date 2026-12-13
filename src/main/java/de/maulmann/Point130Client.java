@@ -41,6 +41,8 @@ public class Point130Client {
     private static final String SEARCH_ENDPOINT = "https://back.130point.com/sales/";
     private static final String USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
 
+    private static final long CURL_WAIT_SECONDS = 70;
+
     private static final Pattern DATE_PATTERN = Pattern.compile("(\\d{1,2})\\s+([A-Za-z]{3})\\s+(\\d{4})");
     private static final Pattern ISO_DATE_PATTERN = Pattern.compile("\\b(\\d{4}-\\d{2}-\\d{2})\\b");
     private static final Pattern GRADE_PATTERN = Pattern.compile("\\b(PSA|BGS|SGC|CGC)\\s*(\\d+(?:\\.\\d+)?)\\b", Pattern.CASE_INSENSITIVE);
@@ -183,16 +185,20 @@ public class Point130Client {
     }
 
     private String fetchViaCurl(String query) {
+        Process p = null;
         try {
+            // --proto =https: never downgrade to plain HTTP; --fail: HTTP errors yield a non-zero exit
+            // so the caller transparently falls back to the retrying HttpClient transport.
             ProcessBuilder pb = new ProcessBuilder(
-                    "curl", "-s", "-m", "60", "-X", "POST", SEARCH_ENDPOINT,
+                    "curl", "-s", "--fail", "--proto", "=https", "-m", "60", "-X", "POST", SEARCH_ENDPOINT,
                     "-H", "User-Agent: " + USER_AGENT,
                     "-H", "Origin: https://130point.com",
                     "-H", "Referer: https://130point.com/sales/",
                     "-H", "X-Requested-With: XMLHttpRequest",
                     "--data-urlencode", "query=" + query
             );
-            Process p = pb.start();
+            pb.redirectError(ProcessBuilder.Redirect.DISCARD);
+            p = pb.start();
             StringBuilder sb = new StringBuilder();
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
                 String line;
@@ -200,12 +206,22 @@ public class Point130Client {
                     sb.append(line).append("\n");
                 }
             }
-            int exitCode = p.waitFor();
-            if (exitCode == 0 && sb.length() > 0) {
+            // curl enforces -m 60 itself; the bounded wait is a defensive backstop against a hung child.
+            if (!p.waitFor(CURL_WAIT_SECONDS, TimeUnit.SECONDS)) {
+                logger.warn("curl transport did not exit within {}s, killing it", CURL_WAIT_SECONDS);
+                return null;
+            }
+            if (p.exitValue() == 0 && sb.length() > 0) {
                 return sb.toString();
             }
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
         } catch (Exception e) {
             logger.debug("curl transport unavailable, falling back to HttpClient: {}", e.getMessage());
+        } finally {
+            if (p != null && p.isAlive()) {
+                p.destroyForcibly();
+            }
         }
         return null;
     }

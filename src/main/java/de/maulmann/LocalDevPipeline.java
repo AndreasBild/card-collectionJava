@@ -61,7 +61,16 @@ public class LocalDevPipeline {
             if ("--serve".equalsIgnoreCase(arg) || "-s".equalsIgnoreCase(arg) || "serve".equalsIgnoreCase(arg)) {
                 serve = true;
             } else if (arg.startsWith("--port=")) {
-                try { port = Integer.parseInt(arg.substring(7)); } catch (NumberFormatException ex) { log.warn("Invalid --port value '{}', using {}", arg.substring(7), port); }
+                try {
+                    int parsed = Integer.parseInt(arg.substring(7));
+                    if (parsed < 1 || parsed > 65535) {
+                        log.warn("--port {} out of range 1-65535, using {}", parsed, port);
+                    } else {
+                        port = parsed;
+                    }
+                } catch (NumberFormatException ex) {
+                    log.warn("Invalid --port value '{}', using {}", arg.substring(7), port);
+                }
             }
         }
 
@@ -78,6 +87,13 @@ public class LocalDevPipeline {
             HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
             server.createContext("/", exchange -> {
                 try {
+                    String method = exchange.getRequestMethod();
+                    if (!"GET".equalsIgnoreCase(method) && !"HEAD".equalsIgnoreCase(method)) {
+                        exchange.getResponseHeaders().set("Allow", "GET, HEAD");
+                        exchange.sendResponseHeaders(405, -1);
+                        exchange.close();
+                        return;
+                    }
                     String rawPath = exchange.getRequestURI().getPath();
                     if (rawPath.equals("/") || rawPath.isEmpty()) {
                         rawPath = "/index.html";
@@ -99,6 +115,7 @@ public class LocalDevPipeline {
                     long fileSize = Files.size(resolved);
                     String contentType = getMimeType(resolved.getFileName().toString());
                     exchange.getResponseHeaders().set("Content-Type", contentType);
+                    exchange.getResponseHeaders().set("X-Content-Type-Options", "nosniff");
                     exchange.getResponseHeaders().set("Cache-Control", "no-cache");
                     exchange.getResponseHeaders().set("Accept-Ranges", "bytes");
 
@@ -120,7 +137,8 @@ public class LocalDevPipeline {
                         os.flush();
                     }
                 } catch (Exception e) {
-                    try { exchange.close(); } catch (Exception ignored) {}
+                    log.debug("Dev server request failed: {}", e.getMessage());
+                    exchange.close();
                 }
             });
             server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());

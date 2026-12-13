@@ -83,13 +83,19 @@ public class CardMarketEnricher {
                 } else if ("--tiered".equals(arg) || "--tiered-staleness".equals(arg)) {
                     tieredStaleness = true;
                 } else if ("--limit".equals(arg) && i + 1 < args.length) {
+                    String value = args[++i];
                     try {
-                        limit = Integer.parseInt(args[++i]);
-                    } catch (NumberFormatException ignored) {}
+                        limit = Integer.parseInt(value);
+                    } catch (NumberFormatException e) {
+                        logger.warn("Ignoring invalid --limit value '{}'; no limit applied", value);
+                    }
                 } else if ("--stale-days".equals(arg) && i + 1 < args.length) {
+                    String value = args[++i];
                     try {
-                        staleDays = Integer.parseInt(args[++i]);
-                    } catch (NumberFormatException ignored) {}
+                        staleDays = Integer.parseInt(value);
+                    } catch (NumberFormatException e) {
+                        logger.warn("Ignoring invalid --stale-days value '{}'", value);
+                    }
                 } else if ("--card".equals(arg) && i + 1 < args.length) {
                     targetCardId = args[++i];
                 }

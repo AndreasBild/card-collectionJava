@@ -27,6 +27,7 @@ jobs:
   enrich-market-data:
     name: Enrich Comps & Refresh Pricing
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -44,10 +45,19 @@ jobs:
         run: mvn test-compile -B
 
       - name: Run Market Data Enrichment (Tiered & Batched)
+        # Inputs are passed via env (never interpolated into the script) and validated
+        # to prevent shell/script injection through workflow_dispatch inputs.
+        env:
+          INPUT_LIMIT: ${{ github.event.inputs.limit || '50' }}
+          INPUT_STALE_DAYS: ${{ github.event.inputs.stale_days || '14' }}
+          INPUT_SERIAL_ONLY: ${{ github.event.inputs.serial_only || 'true' }}
         run: |
-          LIMIT="${{ github.event.inputs.limit || '50' }}"
-          STALE_DAYS="${{ github.event.inputs.stale_days || '14' }}"
-          SERIAL_FLAG="${{ (github.event.inputs.serial_only == 'false') && '' || '--serial-only' }}"
+          case "$INPUT_LIMIT" in ''|*[!0-9]*) echo "limit must be a non-negative integer"; exit 1;; esac
+          case "$INPUT_STALE_DAYS" in ''|*[!0-9]*) echo "stale_days must be a non-negative integer"; exit 1;; esac
+          LIMIT="$INPUT_LIMIT"
+          STALE_DAYS="$INPUT_STALE_DAYS"
+          SERIAL_FLAG="--serial-only"
+          if [ "$INPUT_SERIAL_ONLY" = "false" ]; then SERIAL_FLAG=""; fi
           echo "Executing market enrichment: limit=$LIMIT, stale_days=$STALE_DAYS, serial_only=$SERIAL_FLAG"
           mvn test-compile exec:java@enrich-market-data -Dexec.args="--comps $SERIAL_FLAG --stale-days $STALE_DAYS --limit $LIMIT" -B
 
