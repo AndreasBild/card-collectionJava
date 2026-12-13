@@ -191,4 +191,14 @@ final class JsonLd {
         }
         return list;
     }
+
+    /** Appends a FAQ {@code Question} with its {@code acceptedAnswer}. */
+    static void addQuestion(ArrayNode questions, String question, String answer) {
+        ObjectNode q = questions.addObject();
+        q.put("@type", "Question");
+        q.put("name", JsonLd.s(question));
+        ObjectNode accepted = q.putObject("acceptedAnswer");
+        accepted.put("@type", "Answer");
+        accepted.put("text", JsonLd.s(answer));
+    }
 }
