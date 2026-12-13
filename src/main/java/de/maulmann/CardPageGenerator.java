@@ -17,10 +17,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executors;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.slf4j.Logger;
@@ -42,7 +40,6 @@ public class CardPageGenerator {
     private static final FirebaseConfigManager firebaseConfigManager = new FirebaseConfigManager();
     private static TimestampTracker timestampTracker;
 
-    private static final Map<String, String> DISK_IMAGE_CACHE = new ConcurrentHashMap<>();
 
     public static void setTimestampTracker(TimestampTracker tracker) {
         timestampTracker = tracker;
@@ -71,51 +68,7 @@ public class CardPageGenerator {
         return CARD_DATA_CACHE.computeIfAbsent(fingerprint, k -> new CardData(c, null));
     }
 
-    private static final Pattern PATTERN_ALT_BASE = Pattern.compile("-sn(-?\\d+)-\\d+");
-    private static final Pattern PATTERN_ALT_BASE_NO_ZERO = Pattern.compile("-sn(-?)0(\\d+)");
-    private static final Pattern PATTERN_ALT_BASE_NEG = Pattern.compile("-sn-(\\d+)");
-    private static final Pattern PATTERN_ALT_VAR1 = Pattern.compile("-[^-]+-(\\d+|[A-Z0-9]+)$");
-    private static final Pattern PATTERN_ALT_VAR2 = Pattern.compile("-[^-]+-[^-]+-(\\d+|[A-Z0-9]+)$");
-    private static final Pattern SEASON_YEAR_PATTERN = Pattern.compile("(?i)\\b((?:19|20)\\d{2}(?:-\\d{2})?)\\b");
-    private static final String[] STANDARD_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif", ".bmp"};
-    private static final String[] CHECK_IMAGE_EXTENSIONS = {".avif", ".jpg", ".jpeg", ".png", ".webp"};
 
-    private static volatile Set<String> EXISTING_IMAGE_KEYS = null;
-
-    public static void refreshExistingImageKeys() {
-        synchronized (CardPageGenerator.class) {
-            EXISTING_IMAGE_KEYS = null;
-            DISK_IMAGE_CACHE.clear();
-            ORIENTATION_CACHE.clear();
-        }
-    }
-
-    private static Set<String> getExistingImageKeys() {
-        if (EXISTING_IMAGE_KEYS == null) {
-            synchronized (CardPageGenerator.class) {
-                if (EXISTING_IMAGE_KEYS == null) {
-                    Set<String> keys = new HashSet<>();
-                    indexImageDir(Paths.get("images"), keys);
-                    indexImageDir(Paths.get("output", "images"), keys);
-                    EXISTING_IMAGE_KEYS = Collections.unmodifiableSet(keys);
-                }
-            }
-        }
-        return EXISTING_IMAGE_KEYS;
-    }
-
-    private static void indexImageDir(Path dir, Set<String> keys) {
-        if (Files.exists(dir)) {
-            try (Stream<Path> stream = Files.walk(dir)) {
-                stream.filter(Files::isRegularFile).forEach(p -> {
-                    String rel = dir.relativize(p).toString().replace('\\', '/');
-                    keys.add(rel.toLowerCase());
-                });
-            } catch (IOException e) {
-                log.warn("Could not index images in {}: {}", dir, e.getMessage());
-            }
-        }
-    }
 
     public static List<CardData> run() {
         return run(true);
@@ -124,7 +77,7 @@ public class CardPageGenerator {
     public static List<CardData> run(boolean generateReport) {
         log.info("Starting high-speed Card Page Generation...");
         long startTime = System.currentTimeMillis();
-        EXISTING_IMAGE_KEYS = null; // Refresh image cache
+        CardImageResolver.resetExistingImageKeys(); // Refresh image cache
         CardSchemaGenerator.loadRatingCache();
         IndexNowService.ensureValidationFile();
         duplicateLog.clear();
@@ -257,6 +210,48 @@ public class CardPageGenerator {
             }
         }
         return filteredCards;
+    }
+
+    // ------------------------------------------------------------------------------------------------------
+    // Public API kept for stability. The implementations live in the focused classes below; these thin
+    // delegates mean no caller (SiteBuilderPipeline, BinderPageGenerator, RainbowPageGenerator, tests, ...)
+    // had to change when CardPageGenerator was split.
+    // ------------------------------------------------------------------------------------------------------
+
+    /** @see CardImageResolver#refreshExistingImageKeys() */
+    public static void refreshExistingImageKeys() {
+        CardImageResolver.refreshExistingImageKeys();
+    }
+
+    /** @see CardImageResolver#resolveDiskImageBase(String, String, CardData) */
+    public static String resolveDiskImageBase(String seasonFolder, String imageBaseName, CardData c) {
+        return CardImageResolver.resolveDiskImageBase(seasonFolder, imageBaseName, c);
+    }
+
+    /** @see CardImageResolver#isImageLandscape(String, String) */
+    public static boolean isImageLandscape(String seasonFolder, String imageBaseName) {
+        return CardImageResolver.isImageLandscape(seasonFolder, imageBaseName);
+    }
+
+    /** @see CardImageResolver#isImageLandscape(String, String, String) */
+    public static boolean isImageLandscape(String seasonFolder, String imageBaseName, String side) {
+        return CardImageResolver.isImageLandscape(seasonFolder, imageBaseName, side);
+    }
+
+    /** @see RelatedCardFinder#findSameBrandCards(CardData, CardIndex, int) */
+    public static List<Map<String, String>> findSameBrandCards(CardData currentCard, CardIndex index, int limit) {
+        return RelatedCardFinder.findSameBrandCards(currentCard, index, limit);
+    }
+
+    /** @see RelatedCardFinder#findSameCompanyCards(CardData, CardIndex, Set, int) */
+    public static List<Map<String, String>> findSameCompanyCards(
+            CardData currentCard, CardIndex index, Set<String> excludeStableIds, int limit) {
+        return RelatedCardFinder.findSameCompanyCards(currentCard, index, excludeStableIds, limit);
+    }
+
+    /** @see MissingImagesReport#generate(List) */
+    public static void generateMissingImagesReport(List<CardData> cards) {
+        MissingImagesReport.generate(cards);
     }
 
     public static String generateStableId(Map<String, String> attributes) {
@@ -567,392 +562,5 @@ public class CardPageGenerator {
         return CardUtils.isValidForDisplay(value);
     }
 
-    public static String resolveDiskImageBase(String seasonFolder, String imageBaseName, CardData c) {
-        String cacheKey = seasonFolder + ":" + imageBaseName;
-        return DISK_IMAGE_CACHE.computeIfAbsent(cacheKey, k -> resolveDiskImageBaseInternal(seasonFolder, imageBaseName, c));
-    }
 
-    private static String resolveDiskImageBaseInternal(String seasonFolder, String imageBaseName, CardData c) {
-        if (checkExists(seasonFolder, imageBaseName)) return imageBaseName;
-
-        if (imageBaseName.contains("-sn")) {
-            String altBase = PATTERN_ALT_BASE.matcher(imageBaseName).replaceAll("-sn$1");
-            if (checkExists(seasonFolder, altBase)) return altBase;
-
-            String altBaseNoZero = PATTERN_ALT_BASE_NO_ZERO.matcher(altBase).replaceAll("-sn$1$2");
-            if (checkExists(seasonFolder, altBaseNoZero)) return altBaseNoZero;
-
-            String altBaseNegative = PATTERN_ALT_BASE_NEG.matcher(imageBaseName).replaceAll("-sn$1");
-            if (checkExists(seasonFolder, altBaseNegative)) return altBaseNegative;
-        }
-
-        String altVariant1 = PATTERN_ALT_VAR1.matcher(imageBaseName).replaceAll("-Base-$1");
-        if (checkExists(seasonFolder, altVariant1)) return altVariant1;
-
-        String altVariant2 = PATTERN_ALT_VAR2.matcher(imageBaseName).replaceAll("-Base-$1");
-        if (checkExists(seasonFolder, altVariant2)) return altVariant2;
-
-        return imageBaseName;
-    }
-
-    private static boolean checkExists(String seasonFolder, String name) {
-        Set<String> keys = getExistingImageKeys();
-        String prefix = seasonFolder.toLowerCase() + "/" + name.toLowerCase() + "-front";
-        return keys.contains(prefix + ".jpg") || keys.contains(prefix + ".png") || keys.contains(prefix + ".avif");
-    }
-
-    private static final Map<String, Boolean> ORIENTATION_CACHE = new ConcurrentHashMap<>();
-
-    public static boolean isImageLandscape(String seasonFolder, String imageBaseName) {
-        return isImageLandscape(seasonFolder, imageBaseName, "front");
-    }
-
-    public static boolean isImageLandscape(String seasonFolder, String imageBaseName, String side) {
-        if (seasonFolder == null || imageBaseName == null) return false;
-        String s = (side == null || side.isBlank()) ? "front" : side.toLowerCase();
-        String cacheKey = seasonFolder + ":" + imageBaseName + ":" + s;
-        return ORIENTATION_CACHE.computeIfAbsent(cacheKey, k -> {
-            Path[] candidates = {
-                    Paths.get("images", seasonFolder, imageBaseName + "-" + s + ".jpg"),
-                    Paths.get("images", seasonFolder, imageBaseName + "-" + s + ".png"),
-                    Paths.get("images", seasonFolder, imageBaseName + "-" + s + ".avif"),
-                    Paths.get("output", "images", seasonFolder, imageBaseName + "-" + s + "-400w.avif")
-            };
-            for (Path p : candidates) {
-                if (Files.exists(p)) {
-                    try {
-                        try (var iis = javax.imageio.ImageIO.createImageInputStream(p.toFile())) {
-                            if (iis != null) {
-                                var readers = javax.imageio.ImageIO.getImageReaders(iis);
-                                if (readers.hasNext()) {
-                                    var reader = readers.next();
-                                    try {
-                                        reader.setInput(iis);
-                                        int w = reader.getWidth(0);
-                                        int h = reader.getHeight(0);
-                                        return w > h;
-                                    } finally {
-                                        reader.dispose();
-                                    }
-                                }
-                            }
-                        }
-                        var img = javax.imageio.ImageIO.read(p.toFile());
-                        if (img != null) {
-                            return img.getWidth() > img.getHeight();
-                        }
-                    } catch (Exception ex) {
-                        log.debug("Could not read image dimensions for orientation check ({}): {}", p, ex.getMessage());
-                    }
-                }
-            }
-            return false;
-        });
-    }
-
-    public static List<Map<String, String>> findSameBrandCards(CardData currentCard, CardIndex index, int limit) {
-        if (currentCard == null || index == null || limit <= 0) return Collections.emptyList();
-        String brand = currentCard.get("Brand");
-        if (!isValid(brand)) return Collections.emptyList();
-
-        List<CardData> selected = findCardsByDimension(currentCard, index.getByBrand(brand), null, limit);
-        List<Map<String, String>> result = new ArrayList<>();
-        for (CardData c : selected) {
-            String title = formatShowcaseCardTitle(c);
-            String url = getRelativeCardUrl(currentCard, c);
-            result.add(Map.of("title", title, "url", url, "stableId", c.stableId != null ? c.stableId : ""));
-        }
-        return result;
-    }
-
-    public static List<Map<String, String>> findSameCompanyCards(CardData currentCard, CardIndex index, Set<String> excludeStableIds, int limit) {
-        if (currentCard == null || index == null || limit <= 0) return Collections.emptyList();
-        String company = currentCard.get("Company");
-        if (!isValid(company)) return Collections.emptyList();
-
-        List<CardData> selected = findCardsByDimension(currentCard, index.getByCompany(company), excludeStableIds, limit);
-        List<Map<String, String>> result = new ArrayList<>();
-        for (CardData c : selected) {
-            String title = formatShowcaseCardTitle(c);
-            String url = getRelativeCardUrl(currentCard, c);
-            result.add(Map.of("title", title, "url", url));
-        }
-        return result;
-    }
-
-    private static List<CardData> findCardsByDimension(
-            CardData currentCard,
-            List<CardData> pool,
-            Set<String> excludeStableIds,
-            int limit) {
-        if (currentCard == null || pool == null || pool.isEmpty() || limit <= 0) return Collections.emptyList();
-
-        String season = currentCard.get("Season");
-        List<CardData> selected = new ArrayList<>();
-        Set<String> addedIds = new HashSet<>(excludeStableIds != null ? excludeStableIds : Collections.emptySet());
-        if (currentCard.stableId != null) addedIds.add(currentCard.stableId);
-
-        // Pass 1: Same season & same dimension
-        if (isValid(season)) {
-            for (CardData c : pool) {
-                if (selected.size() >= limit) break;
-                if (c.stableId != null && !addedIds.contains(c.stableId) && season.equalsIgnoreCase(c.get("Season"))) {
-                    selected.add(c);
-                    addedIds.add(c.stableId);
-                }
-            }
-        }
-
-        // Pass 2: Fallback across other seasons if count < limit
-        if (selected.size() < limit) {
-            for (CardData c : pool) {
-                if (selected.size() >= limit) break;
-                if (c.stableId != null && !addedIds.contains(c.stableId)) {
-                    selected.add(c);
-                    addedIds.add(c.stableId);
-                }
-            }
-        }
-        return selected;
-    }
-
-    private static String formatShowcaseCardTitle(CardData c) {
-        String cleanPlayer = cleanPlayerName(getPrimaryPlayer(c));
-        String seasonText = isValid(c.get("Season")) ? c.get("Season") : "";
-        String brandText = isValid(c.get("Brand")) ? c.get("Brand") : "";
-        String variantText = isValid(c.get("Variant")) ? c.get("Variant") : "";
-        String printRunText = isValid(c.get("Print Run")) ? "(/" + c.get("Print Run") + ")" : "";
-        if ("1".equals(c.get("Print Run")) || "1/1".equalsIgnoreCase(c.get("Serial"))) {
-            printRunText = "(1/1)";
-        }
-
-        StringBuilder sb = new StringBuilder();
-        sb.append(cleanPlayer);
-        if (!seasonText.isEmpty()) sb.append(" ").append(seasonText);
-        if (!brandText.isEmpty()) sb.append(" ").append(brandText);
-        if (!variantText.isEmpty() && !variantText.equalsIgnoreCase("Base")) sb.append(" ").append(variantText);
-        if (!printRunText.isEmpty()) sb.append(" ").append(printRunText);
-        return sb.toString().trim();
-    }
-
-    private static String getRelativeCardUrl(CardData currentCard, CardData targetCard) {
-        if (currentCard.seasonFolder != null && currentCard.seasonFolder.equalsIgnoreCase(targetCard.seasonFolder)) {
-            return targetCard.filename;
-        } else {
-            return "../" + targetCard.seasonFolder + "/" + targetCard.filename;
-        }
-    }
-
-    public static void generateMissingImagesReport(List<CardData> cards) {
-        if (cards == null || cards.isEmpty()) return;
-
-        Map<String, List<String>> missingBySeason = new TreeMap<>();
-        int totalFrontMissing = 0;
-        int totalBackMissing = 0;
-
-        String[] extensions = CHECK_IMAGE_EXTENSIONS;
-        Set<String> validImageKeys = new HashSet<>();
-
-        for (CardData c : cards) {
-            String seasonFolder = c.seasonFolder != null ? c.seasonFolder : "Unknown_Season";
-            String rawImageBase = c.getRawImageBase();
-            String resolvedImageBase = resolveDiskImageBase(seasonFolder, rawImageBase, c);
-
-            addCandidateImageKeys(validImageKeys, seasonFolder, rawImageBase);
-            addCandidateImageKeys(validImageKeys, seasonFolder, resolvedImageBase);
-            if (c.isGraded()) {
-                String gradingCo = c.get("Grading Co.");
-                String grade = c.get("Grade");
-                if (isValid(gradingCo) && isValid(grade)) {
-                    String suffix = "-" + CardData.cleanFilename(gradingCo) + "-" + CardData.cleanFilename(grade);
-                    if (rawImageBase.endsWith(suffix)) {
-                        String baseWithoutGrading = rawImageBase.substring(0, rawImageBase.length() - suffix.length());
-                        addCandidateImageKeys(validImageKeys, seasonFolder, baseWithoutGrading);
-                    }
-                }
-            }
-
-            boolean frontExists = checkSideImageExists(seasonFolder, resolvedImageBase, "front", extensions);
-            boolean backExists = checkSideImageExists(seasonFolder, resolvedImageBase, "back", extensions);
-
-            if (!frontExists || !backExists) {
-                String player = c.get("Player");
-                String season = c.get("Season");
-                String brand = c.get("Brand");
-                String variant = c.get("Variant");
-                String num = c.get("Number");
-                String serial = c.get("Serial");
-
-                StringBuilder desc = new StringBuilder();
-                if (isValid(player)) desc.append(player);
-                if (isValid(season)) desc.append(" - ").append(season);
-                if (isValid(brand)) desc.append(" ").append(brand);
-                if (isValid(variant) && !variant.equalsIgnoreCase("Base")) desc.append(" ").append(variant);
-                if (isValid(num)) desc.append(" #").append(num);
-                if (isValid(serial) && !serial.equals("0")) desc.append(" (sn").append(serial.replace("#", "").replace("/", "-")).append(")");
-
-                List<String> seasonList = missingBySeason.computeIfAbsent(seasonFolder, k -> new ArrayList<>());
-
-                if (!frontExists) {
-                    totalFrontMissing++;
-                    seasonList.add("[MISSING FRONT] " + desc + " (Expected: " + resolvedImageBase + "-front)");
-                }
-                if (!backExists) {
-                    totalBackMissing++;
-                    seasonList.add("[MISSING BACK]  " + desc + " (Expected: " + resolvedImageBase + "-back)");
-                }
-            }
-        }
-
-        List<String> reportLines = new ArrayList<>();
-        reportLines.add("================================================================================");
-        reportLines.add("MISSING IMAGES SUMMARY REPORT");
-        reportLines.add("Total Missing Entries: " + (totalFrontMissing + totalBackMissing) + " (Front: " + totalFrontMissing + ", Back: " + totalBackMissing + ")");
-        reportLines.add("================================================================================");
-        reportLines.add("");
-
-        for (Map.Entry<String, List<String>> entry : missingBySeason.entrySet()) {
-            reportLines.add("--- SEASON: " + entry.getKey() + " (" + entry.getValue().size() + " missing) ---");
-            reportLines.addAll(entry.getValue());
-            reportLines.add("");
-        }
-
-        // Audit images/ directory for unlinked / orphaned files ("Karteileichen")
-        Map<String, List<String>> unlinkedByFolder = new TreeMap<>();
-        int totalUnlinked = 0;
-        Path imagesDir = Paths.get("images");
-
-        if (Files.exists(imagesDir)) {
-            try (Stream<Path> stream = Files.walk(imagesDir)) {
-                List<Path> files = stream.filter(Files::isRegularFile).sorted().toList();
-                for (Path p : files) {
-                    String fileName = p.getFileName().toString();
-                    if (fileName.startsWith(".")) continue;
-
-                    Path rel = imagesDir.relativize(p);
-                    String folder = rel.getNameCount() >= 2 ? rel.getName(0).toString() : "ROOT";
-
-                    String lowerName = fileName.toLowerCase();
-                    String stem = null;
-                    for (String ext : STANDARD_IMAGE_EXTENSIONS) {
-                        if (lowerName.endsWith(ext)) {
-                            // Check for consecutive dots like ..jpg
-                            if (!lowerName.endsWith(".." + ext.substring(1))) {
-                                stem = fileName.substring(0, fileName.length() - ext.length());
-                            }
-                            break;
-                        }
-                    }
-
-                    String reason;
-                    if (rel.getNameCount() < 2) {
-                        reason = "[MISPLACED ROOT FILE] File located directly in images/ root instead of a season folder";
-                    } else if (stem == null) {
-                        reason = "[INVALID EXTENSION / BACKUP] File has invalid or backup extension: " + fileName;
-                    } else {
-                        String key = folder.toLowerCase() + "/" + stem.toLowerCase();
-                        if (!validImageKeys.contains(key)) {
-                            var matcher = SEASON_YEAR_PATTERN.matcher(fileName);
-                            String detectedSeason = null;
-                            while (matcher.find()) {
-                                String s = matcher.group(1);
-                                if (!s.equalsIgnoreCase(folder)) {
-                                    detectedSeason = s;
-                                }
-                            }
-                            if (detectedSeason != null) {
-                                reason = "[WRONG SEASON FOLDER] In folder '" + folder + "', but filename indicates season '" + detectedSeason + "'";
-                            } else {
-                                reason = "[UNLINKED SOURCE IMAGE] No matching card found in collection dataset";
-                            }
-                        } else {
-                            continue;
-                        }
-                    }
-
-                    totalUnlinked++;
-                    unlinkedByFolder.computeIfAbsent(folder, k -> new ArrayList<>())
-                            .add(reason + " -> " + rel.toString().replace('\\', '/'));
-                }
-            } catch (IOException e) {
-                log.warn("Could not audit unlinked source images in {}: {}", imagesDir, e.getMessage());
-            }
-        }
-
-        reportLines.add("================================================================================");
-        reportLines.add("UNLINKED / ORPHANED SOURCE IMAGES (images/ directory)");
-        if (totalUnlinked == 0) {
-            reportLines.add("Total Unlinked Files: 0 (All source images successfully match cards in collection)");
-            reportLines.add("================================================================================");
-        } else {
-            reportLines.add("Total Unlinked Files: " + totalUnlinked);
-            reportLines.add("Files in source images/ directory without matching cards (possible typos,");
-            reportLines.add("obsolete backup files, wrong season folder, or uncataloged scans):");
-            reportLines.add("================================================================================");
-            reportLines.add("");
-
-            for (Map.Entry<String, List<String>> entry : unlinkedByFolder.entrySet()) {
-                reportLines.add("--- FOLDER: " + entry.getKey() + " (" + entry.getValue().size() + " unlinked) ---");
-                reportLines.addAll(entry.getValue());
-                reportLines.add("");
-            }
-        }
-
-        try {
-            Path outPath = Paths.get("output", "MissingImages.txt");
-            if (outPath.getParent() != null) {
-                Files.createDirectories(outPath.getParent());
-            }
-            Path rootPath = Paths.get("MissingImages.txt");
-            Files.write(outPath, reportLines, StandardCharsets.UTF_8);
-            Files.write(rootPath, reportLines, StandardCharsets.UTF_8);
-            log.info("Saved MissingImages.txt with {} missing entries across {} seasons and {} unlinked source files.",
-                    (totalFrontMissing + totalBackMissing), missingBySeason.size(), totalUnlinked);
-        } catch (IOException e) {
-            log.error("Failed to write MissingImages.txt", e);
-        }
-    }
-
-    private static void addCandidateImageKeys(Set<String> set, String season, String base) {
-        if (base == null || base.isBlank()) return;
-        String seasonLower = season.toLowerCase();
-        String baseLower = base.toLowerCase();
-
-        set.add(seasonLower + "/" + baseLower + "-front");
-        set.add(seasonLower + "/" + baseLower + "-back");
-
-        if (base.contains("-sn")) {
-            String altBase = PATTERN_ALT_BASE.matcher(base).replaceAll("-sn$1");
-            set.add(seasonLower + "/" + altBase.toLowerCase() + "-front");
-            set.add(seasonLower + "/" + altBase.toLowerCase() + "-back");
-
-            String altBaseNoZero = PATTERN_ALT_BASE_NO_ZERO.matcher(altBase).replaceAll("-sn$1$2");
-            set.add(seasonLower + "/" + altBaseNoZero.toLowerCase() + "-front");
-            set.add(seasonLower + "/" + altBaseNoZero.toLowerCase() + "-back");
-
-            String altBaseNegative = PATTERN_ALT_BASE_NEG.matcher(base).replaceAll("-sn$1");
-            set.add(seasonLower + "/" + altBaseNegative.toLowerCase() + "-front");
-            set.add(seasonLower + "/" + altBaseNegative.toLowerCase() + "-back");
-        }
-
-        String altVar1 = PATTERN_ALT_VAR1.matcher(base).replaceAll("-Base-$1");
-        set.add(seasonLower + "/" + altVar1.toLowerCase() + "-front");
-        set.add(seasonLower + "/" + altVar1.toLowerCase() + "-back");
-
-        String altVar2 = PATTERN_ALT_VAR2.matcher(base).replaceAll("-Base-$1");
-        set.add(seasonLower + "/" + altVar2.toLowerCase() + "-front");
-        set.add(seasonLower + "/" + altVar2.toLowerCase() + "-back");
-    }
-
-    private static boolean checkSideImageExists(String seasonFolder, String imageBaseName, String side, String[] extensions) {
-        Set<String> keys = getExistingImageKeys();
-        String prefix = seasonFolder.toLowerCase() + "/" + imageBaseName.toLowerCase() + "-" + side.toLowerCase();
-        for (String ext : extensions) {
-            String target = prefix + ext.toLowerCase();
-            if (keys.contains(target) || keys.contains(prefix + "-200w" + ext.toLowerCase())) {
-                return true;
-            }
-        }
-        return false;
-    }
 }
