@@ -17,6 +17,8 @@
         <org.slf4j.version>2.0.20</org.slf4j.version>
         <org.junit.jupiter.version>6.1.3</org.junit.jupiter.version>
         <org.apache.maven.plugins.version>3.16.0</org.apache.maven.plugins.version>
+        <maven.surefire.version>3.7.0</maven.surefire.version>
+        <maven.enforcer.version>3.7.0</maven.enforcer.version>
         <org.codehaus.mojo.version>3.8.0</org.codehaus.mojo.version>
         <org.jsoup.version>1.24.1</org.jsoup.version>
         <com.yahoo.platform.yui.version>2.4.8</com.yahoo.platform.yui.version>
@@ -110,6 +112,14 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter-api</artifactId>
+            <version>${org.junit.jupiter.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <!-- Declared explicitly so the test engine version is pinned and reproducible,
+                 instead of being resolved implicitly by Surefire. -->
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
             <version>${org.junit.jupiter.version}</version>
             <scope>test</scope>
         </dependency>
@@ -224,12 +234,37 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>${maven.surefire.version}</version>
                 <configuration>
                     <argLine>--enable-preview --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow</argLine>
                     <forkCount>1</forkCount>
                     <reuseForks>true</reuseForks>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>${maven.enforcer.version}</version>
+                <executions>
+                    <execution>
+                        <id>enforce-build-rules</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[27,)</version>
+                                    <message>This project requires JDK 27+ (preview features enabled).</message>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                                <banDuplicatePomDependencyVersions />
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
