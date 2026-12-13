@@ -38,6 +38,29 @@ class CardUtilsTest {
     }
 
     @Test
+    @DisplayName("escapeJson must neutralise </script> and <!-- breakout when JSON-LD is embedded in HTML")
+    void testEscapeJsonPreventsScriptBreakout() {
+        String escaped = CardUtils.escapeJson("</script><script>alert(1)</script><!--");
+        assertFalse(escaped.contains("<"), "no raw '<' may survive: " + escaped);
+        assertEquals("\\u003c/script>\\u003cscript>alert(1)\\u003c/script>\\u003c!--", escaped);
+    }
+
+    @Test
+    @DisplayName("escapeJson must escape remaining control chars and JS line separators as \\uXXXX")
+    void testEscapeJsonControlCharacters() {
+        assertEquals("a\\u0000b\\u001fc", CardUtils.escapeJson("a\u0000b\u001fc"));
+        assertEquals("x\\u2028y\\u2029z", CardUtils.escapeJson("x\u2028y\u2029z"));
+        assertEquals("\\u0008", CardUtils.escapeJson("\b"));
+    }
+
+    @Test
+    @DisplayName("escapeJson leaves ordinary and non-ASCII text untouched (output byte-stability)")
+    void testEscapeJsonLeavesSafeTextUntouched() {
+        String safe = "Juwan Howard – Fleer Metal Universe #33 café 'PMG' & 1997-98 > base";
+        assertSame(safe, CardUtils.escapeJson(safe));
+    }
+
+    @Test
     @DisplayName("formatMulti should normalize comma delimiters to slash format")
     void testFormatMulti() {
         assertEquals("", CardUtils.formatMulti(null));

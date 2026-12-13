@@ -59,11 +59,44 @@ public final class CardUtils {
      */
     public static String escapeJson(String text) {
         if (text == null) return "";
-        return text.replace("\\", "\\\\")
-                   .replace("\"", "\\\"")
-                   .replace("\n", "\\n")
-                   .replace("\r", "\\r")
-                   .replace("\t", "\\t");
+        // Fast path: the vast majority of values need no escaping, so avoid any allocation.
+        int firstSpecial = -1;
+        for (int i = 0; i < text.length(); i++) {
+            if (needsJsonEscape(text.charAt(i))) {
+                firstSpecial = i;
+                break;
+            }
+        }
+        if (firstSpecial < 0) return text;
+
+        StringBuilder sb = new StringBuilder(text.length() + 16).append(text, 0, firstSpecial);
+        for (int i = firstSpecial; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            switch (ch) {
+                case '\\' -> sb.append("\\\\");
+                case '"' -> sb.append("\\\"");
+                case '\n' -> sb.append("\\n");
+                case '\r' -> sb.append("\\r");
+                case '\t' -> sb.append("\\t");
+                default -> {
+                    if (needsJsonEscape(ch)) {
+                        sb.append("\\u").append(String.format("%04x", (int) ch));
+                    } else {
+                        sb.append(ch);
+                    }
+                }
+            }
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Characters that must be escaped in a JSON string, plus those that are dangerous when the JSON is
+     * embedded in an HTML {@code <script>} block: {@code <} (prevents {@code </script>} and {@code <!--}
+     * breakout, emitted as {@code \u003c}, which is still valid JSON) and U+2028/U+2029 (line terminators).
+     */
+    private static boolean needsJsonEscape(char ch) {
+        return ch == '\\' || ch == '"' || ch < 0x20 || ch == '<' || ch == '\u2028' || ch == '\u2029';
     }
 
     /**
