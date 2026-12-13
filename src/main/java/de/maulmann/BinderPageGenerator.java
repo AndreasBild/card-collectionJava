@@ -1,5 +1,6 @@
 package de.maulmann;
 
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -97,22 +98,20 @@ public class BinderPageGenerator {
             schemaBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
             schemaBcItems.add(Map.of("name", "3D Binder", "link", BASE_URL + "/binder.html"));
 
-            String binderJsonLd = "<script type=\"application/ld+json\">\n" +
-                    "{\n" +
-                    "  \"@context\": \"https://schema.org\",\n" +
-                    "  \"@graph\": [\n" +
-                    "    " + SharedTemplates.getBreadcrumbJsonLd(schemaBcItems, BASE_URL + "/binder.html#breadcrumb") + ",\n" +
-                    "    {\n" +
-                    "      \"@type\": \"CollectionPage\",\n" +
-                    "      \"@id\": \"" + BASE_URL + "/binder.html\",\n" +
-                    "      \"name\": \"Juwan Howard 3D 9-Pocket Binder View\",\n" +
-                    "      \"description\": \"Flip through the complete Juwan Howard card collection in an interactive 3D 9-Pocket Ultra-PRO style digital binder.\",\n" +
-                    "      \"publisher\": { \"@type\": \"Person\", \"name\": \"Mauli Maulmann\" },\n" +
-                    "      \"isPartOf\": { \"@type\": \"WebSite\", \"name\": \"Maulmann Trading Cards\", \"url\": \"" + BASE_URL + "\" }\n" +
-                    "    }\n" +
-                    "  ]\n" +
-                    "}\n" +
-                    "</script>";
+            ObjectNode binderPage = JsonLd.object();
+            binderPage.put("@type", "CollectionPage");
+            binderPage.put("@id", BASE_URL + "/binder.html");
+            binderPage.put("name", "Juwan Howard 3D 9-Pocket Binder View");
+            binderPage.put("description", "Flip through the complete Juwan Howard card collection in an interactive 3D 9-Pocket Ultra-PRO style digital binder.");
+            binderPage.set("publisher", JsonLd.person("Mauli Maulmann", null));
+            ObjectNode partOf = binderPage.putObject("isPartOf");
+            partOf.put("@type", "WebSite");
+            partOf.put("name", "Maulmann Trading Cards");
+            partOf.put("url", BASE_URL);
+
+            String binderJsonLd = JsonLd.scriptBlock(
+                    JsonLd.LD_JSON_OPEN,
+                    JsonLd.graph(JsonLd.breadcrumb(schemaBcItems, BASE_URL + "/binder.html#breadcrumb"), binderPage));
             data.put("jsonLd", binderJsonLd);
 
             FileGenerator.processTemplate("binder.ftlh", data, pathOutput + "binder.html");

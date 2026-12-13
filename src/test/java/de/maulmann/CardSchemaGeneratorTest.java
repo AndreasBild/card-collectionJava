@@ -23,7 +23,7 @@ class CardSchemaGeneratorTest {
         items.add(Map.of("name", "Home", "link", "https://www.maulmann.de/index.html"));
         items.add(Map.of("name", "Fleer & SkyBox \"Collection\"", "link", "https://www.maulmann.de/Juwan-Howard-Collection.html"));
 
-        String jsonLdStr = SharedTemplates.getBreadcrumbJsonLd(items, "https://www.maulmann.de/Juwan-Howard-Collection.html#breadcrumb");
+        String jsonLdStr = JsonLd.toJson(JsonLd.breadcrumb(items, "https://www.maulmann.de/Juwan-Howard-Collection.html#breadcrumb"));
 
         assertFalse(jsonLdStr.contains("&amp;"), "JSON-LD must not contain HTML entity &amp;");
         assertTrue(jsonLdStr.contains("Fleer & SkyBox \\\"Collection\\\""), "JSON-LD must use JSON quotes escaping");

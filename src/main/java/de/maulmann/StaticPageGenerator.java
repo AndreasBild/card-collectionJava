@@ -2,6 +2,8 @@ package de.maulmann;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -62,50 +64,37 @@ public class StaticPageGenerator {
             List<Map<String, String>> indexBcItems = new ArrayList<>();
             indexBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
 
-            String indexJsonLd = "<script type=\"application/ld+json\">\n" +
-                    "{\n" +
-                    "  \"@context\": \"https://schema.org\",\n" +
-                    "  \"@graph\": [\n" +
-                    "    " + SharedTemplates.getBreadcrumbJsonLd(indexBcItems, BASE_URL + "/#breadcrumb") + ",\n" +
-                    "    {\n" +
-                    "      \"@type\": \"WebSite\",\n" +
-                    "      \"name\": \"Maulmann Trading Cards\",\n" +
-                    "      \"url\": \"" + BASE_URL + "\",\n" +
-                    "      \"description\": \"Private collection of the Juwan Howard Super Collector\",\n" +
-                    "      \"potentialAction\": {\n" +
-                    "        \"@type\": \"SearchAction\",\n" +
-                    "        \"target\": {\n" +
-                    "          \"@type\": \"EntryPoint\",\n" +
-                    "          \"urlTemplate\": \"" + BASE_URL + "/Juwan-Howard-Collection.html?search={search_term_string}\"\n" +
-                    "        },\n" +
-                    "        \"query-input\": \"required name=search_term_string\"\n" +
-                    "      }\n" +
-                    "    },\n" +
-                    "    {\n" +
-                    "      \"@type\": \"Person\",\n" +
-                    "      \"name\": \"Mauli Maulmann\",\n" +
-                    "      \"jobTitle\": \"Juwan Howard Super Collector\",\n" +
-                    "      \"url\": \"" + BASE_URL + "\",\n" +
-                    "      \"sameAs\": [\n" +
-                    "        \"https://www.instagram.com/maulmann_cards/\"\n" +
-                    "      ],\n" +
-                    "      \"knowsAbout\": [\n" +
-                    "        \"Juwan Howard\",\n" +
-                    "        \"Trading Cards\",\n" +
-                    "        \"90s Basketball Cards\",\n" +
-                    "        \"NBA Collectibles\",\n" +
-                    "        \"Precious Metal Gems\",\n" +
-                    "        \"Panini Flawless\"\n" +
-                    "      ]\n" +
-                    "    },\n" +
-                    "    {\n" +
-                    "      \"@type\": \"CollectionPage\",\n" +
-                    "      \"name\": \"Juwan Howard Masterpiece Collection\",\n" +
-                    "      \"description\": \"A massive private collection of rare Juwan Howard basketball cards.\"\n" +
-                    "    }\n" +
-                    "  ]\n" +
-                    "}\n" +
-                    "</script>";
+            ObjectNode website = JsonLd.object();
+            website.put("@type", "WebSite");
+            website.put("name", "Maulmann Trading Cards");
+            website.put("url", BASE_URL);
+            website.put("description", "Private collection of the Juwan Howard Super Collector");
+            ObjectNode searchAction = website.putObject("potentialAction");
+            searchAction.put("@type", "SearchAction");
+            ObjectNode searchTarget = searchAction.putObject("target");
+            searchTarget.put("@type", "EntryPoint");
+            searchTarget.put("urlTemplate", BASE_URL + "/Juwan-Howard-Collection.html?search={search_term_string}");
+            searchAction.put("query-input", "required name=search_term_string");
+
+            ObjectNode owner = JsonLd.person("Mauli Maulmann", BASE_URL);
+            owner.put("jobTitle", "Juwan Howard Super Collector");
+            owner.putArray("sameAs").add("https://www.instagram.com/maulmann_cards/");
+            owner.putArray("knowsAbout")
+                    .add("Juwan Howard")
+                    .add("Trading Cards")
+                    .add("90s Basketball Cards")
+                    .add("NBA Collectibles")
+                    .add("Precious Metal Gems")
+                    .add("Panini Flawless");
+
+            ObjectNode indexCollection = JsonLd.object();
+            indexCollection.put("@type", "CollectionPage");
+            indexCollection.put("name", "Juwan Howard Masterpiece Collection");
+            indexCollection.put("description", "A massive private collection of rare Juwan Howard basketball cards.");
+
+            String indexJsonLd = JsonLd.scriptBlock(
+                    JsonLd.LD_JSON_OPEN,
+                    JsonLd.graph(JsonLd.breadcrumb(indexBcItems, BASE_URL + "/#breadcrumb"), website, owner, indexCollection));
             indexData.put("jsonLd", indexJsonLd);
 
             // SEO "New In" Linkjuice internal links (1 < printRun < 10) - Limited to 6
@@ -207,49 +196,31 @@ public class StaticPageGenerator {
                             summaryHtml = generateCollectionSummaryHtml(coll, cardList, stats);
                         }
 
-                        StringBuilder itemListSb = new StringBuilder();
-                        itemListSb.append("{\n");
-                        itemListSb.append("        \"@type\": \"ItemList\",\n");
-                        itemListSb.append("        \"name\": \"").append(CardUtils.escapeJson(title.split("\\|")[0].trim())).append(" List\",\n");
-                        itemListSb.append("        \"numberOfItems\": ").append(cardList.size());
+                        String collectionTitle = title.split("\\|")[0].trim();
+                        ObjectNode itemList = JsonLd.itemList(collectionTitle + " List", cardList.size());
                         if (!cardList.isEmpty()) {
-                            itemListSb.append(",\n        \"itemListElement\": [\n");
+                            ArrayNode itemElements = itemList.putArray("itemListElement");
                             for (int i = 0; i < cardList.size(); i++) {
                                 CardJson c = cardList.get(i);
                                 CardData cd = CardPageGenerator.computeCardData(c);
                                 String cleanPlayer = CardData.cleanPlayerName(c.player());
                                 String cardTitle = cleanPlayer + " " + (c.season() != null ? c.season() : "") + " " + (c.brand() != null ? c.brand() : "") + " " + (c.variant() != null ? c.variant() : "") + " #" + (c.cardNumber() != null ? c.cardNumber() : "");
                                 String cardUrl = BASE_URL + "/" + cd.fullRelativePath.replace("../../", "");
-                                itemListSb.append("          {\n")
-                                        .append("            \"@type\": \"ListItem\",\n")
-                                        .append("            \"position\": ").append(i + 1).append(",\n")
-                                        .append("            \"name\": \"").append(CardUtils.escapeJson(cardTitle.trim())).append("\",\n")
-                                        .append("            \"url\": \"").append(CardUtils.escapeJson(cardUrl)).append("\"\n")
-                                        .append("          }").append(i < cardList.size() - 1 ? "," : "").append("\n");
+                                JsonLd.addListItem(itemElements, i + 1, cardTitle.trim(), cardUrl);
                             }
-                            itemListSb.append("        ]\n");
-                            itemListSb.append("      }");
-                        } else {
-                            itemListSb.append("\n      }");
                         }
 
-                        String jsonLd = "<script type=\"application/ld+json\">\n" +
-                                "{\n" +
-                                "  \"@context\": \"https://schema.org\",\n" +
-                                "  \"@graph\": [\n" +
-                                "    " + SharedTemplates.getBreadcrumbJsonLd(collBcItems, BASE_URL + "/" + coll + ".html#breadcrumb") + ",\n" +
-                                "    {\n" +
-                                "      \"@type\": \"CollectionPage\",\n" +
-                                "      \"@id\": \"" + BASE_URL + "/" + coll + ".html\",\n" +
-                                "      \"name\": \"" + CardUtils.escapeJson(title.split("\\|")[0].trim()) + "\",\n" +
-                                "      \"description\": \"" + CardUtils.escapeJson(description) + "\",\n" +
-                                "      \"url\": \"" + BASE_URL + "/" + coll + ".html\",\n" +
-                                "      \"publisher\": { \"@type\": \"Person\", \"name\": \"Mauli Maulmann\", \"url\": \"" + BASE_URL + "/\" },\n" +
-                                "      \"mainEntity\": " + itemListSb + "\n" +
-                                "    }\n" +
-                                "  ]\n" +
-                                "}\n" +
-                                "</script>";
+                        ObjectNode breadcrumbNode = JsonLd.breadcrumb(collBcItems, BASE_URL + "/" + coll + ".html#breadcrumb");
+                        ObjectNode collectionPage = JsonLd.object();
+                        collectionPage.put("@type", "CollectionPage");
+                        collectionPage.put("@id", BASE_URL + "/" + coll + ".html");
+                        collectionPage.put("name", collectionTitle);
+                        collectionPage.put("description", JsonLd.s(description));
+                        collectionPage.put("url", BASE_URL + "/" + coll + ".html");
+                        collectionPage.set("publisher", JsonLd.person("Mauli Maulmann", BASE_URL + "/"));
+                        collectionPage.set("mainEntity", itemList);
+
+                        String jsonLd = JsonLd.scriptBlock(JsonLd.LD_JSON_OPEN, JsonLd.graph(breadcrumbNode, collectionPage));
                         data.put("jsonLd", jsonLd);
 
                         Path sourcePath = Paths.get(pathSource, "other", coll + ".html");
@@ -261,26 +232,15 @@ public class StaticPageGenerator {
                                 try {
                                     Element faqScript = doc.selectFirst("script[type=application/ld+json]");
                                     if (faqScript != null) {
-                                        String faqJson = faqScript.data().trim();
-                                        jsonLd = "<script type=\"application/ld+json\">\n" +
-                                                "{\n" +
-                                                "  \"@context\": \"https://schema.org\",\n" +
-                                                "  \"@graph\": [\n" +
-                                                "    " + SharedTemplates.getBreadcrumbJsonLd(collBcItems, BASE_URL + "/" + coll + ".html#breadcrumb") + ",\n" +
-                                                "    {\n" +
-                                                "      \"@type\": \"CollectionPage\",\n" +
-                                                "      \"@id\": \"" + BASE_URL + "/" + coll + ".html\",\n" +
-                                                "      \"name\": \"" + CardUtils.escapeJson(title.split("\\|")[0].trim()) + "\",\n" +
-                                                "      \"description\": \"" + CardUtils.escapeJson(description) + "\",\n" +
-                                                "      \"url\": \"" + BASE_URL + "/" + coll + ".html\",\n" +
-                                                "      \"publisher\": { \"@type\": \"Person\", \"name\": \"Mauli Maulmann\", \"url\": \"" + BASE_URL + "/\" },\n" +
-                                                "      \"mainEntity\": " + itemListSb + "\n" +
-                                                "    },\n" +
-                                                "    " + faqJson + "\n" +
-                                                "  ]\n" +
-                                                "}\n" +
-                                                "</script>";
-                                        data.put("jsonLd", jsonLd);
+                                        // Parsed, not pasted as text: a malformed FAQ block can no longer corrupt the page's JSON-LD.
+                                        JsonNode faqNode = JsonLd.parse(faqScript.data());
+                                        if (faqNode == null) {
+                                            log.warn("Ignoring unparsable FAQ JSON-LD in {}", coll);
+                                        } else {
+                                            jsonLd = JsonLd.scriptBlock(
+                                                    JsonLd.LD_JSON_OPEN, JsonLd.graph(breadcrumbNode, collectionPage, faqNode));
+                                            data.put("jsonLd", jsonLd);
+                                        }
                                     }
                                 } catch (Exception e) {
                                     log.error("FAQ Extraction failed for {}", coll);
