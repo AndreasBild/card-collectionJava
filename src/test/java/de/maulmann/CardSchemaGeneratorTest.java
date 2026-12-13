@@ -10,6 +10,7 @@ import java.util.Map;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class CardSchemaGeneratorTest {
@@ -124,6 +125,56 @@ class CardSchemaGeneratorTest {
         } finally {
             CardSchemaGenerator.clearRatingCache();
         }
+    }
+
+    @Test
+    @DisplayName("every <script> opened by generateJsonLd is closed, so it can never swallow the markup that follows")
+    void testGenerateJsonLdClosesEveryScriptBlock() {
+        CardJson c = CardJson.builder()
+                .player("Juwan Howard")
+                .season("1997-98")
+                .brand("Fleer Metal Universe")
+                .variant("Precious Metal Gems Green")
+                .cardNumber("33")
+                .build();
+        CardData cardData = new CardData(c, "pmg-33");
+        cardData.seasonFolder = "1997-98";
+        cardData.filename = "juwan-howard-pmg-33.html";
+
+        for (boolean withRating : new boolean[] {false, true}) {
+            CardSchemaGenerator.clearRatingCache();
+            if (withRating) {
+                CardSchemaGenerator.setRatingProperty("pmg-33", "10:48.0");
+            }
+            try {
+                String html = CardSchemaGenerator.generateJsonLd(
+                        cardData, "desc", "title", "Juwan-Howard-Collection.html", "pmg-33", "");
+                // Marker standing in for the <link>/<script type=speculationrules> that follow in the template.
+                Document doc = Jsoup.parse("<html><head>" + html
+                        + "<link rel=\"prefetch\" href=\"next.html\"><script type=\"speculationrules\">{}</script>"
+                        + "</head><body></body></html>");
+
+                assertEquals(
+                        countOccurrences(html, "<script"),
+                        countOccurrences(html, "</script>"),
+                        "unbalanced <script> tags (withRating=" + withRating + ")");
+                assertEquals(1, doc.select("link[rel=prefetch]").size(), "prefetch link was swallowed by a script");
+                assertEquals(1, doc.select("script[type=speculationrules]").size());
+                for (Element s : doc.select("script[type=application/ld+json], script#product-schema-template")) {
+                    assertDoesNotThrow(() -> objectMapper.readTree(s.html()), "script body must be pure valid JSON");
+                }
+            } finally {
+                CardSchemaGenerator.clearRatingCache();
+            }
+        }
+    }
+
+    private static int countOccurrences(String text, String needle) {
+        int count = 0;
+        for (int i = text.indexOf(needle); i >= 0; i = text.indexOf(needle, i + needle.length())) {
+            count++;
+        }
+        return count;
     }
 
     @Test

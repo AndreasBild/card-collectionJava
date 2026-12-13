@@ -448,6 +448,11 @@ public class CardSchemaGenerator {
         }
 
         sb.append("}\n");
+        // Close the Product block opened above. It used to be left open, so browsers and crawlers read the
+        // Product JSON together with every following <link rel="prefetch"> and the speculationrules script as
+        // one (invalid) JSON document, which silently dropped the Product/aggregateRating rich result and the
+        // prefetch/prerender hints on every card page.
+        sb.append("</script>\n");
         return sb.toString();
     }
 
