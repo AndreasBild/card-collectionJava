@@ -19,6 +19,8 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Isolated service for generating JSON-LD Schema.org metadata and FAQ sections for card detail pages.
@@ -28,7 +30,9 @@ public class CardSchemaGenerator {
     private static final String BASE_URL = CardUtils.BASE_URL;
     private static final TriviaManager TRIVIA_MANAGER = TriviaManager.getInstance();
     private static final Properties RATING_CACHE = new Properties();
-    private static boolean ratingCacheLoaded = false;
+    private static final Logger log = LoggerFactory.getLogger(CardSchemaGenerator.class);
+    /** volatile: read lock-free on the hot render path, written under the class lock. */
+    private static volatile boolean ratingCacheLoaded = false;
 
     public static synchronized void loadRatingCache() {
         Path cachePath = Paths.get("output", "rating-cache.properties");
@@ -36,8 +40,8 @@ public class CardSchemaGenerator {
             try (InputStream in = Files.newInputStream(cachePath)) {
                 RATING_CACHE.clear();
                 RATING_CACHE.load(in);
-            } catch (Exception _) {
-                // Ignore
+            } catch (Exception e) {
+                log.warn("Could not load rating cache {}: {}", cachePath, e.getMessage());
             }
         }
         ratingCacheLoaded = true;
@@ -70,12 +74,14 @@ public class CardSchemaGenerator {
                 try {
                     long count = Long.parseLong(parts[0]);
                     double sum = Double.parseDouble(parts[1]);
-                    if (count > 0 && sum >= 0) {
+                    if (count > 0 && sum >= 0 && Double.isFinite(sum)) {
                         double avg = sum / count;
                         double pct = Math.min(100.0, (avg / 5.0) * 100.0);
                         return new CachedRatingData(count, sum, avg, pct);
                     }
-                } catch (Exception _) {}
+                } catch (NumberFormatException e) {
+                    log.debug("Malformed rating cache entry '{}': {}", cachedRating, e.getMessage());
+                }
             }
         }
         return new CachedRatingData(0, 0.0, 0.0, 0.0);
@@ -333,28 +339,10 @@ public class CardSchemaGenerator {
         sb.append("</script>\n");
 
         // 5. Product Schema (Active JSON-LD)
-        if (!ratingCacheLoaded) {
-            loadRatingCache();
-        }
-
-        String cachedRating = c.stableId != null ? RATING_CACHE.getProperty(c.stableId) : null;
-        if (cachedRating == null && c.filename != null) {
-            cachedRating = RATING_CACHE.getProperty(c.filename);
-        }
-
-        long ratingCount = 0;
-        double ratingSum = 0.0;
-        if (cachedRating != null) {
-            String[] parts = cachedRating.split(":", 2);
-            if (parts.length == 2) {
-                try {
-                    ratingCount = Long.parseLong(parts[0]);
-                    ratingSum = Double.parseDouble(parts[1]);
-                } catch (Exception _) {}
-            }
-        }
-
-        boolean hasCachedRating = ratingCount > 0 && ratingSum >= 0;
+        // Single source of truth for rating parsing (also loads the cache lazily).
+        CachedRatingData cachedData = getCachedRating(c);
+        long ratingCount = cachedData.ratingCount();
+        boolean hasCachedRating = ratingCount > 0;
 
         if (hasCachedRating) {
             sb.append("<script type=\"application/ld+json\">\n");
@@ -471,8 +459,7 @@ public class CardSchemaGenerator {
         }
 
         if (hasCachedRating) {
-            double rawAverage = ratingSum / ratingCount;
-            double averageRating = Math.clamp(rawAverage, 1.0, 5.0);
+            double averageRating = Math.clamp(cachedData.average(), 1.0, 5.0);
             sb.append(String.format(Locale.US,
                     ",\n  \"aggregateRating\": {\n" +
                     "    \"@type\": \"AggregateRating\",\n" +

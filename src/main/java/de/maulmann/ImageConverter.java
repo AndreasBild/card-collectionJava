@@ -362,13 +362,22 @@ public class ImageConverter {
             "C:\\Program Files\\libavif\\avifenc.exe"
         };
         for (String path : paths) {
+            Process p = null;
             try {
-                Process p = new ProcessBuilder(path, "--version").start();
-                if (p.waitFor() == 0) return path;
+                ProcessBuilder pb = new ProcessBuilder(path, "--version");
+                // Discard output so a full pipe can never block the probe.
+                pb.redirectErrorStream(true);
+                pb.redirectOutput(ProcessBuilder.Redirect.DISCARD);
+                p = pb.start();
+                if (p.waitFor(10, TimeUnit.SECONDS) && p.exitValue() == 0) return path;
             } catch (InterruptedException ie) {
                 Thread.currentThread().interrupt();
                 break;
-            } catch (Exception ignored) {}
+            } catch (IOException e) {
+                log.debug("avifenc not available at '{}': {}", path, e.getMessage());
+            } finally {
+                if (p != null && p.isAlive()) p.destroyForcibly();
+            }
         }
         return null;
     }
