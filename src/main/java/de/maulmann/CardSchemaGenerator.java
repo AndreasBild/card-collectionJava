@@ -1,8 +1,9 @@
 package de.maulmann;
 
 import static de.maulmann.CardUtils.escapeHtml;
-import static de.maulmann.CardUtils.escapeJson;
 
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import de.maulmann.TriviaManager.FaqItem;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -182,12 +183,9 @@ public class CardSchemaGenerator {
             default -> "Collection";
         };
 
-        StringBuilder sb = new StringBuilder();
-
-        sb.append("<script type=\"application/ld+json\">\n");
-        sb.append("{\n");
-        sb.append("  \"@context\": \"https://schema.org\",\n");
-        sb.append("  \"@graph\": [\n");
+        ObjectNode doc = JsonLd.object();
+        doc.put("@context", "https://schema.org");
+        ArrayNode graph = doc.putArray("@graph");
 
         // 1. BreadcrumbList
         List<Map<String, String>> bcItems = new ArrayList<>();
@@ -195,49 +193,80 @@ public class CardSchemaGenerator {
         bcItems.add(Map.of("name", collectionName, "link", BASE_URL + "/" + overviewPage));
         bcItems.add(Map.of("name", c.get("Season"), "link", BASE_URL + "/" + overviewPage + "#" + c.seasonFolder.toLowerCase()));
         bcItems.add(Map.of("name", h1Title, "link", cardUrl));
-        sb.append(SharedTemplates.getBreadcrumbJsonLd(bcItems, cardUrl + "#breadcrumb")).append(",\n");
+        graph.add(JsonLd.breadcrumb(bcItems, cardUrl + "#breadcrumb"));
 
         // 2. ItemPage Node
-        sb.append("    {\n");
-        sb.append("      \"@type\": \"ItemPage\",\n");
-        sb.append("      \"@id\": \"").append(cardUrl).append("#webpage\",\n");
-        sb.append("      \"url\": \"").append(cardUrl).append("\",\n");
-        sb.append("      \"name\": \"").append(escapeJson(h1Title)).append("\",\n");
-        sb.append("      \"description\": \"").append(escapeJson(desc)).append("\",\n");
+        ObjectNode page = graph.addObject();
+        page.put("@type", "ItemPage");
+        page.put("@id", cardUrl + "#webpage");
+        page.put("url", cardUrl);
+        page.put("name", JsonLd.s(h1Title));
+        page.put("description", JsonLd.s(desc));
         if (c.lastSoldDate != null && !c.lastSoldDate.isBlank()) {
-            sb.append("      \"dateModified\": \"").append(escapeJson(c.lastSoldDate)).append("\",\n");
+            page.put("dateModified", c.lastSoldDate);
         }
-        sb.append("      \"primaryImageOfPage\": {\n");
-        sb.append("        \"@type\": \"ImageObject\",\n");
-        sb.append("        \"@id\": \"").append(cardUrl).append("#primaryimage\",\n");
-        sb.append("        \"url\": \"").append(frontImgUrl).append("\",\n");
-        sb.append("        \"contentUrl\": \"").append(frontImgUrl).append("\",\n");
-        sb.append("        \"width\": 1200,\n");
-        sb.append("        \"height\": 1680,\n");
-        sb.append("        \"caption\": \"").append(escapeJson(h1Title)).append("\"\n");
-        sb.append("      },\n");
-        sb.append("      \"breadcrumb\": { \"@id\": \"").append(cardUrl).append("#breadcrumb\" }\n");
-        sb.append("    },\n");
+        ObjectNode primaryImage = page.putObject("primaryImageOfPage");
+        primaryImage.put("@type", "ImageObject");
+        primaryImage.put("@id", cardUrl + "#primaryimage");
+        primaryImage.put("url", frontImgUrl);
+        primaryImage.put("contentUrl", frontImgUrl);
+        primaryImage.put("width", 1200);
+        primaryImage.put("height", 1680);
+        primaryImage.put("caption", JsonLd.s(h1Title));
+        page.putObject("breadcrumb").put("@id", cardUrl + "#breadcrumb");
 
         // 3. VisualArtwork
+        graph.add(buildArtwork(c, desc, h1Title, cardUrl, frontImgUrl, backImgUrl));
+
+        // 4. FAQPage (if present)
+        if (faqItems != null && !faqItems.isEmpty()) {
+            ObjectNode faq = graph.addObject();
+            faq.put("@type", "FAQPage");
+            faq.put("name", "Frequently Asked Questions");
+            ArrayNode questions = faq.putArray("mainEntity");
+            for (FaqItem item : faqItems) {
+                addQuestion(questions, item.question(), item.answer());
+            }
+        }
+
+        // 5. Product Schema (Active JSON-LD once a rating exists, inert template otherwise)
+        // Single source of truth for rating parsing (also loads the cache lazily).
+        CachedRatingData cachedData = getCachedRating(c);
+        long ratingCount = cachedData.ratingCount();
+        boolean hasCachedRating = ratingCount > 0;
+
+        ObjectNode product = buildProduct(c, desc, h1Title, cardUrl, frontImgUrl, backImgUrl);
+        if (hasCachedRating) {
+            product.set("aggregateRating", JsonLd.aggregateRating(Math.clamp(cachedData.average(), 1.0, 5.0), ratingCount));
+        }
+
+        String productOpen = hasCachedRating
+                ? JsonLd.LD_JSON_OPEN
+                : "<script type=\"application/json\" id=\"product-schema-template\">";
+        return JsonLd.script(JsonLd.LD_JSON_OPEN, doc) + JsonLd.script(productOpen, product);
+    }
+
+    private static ObjectNode buildArtwork(CardData c, String desc, String h1Title, String cardUrl, String frontImgUrl, String backImgUrl) {
         String playerPrimary = c.get("Player");
         if (playerPrimary != null && playerPrimary.contains(",")) playerPrimary = playerPrimary.split(",")[0].trim();
         String companyName = c.get("Company");
 
-        sb.append("    {\n");
-        sb.append("      \"@type\": \"VisualArtwork\",\n");
-        sb.append("      \"@id\": \"").append(cardUrl).append("#artwork\",\n");
-        sb.append("      \"mainEntityOfPage\": \"").append(cardUrl).append("\",\n");
-        sb.append("      \"name\": \"").append(escapeJson(h1Title)).append("\",\n");
-        sb.append("      \"image\": [ \"").append(frontImgUrl).append("\", \"").append(backImgUrl).append("\" ],\n");
-        sb.append("      \"description\": \"").append(escapeJson(desc)).append("\",\n");
+        ObjectNode artwork = JsonLd.object();
+        artwork.put("@type", "VisualArtwork");
+        artwork.put("@id", cardUrl + "#artwork");
+        artwork.put("mainEntityOfPage", cardUrl);
+        artwork.put("name", JsonLd.s(h1Title));
+        artwork.putArray("image").add(frontImgUrl).add(backImgUrl);
+        artwork.put("description", JsonLd.s(desc));
         if (isValid(companyName)) {
-            sb.append("      \"creator\": { \"@type\": \"Organization\", \"name\": \"").append(escapeJson(companyName)).append("\" },\n");
+            ObjectNode creator = artwork.putObject("creator");
+            creator.put("@type", "Organization");
+            creator.put("name", companyName);
         }
 
         String year = extractYear(c.get("Season"));
         if (year != null) {
-            sb.append("      \"dateCreated\": \"").append(year).append("\",\n");
+            artwork.put("dateCreated", year);
         }
 
         String editionInfo = c.get("Serial/Print Run");
@@ -251,116 +280,88 @@ public class CardSchemaGenerator {
             }
         }
         if (isValid(editionInfo)) {
-            sb.append("      \"artEdition\": \"").append(escapeJson(editionInfo)).append("\",\n");
+            artwork.put("artEdition", editionInfo);
         }
 
-        sb.append("      \"about\": {\n");
-        sb.append("        \"@type\": \"Person\",\n");
-        sb.append("        \"name\": \"").append(escapeJson(formatMulti(c.get("Player")))).append("\"");
+        ObjectNode about = artwork.putObject("about");
+        about.put("@type", "Person");
+        about.put("name", JsonLd.s(formatMulti(c.get("Player"))));
         if (isValid(playerPrimary) && playerPrimary.equalsIgnoreCase("Juwan Howard")) {
-            sb.append(",\n        \"sameAs\": [\n");
-            sb.append("          \"https://www.wikidata.org/wiki/Q358748\",\n");
-            sb.append("          \"https://en.wikipedia.org/wiki/Juwan_Howard\",\n");
-            sb.append("          \"https://www.basketball-reference.com/players/h/howarju01.html\",\n");
-            sb.append("          \"https://www.nba.com/stats/player/434\"\n");
-            sb.append("        ],\n");
-            sb.append("        \"jobTitle\": \"Professional Basketball Player & Coach\",\n");
-            sb.append("        \"memberOf\": {\n");
-            sb.append("          \"@type\": \"SportsOrganization\",\n");
-            sb.append("          \"name\": \"National Basketball Association\"\n");
-            sb.append("        }\n");
+            about.putArray("sameAs")
+                    .add("https://www.wikidata.org/wiki/Q358748")
+                    .add("https://en.wikipedia.org/wiki/Juwan_Howard")
+                    .add("https://www.basketball-reference.com/players/h/howarju01.html")
+                    .add("https://www.nba.com/stats/player/434");
+            about.put("jobTitle", "Professional Basketball Player & Coach");
+            ObjectNode memberOf = about.putObject("memberOf");
+            memberOf.put("@type", "SportsOrganization");
+            memberOf.put("name", "National Basketball Association");
         } else if (isValid(playerPrimary)) {
             String cleanPrimary = CardPageGenerator.cleanPlayerName(playerPrimary);
-            sb.append(",\n        \"sameAs\": \"https://en.wikipedia.org/wiki/").append(escapeJson(cleanPrimary.replace(" ", "_"))).append("\"\n");
-        } else {
-            sb.append("\n");
+            about.put("sameAs", "https://en.wikipedia.org/wiki/" + cleanPrimary.replace(" ", "_"));
         }
-        sb.append("      },\n");
-        sb.append("      \"artMedium\": \"Trading Card\",\n");
+        artwork.put("artMedium", "Trading Card");
         String surface = detectArtworkSurface(c);
         if (surface != null) {
-            sb.append("      \"artworkSurface\": \"").append(escapeJson(surface)).append("\",\n");
+            artwork.put("artworkSurface", surface);
         }
-        sb.append("      \"artform\": \"Sports Memorabilia\"\n");
-        sb.append("    }");
+        artwork.put("artform", "Sports Memorabilia");
+        return artwork;
+    }
 
-        // 4. FAQPage (if present)
-        if (faqItems != null && !faqItems.isEmpty()) {
-            sb.append(",\n");
-            sb.append("    {\n");
-            sb.append("      \"@type\": \"FAQPage\",\n");
-            sb.append("      \"name\": \"Frequently Asked Questions\",\n");
-            sb.append("      \"mainEntity\": [\n");
+    private static void addQuestion(ArrayNode questions, String question, String answer) {
+        ObjectNode q = questions.addObject();
+        q.put("@type", "Question");
+        q.put("name", JsonLd.s(question));
+        ObjectNode accepted = q.putObject("acceptedAnswer");
+        accepted.put("@type", "Answer");
+        accepted.put("text", JsonLd.s(answer));
+    }
 
-            for (int i = 0; i < faqItems.size(); i++) {
-                FaqItem item = faqItems.get(i);
-                sb.append("        {\n");
-                sb.append("          \"@type\": \"Question\",\n");
-                sb.append("          \"name\": \"").append(escapeJson(item.question())).append("\",\n");
-                sb.append("          \"acceptedAnswer\": {\n");
-                sb.append("            \"@type\": \"Answer\",\n");
-                sb.append("            \"text\": \"").append(escapeJson(item.answer())).append("\"\n");
-                sb.append("          }\n");
-                sb.append("        }");
-                if (i < faqItems.size() - 1) sb.append(",");
-                sb.append("\n");
-            }
-            sb.append("      ]\n");
-            sb.append("    }\n");
-        } else {
-            sb.append("\n");
-        }
+    private static void addProperty(ArrayNode props, String name, String value) {
+        ObjectNode p = props.addObject();
+        p.put("@type", "PropertyValue");
+        p.put("name", name);
+        p.put("value", JsonLd.s(value));
+    }
 
-        sb.append("  ]\n");
-        sb.append("}\n");
-        sb.append("</script>\n");
-
-        // 5. Product Schema (Active JSON-LD)
-        // Single source of truth for rating parsing (also loads the cache lazily).
-        CachedRatingData cachedData = getCachedRating(c);
-        long ratingCount = cachedData.ratingCount();
-        boolean hasCachedRating = ratingCount > 0;
-
-        if (hasCachedRating) {
-            sb.append("<script type=\"application/ld+json\">\n");
-        } else {
-            sb.append("<script type=\"application/json\" id=\"product-schema-template\">\n");
-        }
-
-        sb.append("{\n");
-        sb.append("  \"@context\": \"https://schema.org\",\n");
-        sb.append("  \"@type\": \"Product\",\n");
-        sb.append("  \"@id\": \"").append(cardUrl).append("#product\",\n");
-        sb.append("  \"mainEntityOfPage\": \"").append(cardUrl).append("\",\n");
-        sb.append("  \"name\": \"").append(escapeJson(h1Title)).append("\",\n");
-        sb.append("  \"image\": [ \"").append(frontImgUrl).append("\", \"").append(backImgUrl).append("\" ],\n");
-        sb.append("  \"description\": \"").append(escapeJson(desc)).append("\",\n");
-        sb.append("  \"sku\": \"").append(c.stableId).append("\"");
+    private static ObjectNode buildProduct(CardData c, String desc, String h1Title, String cardUrl, String frontImgUrl, String backImgUrl) {
+        ObjectNode product = JsonLd.object();
+        product.put("@context", "https://schema.org");
+        product.put("@type", "Product");
+        product.put("@id", cardUrl + "#product");
+        product.put("mainEntityOfPage", cardUrl);
+        product.put("name", JsonLd.s(h1Title));
+        product.putArray("image").add(frontImgUrl).add(backImgUrl);
+        product.put("description", JsonLd.s(desc));
+        product.put("sku", String.valueOf(c.stableId));
 
         if (isValid(c.get("Number"))) {
-            sb.append(",\n  \"mpn\": \"").append(escapeJson(c.get("Number"))).append("\"");
+            product.put("mpn", c.get("Number"));
         }
         if (isValid(c.get("Brand"))) {
-            sb.append(",\n  \"brand\": { \"@type\": \"Brand\", \"name\": \"").append(escapeJson(c.get("Brand"))).append("\" }");
+            ObjectNode brand = product.putObject("brand");
+            brand.put("@type", "Brand");
+            brand.put("name", c.get("Brand"));
         }
         if (isValid(c.get("Company"))) {
-            sb.append(",\n  \"manufacturer\": { \"@type\": \"Organization\", \"name\": \"").append(escapeJson(c.get("Company"))).append("\" }");
+            ObjectNode manufacturer = product.putObject("manufacturer");
+            manufacturer.put("@type", "Organization");
+            manufacturer.put("name", c.get("Company"));
         }
 
         if (c.has("Grade") || c.has("Grading Co.")) {
-            sb.append(",\n  \"itemCondition\": \"https://schema.org/UsedCondition\"");
+            product.put("itemCondition", "https://schema.org/UsedCondition");
         }
 
         String color = detectColor(c.get("Variant"));
         if (color != null) {
-            sb.append(",\n  \"color\": \"").append(color).append("\"");
+            product.put("color", color);
         }
 
+        product.put("category", "Sports Trading Cards");
         if (isHolyGrail(c)) {
-            sb.append(",\n  \"category\": \"Sports Trading Cards\",\n");
-            sb.append("  \"material\": \"Premium Hobby Parallel\"");
-        } else {
-            sb.append(",\n  \"category\": \"Sports Trading Cards\"");
+            product.put("material", "Premium Hobby Parallel");
         }
 
         boolean isGemMint = false;
@@ -379,228 +380,167 @@ public class CardSchemaGenerator {
             currency = "USD";
         }
 
-        sb.append(",\n  \"offers\": {\n" +
-                  "    \"@type\": \"Offer\",\n" +
-                  "    \"price\": \"" + offerPrice + "\",\n" +
-                  "    \"priceCurrency\": \"" + currency + "\",\n" +
-                  "    \"availability\": \"https://schema.org/InStock\",\n" +
-                  "    \"itemCondition\": \"" + conditionUri + "\",\n" +
-                  "    \"seller\": { \"@type\": \"Person\", \"name\": \"Andreas Bild\" }\n" +
-                  "  }");
+        ObjectNode offer = product.putObject("offers");
+        offer.put("@type", "Offer");
+        offer.put("price", offerPrice);
+        offer.put("priceCurrency", currency);
+        offer.put("availability", "https://schema.org/InStock");
+        offer.put("itemCondition", conditionUri);
+        ObjectNode seller = offer.putObject("seller");
+        seller.put("@type", "Person");
+        seller.put("name", "Andreas Bild");
 
-        List<String> additionalProperties = new ArrayList<>();
+        ArrayNode props = JsonLd.array();
         if (isValid(c.get("Serial/Print Run"))) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Serial / Print Run\", \"value\": \"" + escapeJson(c.get("Serial/Print Run")) + "\"}");
+            addProperty(props, "Serial / Print Run", c.get("Serial/Print Run"));
         } else if (c.has("Serial")) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Serial Number\", \"value\": \"" + escapeJson(c.get("Serial")) + "\"}");
+            addProperty(props, "Serial Number", c.get("Serial"));
         }
-        if (c.has("Pack Odds")) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Pack Insertion Odds\", \"value\": \"" + escapeJson(c.get("Pack Odds")) + "\"}");
+        if (c.has("Pack Odds")) addProperty(props, "Pack Insertion Odds", c.get("Pack Odds"));
+        if (c.has("Grade")) addProperty(props, "Grade", c.get("Grade"));
+        if (c.has("Grading Co.")) addProperty(props, "Grading Company", c.get("Grading Co."));
+        if (c.certNumber != null && !c.certNumber.isBlank()) addProperty(props, "Certification Number", c.certNumber);
+        if (c.has("Rookie") && c.get("Rookie").equalsIgnoreCase("Yes")) addProperty(props, "Rookie Card", "Yes");
+        if (c.has("Autograph") && c.get("Autograph").equalsIgnoreCase("Yes")) addProperty(props, "Autograph", "Certified Authentic");
+        if (c.has("Memorabilia") && c.get("Memorabilia").equalsIgnoreCase("Yes")) addProperty(props, "Memorabilia", "Game-Used / Patch");
+        if (c.popTotal != null && c.popTotal > 0) addProperty(props, "PSA Population", String.valueOf(c.popTotal));
+        if (c.popHigher != null) addProperty(props, "PSA Higher Grades", String.valueOf(c.popHigher));
+        if (c.lastSoldDate != null && !c.lastSoldDate.isBlank()) addProperty(props, "Last Sale Date", c.lastSoldDate);
+        if (!props.isEmpty()) {
+            product.set("additionalProperty", props);
         }
-        if (c.has("Grade")) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Grade\", \"value\": \"" + escapeJson(c.get("Grade")) + "\"}");
-        }
-        if (c.has("Grading Co.")) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Grading Company\", \"value\": \"" + escapeJson(c.get("Grading Co.")) + "\"}");
-        }
-        if (c.certNumber != null && !c.certNumber.isBlank()) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Certification Number\", \"value\": \"" + escapeJson(c.certNumber) + "\"}");
-        }
-        if (c.has("Rookie") && c.get("Rookie").equalsIgnoreCase("Yes")) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Rookie Card\", \"value\": \"Yes\"}");
-        }
-        if (c.has("Autograph") && c.get("Autograph").equalsIgnoreCase("Yes")) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Autograph\", \"value\": \"Certified Authentic\"}");
-        }
-        if (c.has("Memorabilia") && c.get("Memorabilia").equalsIgnoreCase("Yes")) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Memorabilia\", \"value\": \"Game-Used / Patch\"}");
-        }
-        if (c.popTotal != null && c.popTotal > 0) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"PSA Population\", \"value\": \"" + c.popTotal + "\"}");
-        }
-        if (c.popHigher != null) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"PSA Higher Grades\", \"value\": \"" + c.popHigher + "\"}");
-        }
-        if (c.lastSoldDate != null && !c.lastSoldDate.isBlank()) {
-            additionalProperties.add("{\"@type\": \"PropertyValue\", \"name\": \"Last Sale Date\", \"value\": \"" + escapeJson(c.lastSoldDate) + "\"}");
-        }
-
-        if (!additionalProperties.isEmpty()) {
-            sb.append(",\n  \"additionalProperty\": [\n");
-            for (int i = 0; i < additionalProperties.size(); i++) {
-                sb.append("    ").append(additionalProperties.get(i));
-                if (i < additionalProperties.size() - 1) sb.append(",");
-                sb.append("\n");
-            }
-            sb.append("  ]");
-        }
-
-        if (hasCachedRating) {
-            double averageRating = Math.clamp(cachedData.average(), 1.0, 5.0);
-            sb.append(String.format(Locale.US,
-                    ",\n  \"aggregateRating\": {\n" +
-                    "    \"@type\": \"AggregateRating\",\n" +
-                    "    \"ratingValue\": %.1f,\n" +
-                    "    \"reviewCount\": %d\n" +
-                    "  }\n", averageRating, ratingCount));
-        } else {
-            sb.append("\n");
-        }
-
-        sb.append("}\n");
-        // Close the Product block opened above. It used to be left open, so browsers and crawlers read the
-        // Product JSON together with every following <link rel="prefetch"> and the speculationrules script as
-        // one (invalid) JSON document, which silently dropped the Product/aggregateRating rich result and the
-        // prefetch/prerender hints on every card page.
-        sb.append("</script>\n");
-        return sb.toString();
+        return product;
     }
 
     public static String generateRainbowJsonLd(List<Map<String, Object>> rainbowSets) {
-        StringBuilder sb = new StringBuilder();
-        sb.append("<script type=\"application/ld+json\">\n");
-        sb.append("{\n");
-        sb.append("  \"@context\": \"https://schema.org\",\n");
-        sb.append("  \"@graph\": [\n");
+        String pageUrl = BASE_URL + "/rainbows.html";
+
+        ObjectNode doc = JsonLd.object();
+        doc.put("@context", "https://schema.org");
+        ArrayNode graph = doc.putArray("@graph");
 
         // 1. CollectionPage Node
-        sb.append("    {\n");
-        sb.append("      \"@type\": \"CollectionPage\",\n");
-        sb.append("      \"@id\": \"").append(BASE_URL).append("/rainbows.html#webpage\",\n");
-        sb.append("      \"url\": \"").append(BASE_URL).append("/rainbows.html\",\n");
-        sb.append("      \"name\": \"Parallel Rainbow Tracker & Set Checklists\",\n");
-        sb.append("      \"description\": \"Tracking the hunt for complete parallel rainbow sets, PMGs, Refractors, and rare 90s basketball card variants in the Juwan Howard private vault.\",\n");
-        sb.append("      \"inLanguage\": \"en\",\n");
-        sb.append("      \"isPartOf\": { \"@type\": \"WebSite\", \"name\": \"Maulmann Private Vault\", \"url\": \"").append(BASE_URL).append("\" },\n");
-        sb.append("      \"publisher\": { \"@type\": \"Organization\", \"name\": \"Maulmann Private Vault\", \"url\": \"").append(BASE_URL).append("\" },\n");
-        sb.append("      \"about\": { \"@type\": \"Person\", \"name\": \"Juwan Howard\", \"sameAs\": \"https://en.wikipedia.org/wiki/Juwan_Howard\" },\n");
-        sb.append("      \"breadcrumb\": { \"@id\": \"").append(BASE_URL).append("/rainbows.html#breadcrumb\" },\n");
-        sb.append("      \"mainEntity\": { \"@id\": \"").append(BASE_URL).append("/rainbows.html#mainlist\" }\n");
-        sb.append("    },\n");
+        ObjectNode page = graph.addObject();
+        page.put("@type", "CollectionPage");
+        page.put("@id", pageUrl + "#webpage");
+        page.put("url", pageUrl);
+        page.put("name", "Parallel Rainbow Tracker & Set Checklists");
+        page.put("description", "Tracking the hunt for complete parallel rainbow sets, PMGs, Refractors, and rare 90s basketball card variants in the Juwan Howard private vault.");
+        page.put("inLanguage", "en");
+        ObjectNode site = page.putObject("isPartOf");
+        site.put("@type", "WebSite");
+        site.put("name", "Maulmann Private Vault");
+        site.put("url", BASE_URL);
+        ObjectNode publisher = page.putObject("publisher");
+        publisher.put("@type", "Organization");
+        publisher.put("name", "Maulmann Private Vault");
+        publisher.put("url", BASE_URL);
+        ObjectNode about = page.putObject("about");
+        about.put("@type", "Person");
+        about.put("name", "Juwan Howard");
+        about.put("sameAs", "https://en.wikipedia.org/wiki/Juwan_Howard");
+        page.putObject("breadcrumb").put("@id", pageUrl + "#breadcrumb");
+        page.putObject("mainEntity").put("@id", pageUrl + "#mainlist");
 
         // 2. BreadcrumbList Node
         List<Map<String, String>> bcItems = List.of(
                 Map.of("name", "Home", "link", BASE_URL + "/index.html"),
-                Map.of("name", "Rainbow Tracker", "link", BASE_URL + "/rainbows.html")
+                Map.of("name", "Rainbow Tracker", "link", pageUrl)
         );
-        sb.append(SharedTemplates.getBreadcrumbJsonLd(bcItems, BASE_URL + "/rainbows.html#breadcrumb")).append(",\n");
+        graph.add(JsonLd.breadcrumb(bcItems, pageUrl + "#breadcrumb"));
 
         // 3. Main ItemList Node
-        sb.append("    {\n");
-        sb.append("      \"@type\": \"ItemList\",\n");
-        sb.append("      \"@id\": \"").append(BASE_URL).append("/rainbows.html#mainlist\",\n");
-        sb.append("      \"name\": \"Juwan Howard Single-Card Parallel Rainbow Checklists\",\n");
-        sb.append("      \"numberOfItems\": ").append(rainbowSets.size()).append(",\n");
-        sb.append("      \"itemListElement\": [\n");
-
+        ObjectNode mainList = graph.addObject();
+        mainList.put("@type", "ItemList");
+        mainList.put("@id", pageUrl + "#mainlist");
+        mainList.put("name", "Juwan Howard Single-Card Parallel Rainbow Checklists");
+        mainList.put("numberOfItems", rainbowSets.size());
+        ArrayNode setElements = mainList.putArray("itemListElement");
         for (int i = 0; i < rainbowSets.size(); i++) {
-            Map<String, Object> set = rainbowSets.get(i);
-            String name = (String) set.get("name");
-            String season = (String) set.get("season");
-            String company = (String) set.get("company");
-            String brand = (String) set.get("brand");
-            String theme = (String) set.get("theme");
-            String number = (String) set.get("number");
-            int acquiredCount = (int) set.get("acquiredCount");
-            int totalCount = (int) set.get("totalCount");
-
-            @SuppressWarnings("unchecked")
-            List<Map<String, Object>> cards = (List<Map<String, Object>>) set.get("cards");
-
-            sb.append("        {\n");
-            sb.append("          \"@type\": \"ListItem\",\n");
-            sb.append("          \"position\": ").append(i + 1).append(",\n");
-            sb.append("          \"item\": {\n");
-            sb.append("            \"@type\": \"ItemList\",\n");
-            sb.append("            \"name\": \"").append(escapeJson(name)).append("\",\n");
-            sb.append("            \"description\": \"Season: ").append(escapeJson(season))
-                    .append(" | Company: ").append(escapeJson(company))
-                    .append(" | Brand: ").append(escapeJson(brand))
-                    .append(" | Set: ").append(escapeJson(theme))
-                    .append(" | Card #: ").append(escapeJson(number))
-                    .append(" | Progress: ").append(acquiredCount).append("/").append(totalCount).append(" acquired\",\n");
-            sb.append("            \"numberOfItems\": ").append(cards.size()).append(",\n");
-            sb.append("            \"itemListElement\": [\n");
-
-            for (int j = 0; j < cards.size(); j++) {
-                Map<String, Object> card = cards.get(j);
-                String variant = (String) card.get("variant");
-                String serial = (String) card.get("serial");
-                boolean acquired = Boolean.TRUE.equals(card.get("acquired"));
-                String url = card.containsKey("url") ? BASE_URL + "/" + card.get("url") : BASE_URL + "/Wantlist.html";
-                String imgPath = card.containsKey("imgPath") ? BASE_URL + "/" + card.get("imgPath") : BASE_URL + "/images/logo.png";
-                String cardTitle = card.containsKey("title") ? (String) card.get("title") : "Juwan Howard " + season + " " + brand + " " + variant + " #" + number;
-
-                sb.append("              {\n");
-                sb.append("                \"@type\": \"ListItem\",\n");
-                sb.append("                \"position\": ").append(j + 1).append(",\n");
-                sb.append("                \"item\": {\n");
-                sb.append("                  \"@type\": [\"VisualArtwork\", \"Product\"],\n");
-                sb.append("                  \"name\": \"").append(escapeJson(cardTitle)).append("\",\n");
-                sb.append("                  \"description\": \"").append(escapeJson(cardTitle)).append(" (Serial/Print Run: ").append(escapeJson(serial)).append(")\",\n");
-                sb.append("                  \"artMedium\": \"Sports Trading Card\",\n");
-                sb.append("                  \"artworkSurface\": \"").append(escapeJson(variant)).append("\",\n");
-                sb.append("                  \"category\": \"Sports Trading Cards\",\n");
-                sb.append("                  \"brand\": { \"@type\": \"Brand\", \"name\": \"").append(escapeJson(brand)).append("\" },\n");
-                sb.append("                  \"manufacturer\": { \"@type\": \"Organization\", \"name\": \"").append(escapeJson(company)).append("\" },\n");
-                sb.append("                  \"url\": \"").append(escapeJson(url)).append("\",\n");
-                sb.append("                  \"image\": \"").append(escapeJson(imgPath)).append("\",\n");
-                sb.append("                  \"offers\": {\n");
-                sb.append("                    \"@type\": \"Offer\",\n");
-                sb.append("                    \"price\": \"0.00\",\n");
-                sb.append("                    \"priceCurrency\": \"USD\",\n");
-                sb.append("                    \"availability\": \"https://schema.org/").append(acquired ? "InStock" : "OutOfStock").append("\",\n");
-                sb.append("                    \"description\": \"").append(acquired ? "Acquired parallel variant serially numbered " + escapeJson(serial) : "Unacquired target variant (" + escapeJson(serial) + ")").append("\"\n");
-                sb.append("                  }\n");
-                sb.append("                }\n");
-                sb.append("              }").append(j < cards.size() - 1 ? "," : "").append("\n");
-            }
-
-            sb.append("            ]\n");
-            sb.append("          }\n");
-            sb.append("        }").append(i < rainbowSets.size() - 1 ? "," : "").append("\n");
+            setElements.add(buildRainbowSet(rainbowSets.get(i), i + 1));
         }
 
-        sb.append("      ]\n");
-        sb.append("    },\n");
-
         // 4. FAQPage Node
-        sb.append("    {\n");
-        sb.append("      \"@type\": \"FAQPage\",\n");
-        sb.append("      \"@id\": \"").append(BASE_URL).append("/rainbows.html#faq\",\n");
-        sb.append("      \"name\": \"Parallel Rainbow Tracker FAQs\",\n");
-        sb.append("      \"mainEntity\": [\n");
-        sb.append("        {\n");
-        sb.append("          \"@type\": \"Question\",\n");
-        sb.append("          \"name\": \"What is a sports card Parallel Rainbow?\",\n");
-        sb.append("          \"acceptedAnswer\": {\n");
-        sb.append("            \"@type\": \"Answer\",\n");
-        sb.append("            \"text\": \"A Rainbow in sports card collecting represents acquiring every single parallel color, serial-numbered variant, and 1/1 Masterpiece produced for a specific card set during a release season.\"\n");
-        sb.append("          }\n");
-        sb.append("        },\n");
-        sb.append("        {\n");
-        sb.append("          \"@type\": \"Question\",\n");
-        sb.append("          \"name\": \"How is parallel rainbow completion progress calculated?\",\n");
-        sb.append("          \"acceptedAnswer\": {\n");
-        sb.append("            \"@type\": \"Answer\",\n");
-        sb.append("            \"text\": \"Completion progress is calculated by dividing the count of acquired parallel cards by the total known manufactured parallel variants in that specific card set.\"\n");
-        sb.append("          }\n");
-        sb.append("        },\n");
-        sb.append("        {\n");
-        sb.append("          \"@type\": \"Question\",\n");
-        sb.append("          \"name\": \"What happens if a parallel card variant is missing from the rainbow?\",\n");
-        sb.append("          \"acceptedAnswer\": {\n");
-        sb.append("            \"@type\": \"Answer\",\n");
-        sb.append("            \"text\": \"Unacquired parallel variants are marked as SEEKING and actively tracked on our Juwan Howard Wantlist for future acquisition.\"\n");
-        sb.append("          }\n");
-        sb.append("        }\n");
-        sb.append("      ]\n");
-        sb.append("    }\n");
-        sb.append("  ]\n");
-        sb.append("}\n");
-        sb.append("</script>\n");
+        ObjectNode faq = graph.addObject();
+        faq.put("@type", "FAQPage");
+        faq.put("@id", pageUrl + "#faq");
+        faq.put("name", "Parallel Rainbow Tracker FAQs");
+        ArrayNode questions = faq.putArray("mainEntity");
+        addQuestion(questions, "What is a sports card Parallel Rainbow?",
+                "A Rainbow in sports card collecting represents acquiring every single parallel color, serial-numbered variant, and 1/1 Masterpiece produced for a specific card set during a release season.");
+        addQuestion(questions, "How is parallel rainbow completion progress calculated?",
+                "Completion progress is calculated by dividing the count of acquired parallel cards by the total known manufactured parallel variants in that specific card set.");
+        addQuestion(questions, "What happens if a parallel card variant is missing from the rainbow?",
+                "Unacquired parallel variants are marked as SEEKING and actively tracked on our Juwan Howard Wantlist for future acquisition.");
 
-        return sb.toString();
+        return JsonLd.script(JsonLd.LD_JSON_OPEN, doc);
+    }
+
+    private static ObjectNode buildRainbowSet(Map<String, Object> set, int position) {
+        String name = (String) set.get("name");
+        String season = (String) set.get("season");
+        String company = (String) set.get("company");
+        String brand = (String) set.get("brand");
+        String theme = (String) set.get("theme");
+        String number = (String) set.get("number");
+        int acquiredCount = (int) set.get("acquiredCount");
+        int totalCount = (int) set.get("totalCount");
+
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> cards = (List<Map<String, Object>>) set.get("cards");
+
+        ObjectNode listItem = JsonLd.object();
+        listItem.put("@type", "ListItem");
+        listItem.put("position", position);
+        ObjectNode item = listItem.putObject("item");
+        item.put("@type", "ItemList");
+        item.put("name", JsonLd.s(name));
+        item.put("description", "Season: " + JsonLd.s(season)
+                + " | Company: " + JsonLd.s(company)
+                + " | Brand: " + JsonLd.s(brand)
+                + " | Set: " + JsonLd.s(theme)
+                + " | Card #: " + JsonLd.s(number)
+                + " | Progress: " + acquiredCount + "/" + totalCount + " acquired");
+        item.put("numberOfItems", cards.size());
+        ArrayNode cardElements = item.putArray("itemListElement");
+
+        for (int j = 0; j < cards.size(); j++) {
+            Map<String, Object> card = cards.get(j);
+            String variant = (String) card.get("variant");
+            String serial = (String) card.get("serial");
+            boolean acquired = Boolean.TRUE.equals(card.get("acquired"));
+            String url = card.containsKey("url") ? BASE_URL + "/" + card.get("url") : BASE_URL + "/Wantlist.html";
+            String imgPath = card.containsKey("imgPath") ? BASE_URL + "/" + card.get("imgPath") : BASE_URL + "/images/logo.png";
+            String cardTitle = card.containsKey("title") ? (String) card.get("title") : "Juwan Howard " + season + " " + brand + " " + variant + " #" + number;
+
+            ObjectNode cardItem = cardElements.addObject();
+            cardItem.put("@type", "ListItem");
+            cardItem.put("position", j + 1);
+            ObjectNode artwork = cardItem.putObject("item");
+            artwork.putArray("@type").add("VisualArtwork").add("Product");
+            artwork.put("name", JsonLd.s(cardTitle));
+            artwork.put("description", JsonLd.s(cardTitle) + " (Serial/Print Run: " + JsonLd.s(serial) + ")");
+            artwork.put("artMedium", "Sports Trading Card");
+            artwork.put("artworkSurface", JsonLd.s(variant));
+            artwork.put("category", "Sports Trading Cards");
+            ObjectNode brandNode = artwork.putObject("brand");
+            brandNode.put("@type", "Brand");
+            brandNode.put("name", JsonLd.s(brand));
+            ObjectNode manufacturer = artwork.putObject("manufacturer");
+            manufacturer.put("@type", "Organization");
+            manufacturer.put("name", JsonLd.s(company));
+            artwork.put("url", url);
+            artwork.put("image", imgPath);
+            ObjectNode offer = artwork.putObject("offers");
+            offer.put("@type", "Offer");
+            offer.put("price", "0.00");
+            offer.put("priceCurrency", "USD");
+            offer.put("availability", "https://schema.org/" + (acquired ? "InStock" : "OutOfStock"));
+            offer.put("description", acquired
+                    ? "Acquired parallel variant serially numbered " + JsonLd.s(serial)
+                    : "Unacquired target variant (" + JsonLd.s(serial) + ")");
+        }
+        return listItem;
     }
 
     private static final Pattern YEAR_PATTERN = Pattern.compile("\\b(19\\d{2}|20\\d{2})\\b");
