@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -109,12 +110,14 @@ public class CardPageGenerator {
             generateSubPagesMultithreaded(filteredJuwanCards, "Juwan-Howard-Collection.html");
         }
 
-        Map<String, String> otherJsonBuckets = Map.of(
-                "content/json/baseball.json", "Baseball.html",
-                "content/json/flawless.json", "Flawless.html",
-                "content/json/wantlist.json", "Wantlist.html",
-                "content/json/panini.json", "Panini.html"
-        );
+        // Insertion-ordered on purpose: Map.of iterates in an order that is randomised per JVM start, which made
+        // Duplicates.txt, llms-full.txt and sitemap-highlights.xml differ between otherwise identical builds
+        // (noisy diffs, impossible to verify refactors byte for byte).
+        Map<String, String> otherJsonBuckets = new LinkedHashMap<>();
+        otherJsonBuckets.put("content/json/baseball.json", "Baseball.html");
+        otherJsonBuckets.put("content/json/flawless.json", "Flawless.html");
+        otherJsonBuckets.put("content/json/wantlist.json", "Wantlist.html");
+        otherJsonBuckets.put("content/json/panini.json", "Panini.html");
 
         for (Map.Entry<String, String> entry : otherJsonBuckets.entrySet()) {
             String jsonPath = entry.getKey();
