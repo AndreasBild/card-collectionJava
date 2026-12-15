@@ -4,7 +4,7 @@ Search rankings depend on **stable individual card URLs**. Once a card page URL 
 
 ## Rules
 - **Never change** the URL, file name, slug, or canonical of any existing card page, including the appended hash value (the stable ID in the HTML file name).
-- The hash is produced by [`CardData.generateStableId`](file:///src/main/java/de/maulmann/CardData.java): the first 4 bytes (8 hex chars) of the MD5 over the `relevantKeys` attributes (`Player`, `Team`, `Season`, `Company`, `Brand`, `Theme`, `Variant`, `Number`, `Serial`, `Print Run`, `Serial/Print Run`, `Grade`), in that order, with the exact `key:value|` formatting and trimming/first-name-comma rules.
+- The hash is produced by [`CardData.generateStableId`](file:///src/main/java/de/maulmann/model/CardData.java): the first 4 bytes (8 hex chars) of the MD5 over the `relevantKeys` attributes (`Player`, `Team`, `Season`, `Company`, `Brand`, `Theme`, `Variant`, `Number`, `Serial`, `Print Run`, `Serial/Print Run`, `Grade`), in that order, with the exact `key:value|` formatting and trimming/first-name-comma rules.
 - Do **not** modify, in any way that alters its output: the key list or order, normalization, separator, digest algorithm, or truncation length.
 - Do **not** change URL construction, slug generation, canonical tags, sitemap `<loc>` entries, or internal link generation for existing cards.
 - Do **not** rename generated HTML or image files (`name.avif`, `-200w/-400w/-600w/-900w`).

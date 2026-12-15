@@ -171,7 +171,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>${org.codehaus.mojo.version}</version>
                 <configuration>
-                    <mainClass>de.maulmann.SiteBuilderPipeline</mainClass>
+                    <mainClass>de.maulmann.pipeline.SiteBuilderPipeline</mainClass>
                     <cleanupDaemonThreads>false</cleanupDaemonThreads>
                 </configuration>
                 <executions>
@@ -181,7 +181,7 @@
                             <goal>java</goal>
                         </goals>
                         <configuration>
-                            <mainClass>de.maulmann.LocalDevPipeline</mainClass>
+                            <mainClass>de.maulmann.pipeline.LocalDevPipeline</mainClass>
                         </configuration>
                     </execution>
                     <execution>
@@ -190,7 +190,7 @@
                             <goal>java</goal>
                         </goals>
                         <configuration>
-                            <mainClass>de.maulmann.SiteBuilderPipeline</mainClass>
+                            <mainClass>de.maulmann.pipeline.SiteBuilderPipeline</mainClass>
                         </configuration>
                     </execution>
                     <execution>
@@ -199,7 +199,7 @@
                             <goal>java</goal>
                         </goals>
                         <configuration>
-                            <mainClass>de.maulmann.CardMarketEnricher</mainClass>
+                            <mainClass>de.maulmann.market.CardMarketEnricher</mainClass>
                         </configuration>
                     </execution>
                     <execution>
@@ -208,7 +208,7 @@
                             <goal>java</goal>
                         </goals>
                         <configuration>
-                            <mainClass>de.maulmann.SportsCardsProParser</mainClass>
+                            <mainClass>de.maulmann.market.SportsCardsProParser</mainClass>
                         </configuration>
                     </execution>
                     <execution>
@@ -217,7 +217,7 @@
                             <goal>java</goal>
                         </goals>
                         <configuration>
-                            <mainClass>de.maulmann.TcdbParser</mainClass>
+                            <mainClass>de.maulmann.market.TcdbParser</mainClass>
                         </configuration>
                     </execution>
                     <execution>
@@ -226,7 +226,7 @@
                             <goal>java</goal>
                         </goals>
                         <configuration>
-                            <mainClass>de.maulmann.MrtorteBeckettEnricher</mainClass>
+                            <mainClass>de.maulmann.market.MrtorteBeckettEnricher</mainClass>
                         </configuration>
                     </execution>
                 </executions>

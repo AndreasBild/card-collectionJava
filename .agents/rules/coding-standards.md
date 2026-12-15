@@ -14,6 +14,6 @@
 - **Javadoc:** Provide concise Javadoc explaining *why* non-obvious architecture choices or performance optimizations were made.
 
 ## 4. Google Cloud Firestore & Backend Resilience
-- **Client Architecture:** Use `com.google.firebase:firebase-admin` via [`FirebaseConfigManager.java`](file:///Users/andreasbild/IdeaProjects/card-collectionJava/src/main/java/de/maulmann/FirebaseConfigManager.java) and merge ratings dynamically via [`FirestoreRatingInjector.java`](file:///Users/andreasbild/IdeaProjects/card-collectionJava/src/main/java/de/maulmann/FirestoreRatingInjector.java).
+- **Client Architecture:** Use `com.google.firebase:firebase-admin` via [`FirebaseConfigManager.java`](file:///Users/andreasbild/IdeaProjects/card-collectionJava/src/main/java/de/maulmann/firebase/FirebaseConfigManager.java) and merge ratings dynamically via [`FirestoreRatingInjector.java`](file:///Users/andreasbild/IdeaProjects/card-collectionJava/src/main/java/de/maulmann/firebase/FirestoreRatingInjector.java).
 - **Graceful Offline Mode:** `LocalDevPipeline` must always function locally in offline/fallback mode if Firestore credentials are missing or network is unreachable.
 - **Batching & Backoff:** Batch Firestore writes using `WriteBatch` ($\le 500$ operations per batch) and wrap remote calls with exponential backoff.

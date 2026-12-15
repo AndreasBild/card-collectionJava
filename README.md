@@ -3,7 +3,7 @@
 [![Java 27](https://img.shields.io/badge/Java-27%20Preview-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org/)
 [![Maven Build & CI](https://img.shields.io/badge/Build-Maven%203.9+-C71A36?logo=apachemaven&logoColor=white)](pom.xml)
 [![Zero-JS Performance](https://img.shields.io/badge/Performance-Core%20Web%20Vitals%20100-brightgreen)](https://www.maulmann.de)
-[![LLMO & SEO](https://img.shields.io/badge/SEO-Schema.org%20JSON--LD-blue)](src/main/java/de/maulmann/CardSchemaGenerator.java)
+[![LLMO & SEO](https://img.shields.io/badge/SEO-Schema.org%20JSON--LD-blue)](src/main/java/de/maulmann/seo/CardSchemaGenerator.java)
 [![Code Style: Spotless](https://img.shields.io/badge/Code%20Style-Spotless%20Google%20Java-blue)](pom.xml)
 
 > **High-Performance Static Site Generator (SSG) & Publishing Pipeline** for [maulmann.de](https://www.maulmann.de) – the ultimate Juwan Howard Super Collector Archive and Showcase.
@@ -14,11 +14,11 @@
 
 - **⚡ Zero / Micro-JS Architecture:** Blazing-fast static delivery with zero layout shifts ($\text{CLS} = 0$, $\text{LCP} < 1.2\text{s}$).
 - **🖼️ Pure AVIF Next-Gen Image Engine:** Multi-threaded responsive AVIF generation (`.avif`, `200w`, `400w`, `600w`, `900w`) via Virtual Threads and `avifenc`, with automated orphan image sweeping and fallback generation.
-- **🤖 LLM & Search Engine Optimization (LLMO/SEO):** Comprehensive **Schema.org JSON-LD** structured data for every card entity via [`CardSchemaGenerator`](file:///src/main/java/de/maulmann/CardSchemaGenerator.java), canonical URLs, Open Graph, Twitter Cards, `llms.txt`, and XML image sitemaps.
+- **🤖 LLM & Search Engine Optimization (LLMO/SEO):** Comprehensive **Schema.org JSON-LD** structured data for every card entity via [`CardSchemaGenerator`](file:///src/main/java/de/maulmann/seo/CardSchemaGenerator.java), canonical URLs, Open Graph, Twitter Cards, `llms.txt`, and XML image sitemaps.
 - **🗜️ Pre-Compressed Asset Pipeline:** Automated in-place minification and synchronous companion compression (**GZIP** `.gz` and **Brotli** `.br`).
 - **🔄 Incremental & Cache-Aware Builds:** Deterministic timestamp caching (`generation-timestamps.properties`) preventing redundant rendering.
-- **📖 3D 9-Pocket Collector's Binder:** Realistic 3D flip-page binder view ([`binder.html`](file:///src/main/java/de/maulmann/BinderPageGenerator.java)) with keyboard navigation and page jump shortcuts.
-- **🌈 Parallel Rainbow Tracker:** Strict single-card parallel completion matrix ([`rainbows.html`](file:///src/main/java/de/maulmann/RainbowPageGenerator.java)) with visual progress indicators and rare 1/1 badges.
+- **📖 3D 9-Pocket Collector's Binder:** Realistic 3D flip-page binder view ([`binder.html`](file:///src/main/java/de/maulmann/pages/BinderPageGenerator.java)) with keyboard navigation and page jump shortcuts.
+- **🌈 Parallel Rainbow Tracker:** Strict single-card parallel completion matrix ([`rainbows.html`](file:///src/main/java/de/maulmann/pages/RainbowPageGenerator.java)) with visual progress indicators and rare 1/1 badges.
 - **🔍 Side-by-Side Spec Comparison Matrix:** Compare multiple cards with front/back scan synchronization, difference-highlighting, and direct URL sharing (`#compare=...`).
 - **📱 PWA Offline & Security Hardened:** Offline AVIF image caching (LRU 250), Service Worker navigation preload, app shortcuts, strict Content Security Policy (CSP), and permissions policies.
 - **☁️ Cloud & Discovery Integration:**
@@ -56,7 +56,7 @@ mvn exec:java@local -Dexec.args="--serve"
 Executes full site generation, image optimization, minification, compression, Firestore sync, sitemaps, and deployment triggers:
 ```bash
 mvn exec:java@prod
-# or: mvn clean compile exec:java -Dexec.mainClass="de.maulmann.SiteBuilderPipeline"
+# or: mvn clean compile exec:java -Dexec.mainClass="de.maulmann.pipeline.SiteBuilderPipeline"
 ```
 
 ### 3. Code Quality & Test Suite
