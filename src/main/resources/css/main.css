@@ -817,7 +817,7 @@ tr:hover {
     margin-bottom: 44px;
     scroll-margin-top: 140px;
     content-visibility: auto;
-    contain-intrinsic-size: 800px;
+    contain-intrinsic-size: auto 800px;
 }
 
 .season-table-wrapper th {
@@ -2310,6 +2310,8 @@ figcaption {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 1.5rem;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
 }
 
 .rainbow-set-header {
@@ -3925,62 +3927,6 @@ img[loading="lazy"] {
 img[loading="lazy"].loaded,
 img[loading="lazy"]:not([src=""]) {
     opacity: 1;
-}
-
-/* --- HIGH-CONTRAST PRINT STYLESHEET --- */
-@media print {
-    body {
-        background: #fff !important;
-        color: #000 !important;
-        font-size: 10pt;
-    }
-
-    header.topnav, footer.detail-footer, .detail-footer, .topnav, #topnav,
-    .collection-controls, .view-mode-bar, .back-to-top-btn,
-    .compare-sticky-bar, .consent-banner, #consent-banner,
-    .cookie-banner, .carousel-nav, .search-container,
-    .share-btn, .vote-container, .star-rating-widget,
-    .filter-result-bar, .season-jump-bar {
-        display: none !important;
-    }
-
-    main.detail-main, .container, .page-container {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    table {
-        border-collapse: collapse !important;
-        width: 100% !important;
-        color: #000 !important;
-    }
-
-    th, td {
-        border: 1px solid #ccc !important;
-        color: #000 !important;
-        background: #fff !important;
-        padding: 5px 8px !important;
-        font-size: 9pt !important;
-    }
-
-    th {
-        background-color: #f3f4f6 !important;
-        font-weight: bold !important;
-    }
-
-    a {
-        color: #000 !important;
-        text-decoration: none !important;
-    }
-
-    .rainbow-set-card, .wantlist-card-item, .metric-card {
-        border: 1px solid #ddd !important;
-        background: #fff !important;
-        color: #000 !important;
-        box-shadow: none !important;
-        page-break-inside: avoid;
-    }
 }
 
 /* ==========================================================================

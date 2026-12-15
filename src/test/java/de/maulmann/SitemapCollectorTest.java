@@ -118,4 +118,45 @@ class SitemapCollectorTest {
         assertTrue(collector.cardGroupEntries().isEmpty());
         assertEquals(0, collector.imagesAdded());
     }
+
+    @Test
+    @DisplayName("error.html and offline.html are excluded from core sitemap and binder/rainbows omit image:image entries")
+    void excludesNonIndexablePagesAndAggregateImages() throws Exception {
+        java.nio.file.Files.writeString(tempDir.resolve("index.html"),
+                "<html><head><title>Home</title></head><body><img src=\"images/hero-400w.avif\" alt=\"Hero\"></body></html>");
+        java.nio.file.Files.writeString(tempDir.resolve("error.html"),
+                "<html><head><title>Error</title></head><body>Error</body></html>");
+        java.nio.file.Files.writeString(tempDir.resolve("offline.html"),
+                "<html><head><title>Offline</title></head><body>Offline</body></html>");
+        java.nio.file.Files.writeString(tempDir.resolve("binder.html"),
+                "<html><head><title>Binder</title></head><body><img src=\"images/c1-400w.avif\"><img src=\"images/c2-400w.avif\"></body></html>");
+        java.nio.file.Files.writeString(tempDir.resolve("rainbows.html"),
+                "<html><head><title>Rainbows</title></head><body><img src=\"images/r1-200w.avif\"></body></html>");
+
+        SitemapCollector collector = new SitemapCollector(tempDir, TODAY);
+        collector.collectCorePages();
+
+        List<String> relPaths = collector.mainEntries().stream().map(SitemapUrlEntry::relativePath).toList();
+        assertFalse(relPaths.contains("error.html"), "error.html must be excluded from sitemap");
+        assertFalse(relPaths.contains("offline.html"), "offline.html must be excluded from sitemap");
+        assertTrue(collector.coreLinks().stream().noneMatch(m -> "error.html".equals(m.get("url")) || "offline.html".equals(m.get("url"))));
+
+        SitemapUrlEntry binderEntry = collector.mainEntries().stream()
+                .filter(e -> "binder.html".equals(e.relativePath()))
+                .findFirst()
+                .orElseThrow();
+        assertTrue(binderEntry.images().isEmpty(), "binder.html must not emit image:image entries in sitemap-main.xml");
+
+        SitemapUrlEntry rainbowsEntry = collector.mainEntries().stream()
+                .filter(e -> "rainbows.html".equals(e.relativePath()))
+                .findFirst()
+                .orElseThrow();
+        assertTrue(rainbowsEntry.images().isEmpty(), "rainbows.html must not emit image:image entries in sitemap-main.xml");
+
+        SitemapUrlEntry indexEntry = collector.mainEntries().stream()
+                .filter(e -> "index.html".equals(e.relativePath()))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(1, indexEntry.images().size());
+    }
 }

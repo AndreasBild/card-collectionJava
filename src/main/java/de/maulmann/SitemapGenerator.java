@@ -283,7 +283,7 @@ public class SitemapGenerator {
             String footerHtml = SharedTemplates.getFooter("");
 
             List<Map<String, String>> bcItems = new ArrayList<>();
-            bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
+            bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/"));
             bcItems.add(Map.of("name", "Sitemap", "link", BASE_URL + "/sitemap.html"));
 
             ObjectNode sitemapPage = JsonLd.object();

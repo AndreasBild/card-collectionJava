@@ -123,6 +123,16 @@ final class CardPageModel {
         String scanTitleTail = formatMulti(c.get("Player")) + " " + c.get("Season") + " " + c.get("Brand") + " " + c.get("Variant");
         data.put("frontImgTitle", CardMetadataRenderer.getPrimaryPlayer(c) + " Private Collection - Front scan: " + scanTitleTail);
         data.put("backImgTitle", CardMetadataRenderer.getPrimaryPlayer(c) + " Private Collection - Back scan: " + scanTitleTail);
+
+        String resolvedImageBase = CardImageResolver.resolveDiskImageBase(c.seasonFolder, c.getRawImageBase(), c);
+        boolean frontLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "front");
+        boolean backLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "back");
+        data.put("frontImgWidth", frontLandscape ? 840 : 600);
+        data.put("frontImgHeight", frontLandscape ? 600 : 840);
+        data.put("backImgWidth", backLandscape ? 840 : 600);
+        data.put("backImgHeight", backLandscape ? 600 : 840);
+        data.put("frontOrientationClass", frontLandscape ? "is-landscape" : "is-portrait");
+        data.put("buildId", SharedTemplates.getBuildId());
     }
 
     /** The specification table: every value falls back to "-" when it is not meaningful for display. */

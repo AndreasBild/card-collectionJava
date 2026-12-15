@@ -43,6 +43,10 @@ public class SharedTemplates {
     // 3. Generate a stable cache buster ID derived from css/main.css content hash
     static String BUILD_ID = calculateBuildId();
 
+    public static String getBuildId() {
+        return BUILD_ID;
+    }
+
     public static void setBuildId(String id) {
         BUILD_ID = id;
     }
@@ -52,6 +56,8 @@ public class SharedTemplates {
             String[] resourcePaths = {
                     "/css/main.css",
                     "/pwa/collector-features.js",
+                    "/pwa/card-detail.js",
+                    "/pwa/collection-overview.js",
                     "/pwa/serviceWorker.js",
                     "/templates/head.html",
                     "/templates/card-detail.ftlh",
@@ -124,7 +130,10 @@ public class SharedTemplates {
         String template = loadResource("/templates/opengraph.html");
 
         String pageUrl;
-        if (page.startsWith("http://") || page.startsWith("https://")) {
+        if (page == null || page.isBlank() || page.equals("/") || page.equals("index.html") || page.equals("/index.html")
+                || page.equals(CardUtils.BASE_URL + "/index.html") || page.equals(CardUtils.BASE_URL + "/")) {
+            pageUrl = CardUtils.BASE_URL + "/";
+        } else if (page.startsWith("http://") || page.startsWith("https://")) {
             pageUrl = page;
         } else {
             String cleanPage = page.startsWith("/") ? page.substring(1) : page;
@@ -170,7 +179,16 @@ public class SharedTemplates {
 
     public static String getSeo(String page, String description) {
         String template = loadResource("/templates/seo.html");
-        return template.replace("{{PAGE}}", page)
+        String cleanPage = page == null ? "" : (page.startsWith("/") ? page.substring(1) : page);
+        String canonicalUrl = (cleanPage.isEmpty() || cleanPage.equals("index.html"))
+                ? CardUtils.BASE_URL + "/"
+                : CardUtils.BASE_URL + "/" + cleanPage;
+        String robots = (cleanPage.equals("error.html") || cleanPage.equals("offline.html"))
+                ? "noindex, nofollow"
+                : "index, follow, max-image-preview:large, max-snippet:-1";
+        return template.replace("{{ROBOTS}}", robots)
+                .replace("{{CANONICAL_URL}}", canonicalUrl)
+                .replace("{{PAGE}}", cleanPage)
                 .replace("{{DESCRIPTION}}", escapeHtml(description));
     }
 

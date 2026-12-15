@@ -44,7 +44,8 @@ class WebAssetSpecTest {
         assertSpec("main.css", "text/css; charset=utf-8", LONG, AssetTransform.MINIFY_CSS, true);
         assertSpec("collector-features.js", "application/javascript; charset=utf-8", LONG, AssetTransform.NONE, true);
         assertSpec("manifest.json", "application/json; charset=utf-8", SHORT, AssetTransform.NONE, true);
-        assertSpec("rss.xml", "application/xml; charset=utf-8", SHORT, AssetTransform.NONE, true);
+        assertSpec("rss.xml", "application/xml; charset=utf-8", SHORT, AssetTransform.NONE, false);
+        assertSpec("opensearch.xml", "application/xml; charset=utf-8", SHORT, AssetTransform.NONE, false);
         assertSpec("style.xsl", "application/xml; charset=utf-8", SHORT, AssetTransform.NONE, true);
         assertSpec("favicon.ico", "image/x-icon", LONG, AssetTransform.NONE, false);
         assertSpec("robots.txt", "text/plain; charset=utf-8", SHORT, AssetTransform.NONE, false);

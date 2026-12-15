@@ -44,7 +44,7 @@ final class RainbowSchema {
 
         // 2. BreadcrumbList Node
         List<Map<String, String>> bcItems = List.of(
-                Map.of("name", "Home", "link", BASE_URL + "/index.html"),
+                Map.of("name", "Home", "link", BASE_URL + "/"),
                 Map.of("name", "Rainbow Tracker", "link", pageUrl)
         );
         graph.add(JsonLd.breadcrumb(bcItems, pageUrl + "#breadcrumb"));
@@ -89,11 +89,27 @@ final class RainbowSchema {
         @SuppressWarnings("unchecked")
         List<Map<String, Object>> cards = (List<Map<String, Object>>) set.get("cards");
 
+        String representativeUrl = BASE_URL + "/rainbows.html";
+        String representativeImg = BASE_URL + "/" + FileGenerator.DEFAULT_IMAGE;
+        if (cards != null) {
+            for (Map<String, Object> card : cards) {
+                if (Boolean.TRUE.equals(card.get("acquired"))) {
+                    if (card.containsKey("url")) {
+                        representativeUrl = BASE_URL + "/" + card.get("url");
+                    }
+                    if (card.containsKey("imgPath")) {
+                        representativeImg = BASE_URL + "/" + card.get("imgPath");
+                    }
+                    break;
+                }
+            }
+        }
+
         ObjectNode listItem = JsonLd.object();
         listItem.put("@type", "ListItem");
         listItem.put("position", position);
         ObjectNode item = listItem.putObject("item");
-        item.put("@type", "ItemList");
+        item.put("@type", "Collection");
         item.put("name", JsonLd.s(name));
         item.put("description", "Season: " + JsonLd.s(season)
                 + " | Company: " + JsonLd.s(company)
@@ -101,45 +117,9 @@ final class RainbowSchema {
                 + " | Set: " + JsonLd.s(theme)
                 + " | Card #: " + JsonLd.s(number)
                 + " | Progress: " + acquiredCount + "/" + totalCount + " acquired");
-        item.put("numberOfItems", cards.size());
-        ArrayNode cardElements = item.putArray("itemListElement");
-
-        for (int j = 0; j < cards.size(); j++) {
-            Map<String, Object> card = cards.get(j);
-            String variant = (String) card.get("variant");
-            String serial = (String) card.get("serial");
-            boolean acquired = Boolean.TRUE.equals(card.get("acquired"));
-            String url = card.containsKey("url") ? BASE_URL + "/" + card.get("url") : BASE_URL + "/Wantlist.html";
-            String imgPath = card.containsKey("imgPath") ? BASE_URL + "/" + card.get("imgPath") : BASE_URL + "/images/logo.png";
-            String cardTitle = card.containsKey("title") ? (String) card.get("title") : "Juwan Howard " + season + " " + brand + " " + variant + " #" + number;
-
-            ObjectNode cardItem = cardElements.addObject();
-            cardItem.put("@type", "ListItem");
-            cardItem.put("position", j + 1);
-            ObjectNode artwork = cardItem.putObject("item");
-            artwork.putArray("@type").add("VisualArtwork").add("Product");
-            artwork.put("name", JsonLd.s(cardTitle));
-            artwork.put("description", JsonLd.s(cardTitle) + " (Serial/Print Run: " + JsonLd.s(serial) + ")");
-            artwork.put("artMedium", "Sports Trading Card");
-            artwork.put("artworkSurface", JsonLd.s(variant));
-            artwork.put("category", "Sports Trading Cards");
-            ObjectNode brandNode = artwork.putObject("brand");
-            brandNode.put("@type", "Brand");
-            brandNode.put("name", JsonLd.s(brand));
-            ObjectNode manufacturer = artwork.putObject("manufacturer");
-            manufacturer.put("@type", "Organization");
-            manufacturer.put("name", JsonLd.s(company));
-            artwork.put("url", url);
-            artwork.put("image", imgPath);
-            ObjectNode offer = artwork.putObject("offers");
-            offer.put("@type", "Offer");
-            offer.put("price", "0.00");
-            offer.put("priceCurrency", "USD");
-            offer.put("availability", "https://schema.org/" + (acquired ? "InStock" : "OutOfStock"));
-            offer.put("description", acquired
-                    ? "Acquired parallel variant serially numbered " + JsonLd.s(serial)
-                    : "Unacquired target variant (" + JsonLd.s(serial) + ")");
-        }
+        item.put("numberOfItems", cards != null ? cards.size() : totalCount);
+        item.put("url", representativeUrl);
+        item.put("image", representativeImg);
         return listItem;
     }
 }

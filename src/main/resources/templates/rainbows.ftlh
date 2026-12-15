@@ -114,7 +114,7 @@ ${topNavHtml?no_esc}
                         <#list set.cards as card>
                             <#if card.acquired>
                                 <div class="rainbow-item acquired ${card.orientationClass!'is-portrait'}">
-                                    <a href="${card.url}?from=rainbows" title="View details for ${card.title} (${card.variant})" class="rainbow-card-link">
+                                    <a href="${card.url}" title="View details for ${card.title} (${card.variant})" class="rainbow-card-link">
                                         <figure class="rainbow-card-figure">
                                             <picture class="rainbow-card-media">
                                                 <source type="image/avif"

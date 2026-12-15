@@ -31,9 +31,9 @@ ${topNavHtml?no_esc}
         <div class="binder-quick-jump">
             <label for="pageSelect" class="sr-only">Jump to page:</label>
             <select id="pageSelect" class="binder-select" onchange="jumpToPage(this.value)" aria-label="Jump directly to binder page">
-                <#if binderPages??>
-                    <#list binderPages as page>
-                        <option value="${page?index + 1}">Page ${page?index + 1}</option>
+                <#if (totalPages!1) gte 1>
+                    <#list 1..(totalPages!1) as pNum>
+                        <option value="${pNum}">Page ${pNum}</option>
                     </#list>
                 </#if>
             </select>
@@ -57,69 +57,73 @@ ${topNavHtml?no_esc}
                 <div class="binder-ring ring-3"></div>
             </div>
 
-            <!-- BINDER PAGES CONTAINER -->
+            <!-- BINDER ACTIVE PAGE CONTAINER (Page 1 SSR; subsequent pages hydrated from binder-data.json) -->
             <div class="binder-pages-wrapper">
-                <#if binderPages?? && (binderPages?size > 0)>
-                    <#list binderPages as page>
-                        <div class="binder-sheet <#if page?index == 0>active-sheet<#else>hidden-sheet</#if>" id="sheet-${page?index + 1}" data-page-index="${page?index + 1}">
-                            <div class="pocket-grid-9">
-                                <#list page as slot>
-                                    <#if slot.isEmpty?? && slot.isEmpty>
-                                        <div class="pocket-slot empty-pocket" aria-hidden="true">
-                                            <div class="pocket-sleeve-weld"></div>
-                                            <div class="empty-slot-watermark">
-                                                <span class="empty-icon">🛡️</span>
-                                                <span class="empty-text">Empty Sleeve</span>
-                                            </div>
+                <#if firstPageSlots?? && (firstPageSlots?size > 0)>
+                    <div class="binder-sheet active-sheet" id="binderActiveSheet" data-page-index="1">
+                        <div class="pocket-grid-9" id="binderPocketGrid">
+                            <#list firstPageSlots as slot>
+                                <#if slot.isEmpty?? && slot.isEmpty>
+                                    <div class="pocket-slot empty-pocket" aria-hidden="true">
+                                        <div class="pocket-sleeve-weld"></div>
+                                        <div class="empty-slot-watermark">
+                                            <span class="empty-icon">🛡️</span>
+                                            <span class="empty-text">Empty Sleeve</span>
                                         </div>
-                                    <#else>
-                                        <div class="pocket-slot">
-                                            <div class="pocket-sleeve-weld"></div>
-                                            <div class="pocket-sleeve-glare" aria-hidden="true"></div>
+                                    </div>
+                                <#else>
+                                    <div class="pocket-slot">
+                                        <div class="pocket-sleeve-weld"></div>
+                                        <div class="pocket-sleeve-glare" aria-hidden="true"></div>
 
-                                            <!-- CARD FLIP CONTAINER INSIDE POCKET -->
-                                            <div class="pocket-card-flip" onclick="togglePocketCardFlip(this)" title="Tap to flip card • Click icon to open details">
-                                                <div class="pocket-card-inner">
-                                                    <!-- FRONT FACE -->
-                                                    <div class="pocket-card-front ${slot.frontOrientationClass!'is-portrait'}">
-                                                        <picture class="pocket-picture">
-                                                            <source type="image/avif" srcset="${slot.frontImg}">
-                                                            <img src="${slot.frontImgFallback!slot.frontImg}" alt="${slot.title}" loading="lazy" decoding="async" class="pocket-card-img">
-                                                        </picture>
-                                                        <div class="pocket-card-overlay">
-                                                            <#if slot.is1of1!false><span class="pocket-badge b-1of1">1/1</span></#if>
-                                                            <#if slot.isAuto!false><span class="pocket-badge b-auto">AUTO</span></#if>
-                                                            <#if slot.isPatch!false><span class="pocket-badge b-patch">MEM</span></#if>
-                                                            <#if slot.isRookie!false><span class="pocket-badge b-rc">RC</span></#if>
-                                                        </div>
-                                                    </div>
-                                                    <!-- BACK FACE -->
-                                                    <div class="pocket-card-back ${slot.backOrientationClass!'is-portrait'}">
-                                                        <picture class="pocket-picture">
-                                                            <source type="image/avif" srcset="${slot.backImg}">
-                                                            <img src="${slot.backImgFallback!slot.backImg}" alt="${slot.title} Back" loading="lazy" decoding="async" class="pocket-card-img">
-                                                        </picture>
+                                        <!-- CARD FLIP CONTAINER INSIDE POCKET -->
+                                        <div class="pocket-card-flip" onclick="togglePocketCardFlip(this)" title="Tap to flip card • Click icon to open details">
+                                            <div class="pocket-card-inner">
+                                                <!-- FRONT FACE -->
+                                                <div class="pocket-card-front ${slot.frontOrientationClass!'is-portrait'}">
+                                                    <picture class="pocket-picture">
+                                                        <source type="image/avif" srcset="${slot.frontImg}">
+                                                        <img src="${slot.frontImgFallback!slot.frontImg}"
+                                                             width="${slot.frontWidth!286}" height="${slot.frontHeight!400}"
+                                                             alt="${slot.title}"
+                                                             <#if (slot?index < 3)>loading="eager" fetchpriority="high"<#else>loading="lazy"</#if>
+                                                             decoding="async" class="pocket-card-img">
+                                                    </picture>
+                                                    <div class="pocket-card-overlay">
+                                                        <#if slot.is1of1!false><span class="pocket-badge b-1of1">1/1</span></#if>
+                                                        <#if slot.isAuto!false><span class="pocket-badge b-auto">AUTO</span></#if>
+                                                        <#if slot.isPatch!false><span class="pocket-badge b-patch">MEM</span></#if>
+                                                        <#if slot.isRookie!false><span class="pocket-badge b-rc">RC</span></#if>
                                                     </div>
                                                 </div>
-                                            </div>
-
-                                            <!-- ACTION BUTTONS HOVER -->
-                                            <div class="pocket-actions">
-                                                <a href="${slot.url}" class="pocket-detail-link" title="Open full detail view for ${slot.title}" onclick="event.stopPropagation()">
-                                                    <span>🔍 Details</span>
-                                                </a>
-                                            </div>
-
-                                            <div class="pocket-caption">
-                                                <span class="caption-title">${slot.season} ${slot.brand}</span>
-                                                <span class="caption-var">${slot.variant} <#if slot.serial?? && slot.serial != ''>&bull; ${slot.serial}</#if></span>
+                                                <!-- BACK FACE -->
+                                                <div class="pocket-card-back ${slot.backOrientationClass!'is-portrait'}">
+                                                    <picture class="pocket-picture">
+                                                        <source type="image/avif" srcset="${slot.backImg}">
+                                                        <img src="${slot.backImgFallback!slot.backImg}"
+                                                             width="${slot.backWidth!286}" height="${slot.backHeight!400}"
+                                                             alt="${slot.title} Back" loading="lazy" decoding="async" class="pocket-card-img">
+                                                    </picture>
+                                                </div>
                                             </div>
                                         </div>
-                                    </#if>
-                                </#list>
-                            </div>
+
+                                        <!-- ACTION BUTTONS HOVER -->
+                                        <div class="pocket-actions">
+                                            <a href="${slot.url}" class="pocket-detail-link" title="Open full detail view for ${slot.title}" onclick="event.stopPropagation()">
+                                                <span>🔍 Details</span>
+                                            </a>
+                                        </div>
+
+                                        <div class="pocket-caption">
+                                            <span class="caption-title">${slot.season} ${slot.brand}</span>
+                                            <span class="caption-var">${slot.variant} <#if slot.serial?? && slot.serial != ''>&bull; ${slot.serial}</#if></span>
+                                        </div>
+                                    </div>
+                                </#if>
+                            </#list>
                         </div>
-                    </#list>
+                    </div>
                 <#else>
                     <p class="binder-empty-msg">No cards loaded in the binder.</p>
                 </#if>
@@ -136,21 +140,71 @@ ${footerHtml?no_esc}
 <script>
     let currentBinderPage = 1;
     const totalBinderPages = ${totalPages!1};
+    const BINDER_DATA_URL = 'binder-data.json?v=${buildId!"stable"}';
+    let binderCardsPromise = null;
 
-    function updateBinderUI() {
-        // Toggle visibility with smooth page transitions
-        document.querySelectorAll('.binder-sheet').forEach(sheet => {
-            const idx = parseInt(sheet.dataset.pageIndex, 10);
-            if (idx === currentBinderPage) {
-                sheet.classList.remove('hidden-sheet');
-                sheet.classList.add('active-sheet');
-            } else {
-                sheet.classList.remove('active-sheet');
-                sheet.classList.add('hidden-sheet');
-            }
-        });
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
-        // Update indicators
+    function loadBinderCards() {
+        if (!binderCardsPromise) {
+            binderCardsPromise = fetch(BINDER_DATA_URL).then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            });
+        }
+        return binderCardsPromise;
+    }
+
+    function renderPocketSlot(card) {
+        if (!card) {
+            return '<div class="pocket-slot empty-pocket" aria-hidden="true">' +
+                '<div class="pocket-sleeve-weld"></div>' +
+                '<div class="empty-slot-watermark"><span class="empty-icon">🛡️</span><span class="empty-text">Empty Sleeve</span></div>' +
+                '</div>';
+        }
+        const fOri = card.fl ? 'is-landscape' : 'is-portrait';
+        const bOri = card.bl ? 'is-landscape' : 'is-portrait';
+        const fw = card.fl ? 400 : 286;
+        const fh = card.fl ? 286 : 400;
+        const bw = card.bl ? 400 : 286;
+        const bh = card.bl ? 286 : 400;
+        const title = escapeHtml(card.t);
+        const frontImg = escapeHtml(card.f);
+        const backImg = escapeHtml(card.k);
+        const badges =
+            (card.o ? '<span class="pocket-badge b-1of1">1/1</span>' : '') +
+            (card.a ? '<span class="pocket-badge b-auto">AUTO</span>' : '') +
+            (card.p ? '<span class="pocket-badge b-patch">MEM</span>' : '') +
+            (card.r ? '<span class="pocket-badge b-rc">RC</span>' : '');
+        const serialHtml = card.n ? ' &bull; ' + escapeHtml(card.n) : '';
+
+        return '<div class="pocket-slot">' +
+            '<div class="pocket-sleeve-weld"></div>' +
+            '<div class="pocket-sleeve-glare" aria-hidden="true"></div>' +
+            '<div class="pocket-card-flip" onclick="togglePocketCardFlip(this)" title="Tap to flip card • Click icon to open details">' +
+            '<div class="pocket-card-inner">' +
+            '<div class="pocket-card-front ' + fOri + '">' +
+            '<picture class="pocket-picture"><source type="image/avif" srcset="' + frontImg + '">' +
+            '<img src="' + frontImg + '" width="' + fw + '" height="' + fh + '" alt="' + title + '" loading="eager" decoding="async" class="pocket-card-img"></picture>' +
+            '<div class="pocket-card-overlay">' + badges + '</div></div>' +
+            '<div class="pocket-card-back ' + bOri + '">' +
+            '<picture class="pocket-picture"><source type="image/avif" srcset="' + backImg + '">' +
+            '<img src="' + backImg + '" width="' + bw + '" height="' + bh + '" alt="' + title + ' Back" loading="lazy" decoding="async" class="pocket-card-img"></picture>' +
+            '</div></div></div>' +
+            '<div class="pocket-actions"><a href="' + escapeHtml(card.u) + '" class="pocket-detail-link" title="Open full detail view for ' + title + '" onclick="event.stopPropagation()"><span>🔍 Details</span></a></div>' +
+            '<div class="pocket-caption"><span class="caption-title">' + escapeHtml(card.s) + ' ' + escapeHtml(card.b) + '</span>' +
+            '<span class="caption-var">' + escapeHtml(card.v) + serialHtml + '</span></div></div>';
+    }
+
+    function updateBinderControls() {
         const currEl = document.getElementById('currentPageNum');
         if (currEl) currEl.textContent = currentBinderPage;
 
@@ -161,11 +215,31 @@ ${footerHtml?no_esc}
         const nextBtn = document.getElementById('nextPageBtn');
         if (prevBtn) prevBtn.disabled = (currentBinderPage <= 1);
         if (nextBtn) nextBtn.disabled = (currentBinderPage >= totalBinderPages);
+    }
 
-        // Smooth scroll to top of binder stage if scrolled far
-        const stage = document.querySelector('.binder-stage');
-        if (stage && window.scrollY > stage.offsetTop + 100) {
-            stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    async function renderBinderPage(pageNum) {
+        updateBinderControls();
+        const grid = document.getElementById('binderPocketGrid');
+        const sheet = document.getElementById('binderActiveSheet');
+        if (!grid || !sheet) return;
+
+        try {
+            const allCards = await loadBinderCards();
+            if (currentBinderPage !== pageNum) return;
+            const start = (pageNum - 1) * 9;
+            let html = '';
+            for (let i = 0; i < 9; i++) {
+                html += renderPocketSlot(allCards[start + i]);
+            }
+            sheet.dataset.pageIndex = pageNum;
+            grid.innerHTML = html;
+
+            const stage = document.querySelector('.binder-stage');
+            if (stage && window.scrollY > stage.offsetTop + 100) {
+                stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        } catch (err) {
+            console.error('Failed to load binder page:', err);
         }
     }
 
@@ -173,7 +247,7 @@ ${footerHtml?no_esc}
         const target = currentBinderPage + delta;
         if (target >= 1 && target <= totalBinderPages) {
             currentBinderPage = target;
-            updateBinderUI();
+            renderBinderPage(target);
         }
     }
 
@@ -181,7 +255,7 @@ ${footerHtml?no_esc}
         const p = parseInt(val, 10);
         if (!isNaN(p) && p >= 1 && p <= totalBinderPages) {
             currentBinderPage = p;
-            updateBinderUI();
+            renderBinderPage(p);
         }
     }
 
@@ -214,10 +288,10 @@ ${footerHtml?no_esc}
             flipAllVisibleCards();
         } else if (e.key === 'Home') {
             currentBinderPage = 1;
-            updateBinderUI();
+            renderBinderPage(1);
         } else if (e.key === 'End') {
             currentBinderPage = totalBinderPages;
-            updateBinderUI();
+            renderBinderPage(totalBinderPages);
         }
     });
 
@@ -250,7 +324,7 @@ ${footerHtml?no_esc}
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        updateBinderUI();
+        updateBinderControls();
     });
 </script>
 </body>

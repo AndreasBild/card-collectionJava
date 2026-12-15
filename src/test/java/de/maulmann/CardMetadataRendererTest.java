@@ -27,7 +27,7 @@ class CardMetadataRendererTest {
         CardData cardData = new CardData(c, "pmg-red-33");
 
         String title = CardMetadataRenderer.generateBrowserTitle(cardData, "Juwan-Howard-Collection.html");
-        assertEquals("Juwan Howard 1997-98 Fleer Metal Universe Precious Metal Gems Red #33 PSA-8 | Juwan Howard Private Collection", title);
+        assertEquals("Juwan Howard 1997-98 Fleer Metal Universe Precious Metal Gems Red #33 PSA-8 | Maulmann Vault", title);
 
         String h1 = CardMetadataRenderer.generateH1(cardData);
         assertEquals("Juwan Howard | 1997-98 Fleer Metal Universe Precious Metal Gems Red #33 PSA-8", h1);

@@ -105,8 +105,15 @@ final class CardSchemaNodes {
             manufacturer.put("name", c.get("Company"));
         }
 
+        boolean isGemMint = false;
+        if (c.has("Grade")) {
+            String grade = c.get("Grade");
+            isGemMint = grade.contains("10") || grade.contains("9.5") || grade.equalsIgnoreCase("Gem Mint") || grade.equalsIgnoreCase("Pristine");
+        }
+        String conditionUri = isGemMint ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition";
+
         if (c.has("Grade") || c.has("Grading Co.")) {
-            product.put("itemCondition", "https://schema.org/UsedCondition");
+            product.put("itemCondition", conditionUri);
         }
 
         String color = detectColor(c.get("Variant"));
@@ -119,31 +126,24 @@ final class CardSchemaNodes {
             product.put("material", "Premium Hobby Parallel");
         }
 
-        boolean isGemMint = false;
-        if (c.has("Grade")) {
-            String grade = c.get("Grade");
-            isGemMint = grade.contains("10") || grade.contains("9.5") || grade.equalsIgnoreCase("Gem Mint") || grade.equalsIgnoreCase("Pristine");
-        }
-        String conditionUri = isGemMint ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition";
-        String offerPrice = "0";
-        String currency = "EUR";
+        Double offerVal = null;
         if (c.estimatedValue != null && c.estimatedValue > 0.0) {
-            offerPrice = String.format(Locale.US, "%.2f", c.estimatedValue);
-            currency = "USD";
+            offerVal = c.estimatedValue;
         } else if (c.lastSoldPrice != null && c.lastSoldPrice > 0.0) {
-            offerPrice = String.format(Locale.US, "%.2f", c.lastSoldPrice);
-            currency = "USD";
+            offerVal = c.lastSoldPrice;
         }
-
-        ObjectNode offer = product.putObject("offers");
-        offer.put("@type", "Offer");
-        offer.put("price", offerPrice);
-        offer.put("priceCurrency", currency);
-        offer.put("availability", "https://schema.org/InStock");
-        offer.put("itemCondition", conditionUri);
-        ObjectNode seller = offer.putObject("seller");
-        seller.put("@type", "Person");
-        seller.put("name", "Andreas Bild");
+        if (offerVal != null) {
+            String offerPrice = String.format(Locale.US, "%.2f", offerVal);
+            ObjectNode offer = product.putObject("offers");
+            offer.put("@type", "Offer");
+            offer.put("price", offerPrice);
+            offer.put("priceCurrency", "USD");
+            offer.put("availability", "https://schema.org/InStock");
+            offer.put("itemCondition", conditionUri);
+            ObjectNode seller = offer.putObject("seller");
+            seller.put("@type", "Person");
+            seller.put("name", "Andreas Bild");
+        }
 
         ArrayNode props = JsonLd.array();
         if (isValid(c.get("Serial/Print Run"))) {

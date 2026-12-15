@@ -35,6 +35,9 @@ final class SitemapCollector {
 
     private static final Logger log = LoggerFactory.getLogger(SitemapCollector.class);
     private static final String BASE_URL = CardUtils.BASE_URL;
+    private static final Set<String> EXCLUDED_CORE_PAGES = Set.of("error.html", "offline.html");
+    private static final Set<String> AGGREGATE_SHOWCASE_PAGES = Set.of("binder.html", "rainbows.html");
+    private static final int MAX_CORE_IMAGES_PER_URL = 100;
 
     private final Path outputDirPath;
     private final String todayIso;
@@ -90,6 +93,9 @@ final class SitemapCollector {
 
         for (Path path : corePaths) {
             String relativePath = outputDirPath.relativize(path).toString().replace("\\", "/");
+            if (EXCLUDED_CORE_PAGES.contains(relativePath)) {
+                continue;
+            }
             String loc = BASE_URL + "/" + relativePath;
             if (loc.endsWith("/index.html")) {
                 loc = loc.replace("/index.html", "/");
@@ -107,17 +113,22 @@ final class SitemapCollector {
                 linkMap.put("text", pageTitle);
                 coreLinks.add(linkMap);
 
-                // Extract core page images
-                Set<String> processedImageUrls = new HashSet<>();
-                for (Element img : doc.select("img")) {
-                    String src = img.attr("src");
-                    if (src.isEmpty() || src.startsWith("data:")) continue;
-                    String absLoc = SitemapImageResolver.resolveImageLoc(relativePath, src);
-                    String highRes = SitemapImageResolver.toHighResLoc(absLoc);
-                    if (!highRes.isEmpty() && processedImageUrls.add(highRes)) {
-                        String imgTitle = img.attr("title").trim();
-                        images.add(new ImageEntry(highRes, imgTitle.isEmpty() ? pageTitle : imgTitle, pageTitle));
-                        imagesAdded.incrementAndGet();
+                // Extract core page images (skip aggregate showcase pages whose cards are already indexed canonically)
+                if (!AGGREGATE_SHOWCASE_PAGES.contains(relativePath)) {
+                    Set<String> processedImageUrls = new HashSet<>();
+                    for (Element img : doc.select("img")) {
+                        if (images.size() >= MAX_CORE_IMAGES_PER_URL) {
+                            break;
+                        }
+                        String src = img.attr("src");
+                        if (src.isEmpty() || src.startsWith("data:")) continue;
+                        String absLoc = SitemapImageResolver.resolveImageLoc(relativePath, src);
+                        String highRes = SitemapImageResolver.toHighResLoc(absLoc);
+                        if (!highRes.isEmpty() && processedImageUrls.add(highRes)) {
+                            String imgTitle = img.attr("title").trim();
+                            images.add(new ImageEntry(highRes, imgTitle.isEmpty() ? pageTitle : imgTitle, pageTitle));
+                            imagesAdded.incrementAndGet();
+                        }
                     }
                 }
             } catch (IOException e) {
