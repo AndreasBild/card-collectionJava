@@ -12,13 +12,13 @@ Use this skill to execute and verify the static site generation pipeline for `ca
 ### 1. Local Development Build (Fast, Offline)
 Runs incremental site generation without external network calls to AWS, Firestore remote seeding, or IndexNow:
 ```bash
-mvn clean compile exec:java -Dexec.mainClass="de.maulmann.LocalDevPipeline"
+mvn clean compile exec:java -Dexec.mainClass="de.maulmann.pipeline.LocalDevPipeline"
 ```
 
 ### 2. Full Production Build
 Runs full generation including image optimization, minification, compression, Firestore injection, and sitemaps:
 ```bash
-mvn clean compile exec:java -Dexec.mainClass="de.maulmann.SiteBuilderPipeline"
+mvn clean compile exec:java -Dexec.mainClass="de.maulmann.pipeline.SiteBuilderPipeline"
 ```
 
 ### 3. Run Test Suite
