@@ -1,12 +1,12 @@
 <div id="consent-banner" class="consent-banner" style="display: none;">
     <div class="consent-content">
         <p>
-            Wir verwenden Cookies und Local Storage, um Ihr Erlebnis zu verbessern, z. B. für unser Like- und Bewertungssystem.
-            Weitere Informationen finden Sie in unserer <a href="{{ROOT}}privacy.html" class="plain" title="Datenschutzerklärung">Datenschutzerklärung</a>.
+            We use cookies and local storage to enhance your experience, such as our card like and rating system.
+            Learn more in our <a href="{{ROOT}}privacy.html" class="plain" title="Privacy Policy">Privacy Policy</a>.
         </p>
         <div class="consent-buttons">
-            <button id="consent-accept" class="modern-button confirm-btn" title="Zustimmen">Zustimmen</button>
-            <button id="consent-reject" class="modern-button cancel-btn" title="Ablehnen">Ablehnen</button>
+            <button id="consent-accept" class="modern-button confirm-btn" title="Accept">Accept</button>
+            <button id="consent-reject" class="modern-button cancel-btn" title="Decline">Decline</button>
         </div>
     </div>
 </div>
@@ -21,16 +21,11 @@
         function showBanner() {
             if (!banner) return;
             banner.style.display = 'block';
-            banner.classList.add('pulse-highlight');
-            try {
-                banner.scrollIntoView({ behavior: 'smooth', block: 'end' });
-            } catch(e) {}
         }
 
         function hideBanner() {
             if (!banner) return;
             banner.style.display = 'none';
-            banner.classList.remove('pulse-highlight');
         }
 
         function setConsent(status) {

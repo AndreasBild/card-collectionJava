@@ -207,7 +207,12 @@ public class SiteBuilderPipeline {
                     String fileName = file.getFileName().toString().toLowerCase();
                     String s3Key = outputDir.relativize(file).toString().replace("\\", "/");
 
-                    if (fileName.equalsIgnoreCase(".ds_store") || (fileName.startsWith("sitemap") && fileName.endsWith(".xml")) || fileName.endsWith(".xml.gz") || fileName.endsWith(".properties")) {
+                    if (fileName.equalsIgnoreCase(".ds_store")
+                            || fileName.equals("missingimages.txt")
+                            || fileName.equals("duplicates.txt")
+                            || (fileName.startsWith("sitemap") && fileName.endsWith(".xml"))
+                            || fileName.endsWith(".xml.gz")
+                            || fileName.endsWith(".properties")) {
                         return;
                     }
 

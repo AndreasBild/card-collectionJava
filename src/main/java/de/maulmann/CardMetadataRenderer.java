@@ -46,7 +46,7 @@ public class CardMetadataRenderer {
         if (!gradingStr.isEmpty()) {
             sb.append(" ").append(gradingStr);
         }
-        sb.append(" | ").append(player).append(" Private Collection");
+        sb.append(" | Maulmann Vault");
         return sb.toString();
     }
 

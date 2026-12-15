@@ -1,6 +1,12 @@
 package de.maulmann;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -16,6 +22,7 @@ public class BinderPageGenerator {
 
     private static final Logger log = LoggerFactory.getLogger(BinderPageGenerator.class);
     private static final String BASE_URL = CardUtils.BASE_URL;
+    private static final ObjectMapper MAPPER = new ObjectMapper();
 
     public static void buildBinderPage(List<CardJson> allCards, TimestampTracker timestampTracker, String pathOutput) {
         try {
@@ -61,6 +68,10 @@ public class BinderPageGenerator {
                 item.put("isBackLandscape", isBackLandscape);
                 item.put("frontOrientationClass", isFrontLandscape ? "is-landscape" : "is-portrait");
                 item.put("backOrientationClass", isBackLandscape ? "is-landscape" : "is-portrait");
+                item.put("frontWidth", isFrontLandscape ? 400 : 286);
+                item.put("frontHeight", isFrontLandscape ? 286 : 400);
+                item.put("backWidth", isBackLandscape ? 400 : 286);
+                item.put("backHeight", isBackLandscape ? 286 : 400);
 
                 // Attributes
                 boolean is1of1 = (c.printRun() != null && c.printRun() == 1) || (c.serialNumber() != null && c.serialNumber().trim().equals("1/1"));
@@ -75,7 +86,30 @@ public class BinderPageGenerator {
                 binderCardItems.add(item);
             }
 
-            // Chunk cards into 9-card pages (3x3 grid) using Java Stream Gatherers
+            // Write compact JSON dataset for client-side pagination (keeps binder.html tiny & fast)
+            ArrayNode binderJson = MAPPER.createArrayNode();
+            for (Map<String, Object> item : binderCardItems) {
+                ObjectNode node = binderJson.addObject();
+                node.put("t", (String) item.get("title"));
+                node.put("s", (String) item.get("season"));
+                node.put("b", (String) item.get("brand"));
+                node.put("v", (String) item.get("variant"));
+                node.put("n", (String) item.get("serial"));
+                node.put("u", (String) item.get("url"));
+                node.put("f", (String) item.get("frontImg"));
+                node.put("k", (String) item.get("backImg"));
+                node.put("fl", Boolean.TRUE.equals(item.get("isFrontLandscape")));
+                node.put("bl", Boolean.TRUE.equals(item.get("isBackLandscape")));
+                if (Boolean.TRUE.equals(item.get("is1of1"))) node.put("o", true);
+                if (Boolean.TRUE.equals(item.get("isAuto"))) node.put("a", true);
+                if (Boolean.TRUE.equals(item.get("isPatch"))) node.put("p", true);
+                if (Boolean.TRUE.equals(item.get("isRookie"))) node.put("r", true);
+            }
+            Path outDir = Paths.get(pathOutput);
+            Files.createDirectories(outDir);
+            Files.writeString(outDir.resolve("binder-data.json"), MAPPER.writeValueAsString(binderJson), StandardCharsets.UTF_8);
+
+            // Chunk cards into 9-card pages (3x3 grid) using Java Stream Gatherers, SSR page 1 only
             final int POCKETS_PER_PAGE = 9;
             List<List<Map<String, Object>>> binderPages = binderCardItems.stream()
                     .gather(Gatherers.windowFixed(POCKETS_PER_PAGE))
@@ -90,12 +124,14 @@ public class BinderPageGenerator {
                     })
                     .toList();
 
-            data.put("binderPages", binderPages);
+            List<Map<String, Object>> firstPageSlots = binderPages.isEmpty() ? List.of() : binderPages.getFirst();
+            data.put("firstPageSlots", firstPageSlots);
             data.put("totalCards", binderCardItems.size());
-            data.put("totalPages", binderPages.size());
+            data.put("totalPages", Math.max(1, binderPages.size()));
+            data.put("buildId", SharedTemplates.getBuildId());
 
             List<Map<String, String>> schemaBcItems = new ArrayList<>();
-            schemaBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
+            schemaBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/"));
             schemaBcItems.add(Map.of("name", "3D Binder", "link", BASE_URL + "/binder.html"));
 
             ObjectNode binderPage = JsonLd.object();

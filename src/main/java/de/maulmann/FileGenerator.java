@@ -66,7 +66,7 @@ public class FileGenerator {
             Map<String, Object> data = SharedTemplates.createBaseData("Juwan Howard Private Collection | Juwan Howard Super Collector", "Explore the Juwan Howard Masterpiece Collection. A massive private collection featuring 1,000+ unique cards, including 1/1 Masterpieces, PMGs, Rubies, and rare 90s basketball inserts.", "Juwan-Howard-Collection.html", "collection", "");
 
             List<Map<String, String>> bcItems = new ArrayList<>();
-            bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
+            bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/"));
             bcItems.add(Map.of("name", "Collection", "link", BASE_URL + "/Juwan-Howard-Collection.html"));
             data.put("breadcrumbHtml", SharedTemplates.getBreadcrumb(bcItems));
 
@@ -146,7 +146,7 @@ public class FileGenerator {
                         String playerTitle = "View " + CardUtils.escapeHtml(cleanPlayer) + " " + CardUtils.escapeHtml(c.season()) + " " + CardUtils.escapeHtml(c.brand()) + " #" + CardUtils.escapeHtml(c.cardNumber() != null ? c.cardNumber() : "") + " card detail page";
 
                         htmlBuilder.append("<tr id=\"").append(cardData.filenameBase).append("\" data-card-id=\"").append(cardData.stableId).append("\">")
-                                .append("<td data-label=\"Card\"><a href=\"").append(detailPath).append("\" class=\"table-button\" title=\"").append(playerTitle).append("\" itemprop=\"url\"><span itemprop=\"name\">").append(CardUtils.escapeHtml(cleanPlayer)).append("</span></a></td>")
+                                .append("<td data-label=\"Card\"><a href=\"").append(detailPath).append("\" class=\"table-button\" title=\"").append(playerTitle).append("\">").append(CardUtils.escapeHtml(cleanPlayer)).append("</a></td>")
                                 .append("<td data-label=\"Team\">").append(CardUtils.escapeHtml(c.team())).append("</td>")
                                 .append("<td data-label=\"Sport\">Basketball</td>")
                                 .append("<td data-label=\"Season\">").append(CardUtils.escapeHtml(c.season())).append("</td>")
@@ -179,6 +179,7 @@ public class FileGenerator {
 
             data.put("seasons", seasons);
             data.put("totalCards", String.valueOf(cumulativeTotal));
+            data.put("buildId", SharedTemplates.getBuildId());
 
             processTemplate("collection-overview.ftlh", data, pathOutput + "Juwan-Howard-Collection.html");
         } catch (Exception e) {

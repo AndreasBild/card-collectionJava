@@ -39,7 +39,7 @@ final class S3Uploader {
     static final String BUCKET_NAME = "maulmann.de";
     private static final String OUTPUT_DIR = "output";
 
-    // --- BEST-PRACTICE SECURITY HEADERS ---
+    // --- S3 OBJECT METADATA (x-amz-meta-*); real HTTP response security headers must be set in CloudFront Response Headers Policy ---
     private static final Map<String, String> SECURITY_METADATA = Map.of(
             "x-content-type-options", "nosniff",
             "x-frame-options", "SAMEORIGIN",

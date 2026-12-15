@@ -186,7 +186,7 @@ public class CardSchemaGenerator {
 
         // 1. BreadcrumbList
         List<Map<String, String>> bcItems = new ArrayList<>();
-        bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
+        bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/"));
         bcItems.add(Map.of("name", collectionName, "link", BASE_URL + "/" + overviewPage));
         bcItems.add(Map.of("name", c.get("Season"), "link", BASE_URL + "/" + overviewPage + "#" + c.seasonFolder.toLowerCase()));
         bcItems.add(Map.of("name", h1Title, "link", cardUrl));
@@ -202,13 +202,14 @@ public class CardSchemaGenerator {
         if (c.lastSoldDate != null && !c.lastSoldDate.isBlank()) {
             page.put("dateModified", c.lastSoldDate);
         }
+        boolean isLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, imageBaseName, "front");
         ObjectNode primaryImage = page.putObject("primaryImageOfPage");
         primaryImage.put("@type", "ImageObject");
         primaryImage.put("@id", cardUrl + "#primaryimage");
         primaryImage.put("url", frontImgUrl);
         primaryImage.put("contentUrl", frontImgUrl);
-        primaryImage.put("width", 1200);
-        primaryImage.put("height", 1680);
+        primaryImage.put("width", isLandscape ? 1680 : 1200);
+        primaryImage.put("height", isLandscape ? 1200 : 1680);
         primaryImage.put("caption", JsonLd.s(h1Title));
         page.putObject("breadcrumb").put("@id", cardUrl + "#breadcrumb");
 

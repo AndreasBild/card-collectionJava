@@ -218,7 +218,7 @@ class CardSchemaGeneratorTest {
 
         CardData cardDataVariant = new CardData(cVariant, "pmg-green-33");
         String titleVariant = CardPageGenerator.generateBrowserTitle(cardDataVariant, "Juwan-Howard-Collection.html");
-        assertEquals("Juwan Howard 1997-98 Fleer Metal Universe Precious Metal Gems Green #33 | Juwan Howard Private Collection", titleVariant);
+        assertEquals("Juwan Howard 1997-98 Fleer Metal Universe Precious Metal Gems Green #33 | Maulmann Vault", titleVariant);
 
         CardJson cBase = CardJson.builder()
                 .player("Juwan Howard")
@@ -230,7 +230,7 @@ class CardSchemaGeneratorTest {
 
         CardData cardDataBase = new CardData(cBase, "cc-278");
         String titleBase = CardPageGenerator.generateBrowserTitle(cardDataBase, "Juwan-Howard-Collection.html");
-        assertEquals("Juwan Howard 1994-95 Collectors Choice #278 | Juwan Howard Private Collection", titleBase);
+        assertEquals("Juwan Howard 1994-95 Collectors Choice #278 | Maulmann Vault", titleBase);
     }
 
     @Test
@@ -248,7 +248,7 @@ class CardSchemaGeneratorTest {
 
         CardData cardDataGraded = new CardData(cGraded, "finest-m20");
         String titleGraded = CardPageGenerator.generateBrowserTitle(cardDataGraded, "Juwan-Howard-Collection.html");
-        assertEquals("Juwan Howard 1995-96 Topps Finest Refractor #M20 PSA-9 | Juwan Howard Private Collection", titleGraded);
+        assertEquals("Juwan Howard 1995-96 Topps Finest Refractor #M20 PSA-9 | Maulmann Vault", titleGraded);
 
         String h1Graded = CardPageGenerator.generateH1(cardDataGraded);
         assertEquals("Juwan Howard | 1995-96 Topps Finest Mystery Bordered Test Refractor #M20 PSA-9", h1Graded);
@@ -268,6 +268,7 @@ class CardSchemaGeneratorTest {
                 .cardNumber("55")
                 .gradingCompany("BGS")
                 .grade("9.5")
+                .estimatedValue(250.0)
                 .build();
 
         CardData cardData = new CardData(cRefractor, "chrome-refractor-55");
@@ -294,14 +295,40 @@ class CardSchemaGeneratorTest {
         assertEquals("Chromium / Refractor Foil", artworkNode.get("artworkSurface").asText());
         assertEquals("Trading Card", artworkNode.get("artMedium").asText());
 
-        // Check Product Offer
+        // Check Product Offer and consistent itemCondition
         Element productScript = doc.selectFirst("script#product-schema-template");
         assertNotNull(productScript);
         JsonNode productJson = objectMapper.readTree(productScript.html());
+        assertEquals("https://schema.org/NewCondition", productJson.get("itemCondition").asText());
         JsonNode offerNode = productJson.get("offers");
         assertNotNull(offerNode);
+        assertEquals("250.00", offerNode.get("price").asText());
         assertEquals("https://schema.org/InStock", offerNode.get("availability").asText());
         assertEquals("https://schema.org/NewCondition", offerNode.get("itemCondition").asText());
+    }
+
+    @Test
+    @DisplayName("unpriced cards omit Offer in Product JSON-LD instead of emitting a $0 InStock offer")
+    void testUnpricedCardOmitsOfferSchema() throws Exception {
+        CardJson unpriced = CardJson.builder()
+                .player("Juwan Howard")
+                .season("1994-95")
+                .company("Upper Deck")
+                .brand("Collectors Choice")
+                .variant("Base")
+                .cardNumber("278")
+                .build();
+
+        CardData cardData = new CardData(unpriced, "cc-unpriced-278");
+        cardData.seasonFolder = "1994-95";
+        cardData.filename = "cc-278.html";
+
+        String jsonLdHtml = CardSchemaGenerator.generateJsonLd(cardData, "Unpriced card", "1994-95 CC #278", "Juwan-Howard-Collection.html", "cc-278", "");
+        Document doc = Jsoup.parseBodyFragment(jsonLdHtml);
+        Element productScript = doc.selectFirst("script#product-schema-template");
+        assertNotNull(productScript);
+        JsonNode productJson = objectMapper.readTree(productScript.html());
+        assertFalse(productJson.has("offers"), "Unpriced cards must not emit $0 offers");
     }
 
     @Test

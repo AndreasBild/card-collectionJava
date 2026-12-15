@@ -35,7 +35,8 @@ final class WebAssetUploader {
             case "js" -> new WebAssetSpec("application/javascript; charset=utf-8",
                     fileName.equals("serviceworker.js") ? CACHE_SHORT : CACHE_LONG, AssetTransform.NONE, true);
             case "json" -> new WebAssetSpec("application/json; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, true);
-            case "xml", "xsl" -> new WebAssetSpec("application/xml; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, true);
+            case "xml" -> new WebAssetSpec("application/xml; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, false);
+            case "xsl" -> new WebAssetSpec("application/xml; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, true);
             case "ico" -> new WebAssetSpec("image/x-icon", CACHE_LONG, AssetTransform.NONE, false);
             case "txt" -> new WebAssetSpec("text/plain; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, false);
             default -> null;

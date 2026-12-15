@@ -7,11 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://www.maulmann.de; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://firestore.googleapis.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://www.google-analytics.com https://api.indexnow.org; font-src 'self' data:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 <title>{{TITLE}}</title>
 {{SEO}}
-<link rel="dns-prefetch" href="https://www.maulmann.de">
-<link rel="preconnect" href="https://www.maulmann.de" crossorigin>
-<link rel="preconnect" href="https://www.googletagmanager.com">
 {{ANALYTICS}}
-<link rel="preload" href="{{ROOT}}css/main.css?v={{BUILD_ID}}" as="style">
 <link rel="stylesheet" href="{{ROOT}}css/main.css?v={{BUILD_ID}}">
 {{FAVICON}}
 {{OPENGRAPH}}
@@ -23,21 +19,16 @@
 {
   "prerender": [
     {
-      "source": "list",
-      "urls": [
-        "{{ROOT}}Juwan-Howard-Collection.html",
-        "{{ROOT}}rainbows.html",
-        "{{ROOT}}binder.html",
-        "{{ROOT}}Wantlist.html"
-      ],
-      "eagerness": "conservative"
-    },
-    {
       "source": "document",
       "where": {
-        "href_matches": "/*"
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "*Juwan-Howard-Collection.html*" } },
+          { "not": { "href_matches": "*rainbows.html*" } },
+          { "not": { "href_matches": "*binder.html*" } }
+        ]
       },
-      "eagerness": "moderate"
+      "eagerness": "conservative"
     }
   ],
   "prefetch": [

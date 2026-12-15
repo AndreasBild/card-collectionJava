@@ -62,7 +62,7 @@ public class StaticPageGenerator {
             indexData.put("breadcrumbHtml", SharedTemplates.getBreadcrumb(indexBreadcrumbItems));
 
             List<Map<String, String>> indexBcItems = new ArrayList<>();
-            indexBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
+            indexBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/"));
 
             ObjectNode website = JsonLd.object();
             website.put("@type", "WebSite");
@@ -73,7 +73,7 @@ public class StaticPageGenerator {
             searchAction.put("@type", "SearchAction");
             ObjectNode searchTarget = searchAction.putObject("target");
             searchTarget.put("@type", "EntryPoint");
-            searchTarget.put("urlTemplate", BASE_URL + "/Juwan-Howard-Collection.html?search={search_term_string}");
+            searchTarget.put("urlTemplate", BASE_URL + "/Juwan-Howard-Collection.html?q={search_term_string}");
             searchAction.put("query-input", "required name=search_term_string");
 
             ObjectNode owner = JsonLd.person("Mauli Maulmann", BASE_URL);
@@ -148,7 +148,7 @@ public class StaticPageGenerator {
             BinderPageGenerator.buildBinderPage(allCards, timestampTracker, pathOutput);
 
             // Error 404
-            Map<String, Object> errorData = SharedTemplates.createBaseData("Error Page| Maulmann Trading Cards", "The page you are looking for does not exist in the Maulmann Trading Cards collection.", "error.html", "", "/");
+            Map<String, Object> errorData = SharedTemplates.createBaseData("Error Page | Maulmann Trading Cards", "The page you are looking for does not exist in the Maulmann Trading Cards collection.", "error.html", "", "/");
 
             List<Map<String, String>> errorBreadcrumbItems = new ArrayList<>();
             errorBreadcrumbItems.add(Map.of("name", "Home", "link", "index.html"));
@@ -182,7 +182,7 @@ public class StaticPageGenerator {
                         data.put("breadcrumbHtml", SharedTemplates.getBreadcrumb(breadcrumbItems));
 
                         List<Map<String, String>> collBcItems = new ArrayList<>();
-                        collBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/index.html"));
+                        collBcItems.add(Map.of("name", "Home", "link", BASE_URL + "/"));
                         collBcItems.add(Map.of("name", coll, "link", BASE_URL + "/" + coll + ".html"));
 
                         Path jsonPath = Paths.get(pathSource, "json", coll.toLowerCase() + ".json");
@@ -316,7 +316,7 @@ public class StaticPageGenerator {
             String playerTitle = "View " + CardUtils.escapeHtml(cleanPlayer) + " " + CardUtils.escapeHtml(c.season()) + " " + CardUtils.escapeHtml(c.brand()) + " #" + CardUtils.escapeHtml(c.cardNumber() != null ? c.cardNumber() : "") + " card detail page";
             String variantText = CardUtils.escapeHtml(c.variant() != null ? c.variant() : "Base");
             htmlBuilder.append("<tr id=\"").append(cardData.filenameBase).append("\">")
-                    .append("<td data-label=\"Card\"><a href=\"").append(detailPath).append("\" class=\"table-button\" title=\"").append(playerTitle).append("\" itemprop=\"url\"><span itemprop=\"name\">").append(CardUtils.escapeHtml(cleanPlayer)).append("</span></a></td>")
+                    .append("<td data-label=\"Card\"><a href=\"").append(detailPath).append("\" class=\"table-button\" title=\"").append(playerTitle).append("\">").append(CardUtils.escapeHtml(cleanPlayer)).append("</a></td>")
                     .append("<td data-label=\"Team\">").append(CardUtils.escapeHtml(c.team())).append("</td>")
                     .append("<td data-label=\"Sport\">Basketball</td>")
                     .append("<td data-label=\"Season\">").append(CardUtils.escapeHtml(c.season())).append("</td>")
