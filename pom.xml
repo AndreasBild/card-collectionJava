@@ -194,6 +194,15 @@
                         </configuration>
                     </execution>
                     <execution>
+                        <id>generate-files</id>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>de.maulmann.pages.FileGenerator</mainClass>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>enrich-market-data</id>
                         <goals>
                             <goal>java</goal>
