@@ -162,5 +162,29 @@ class SitemapCollectorTest {
                 .findFirst()
                 .orElseThrow();
         assertEquals(1, indexEntry.images().size());
+        assertEquals("Hero", indexEntry.images().get(0).caption());
+    }
+
+    @Test
+    @DisplayName("only scans that exist on disk are emitted into XML image:image entries")
+    void skipsMissingCardScansWhenImagesDirExists() throws Exception {
+        CardData c = card("77", "1997-98", "Base", null);
+        String rawImageBase = c.filenameBase.contains("-")
+                ? c.filenameBase.substring(0, c.filenameBase.lastIndexOf("-"))
+                : c.filenameBase;
+        Path seasonImgDir = tempDir.resolve("images").resolve(c.seasonFolder);
+        java.nio.file.Files.createDirectories(seasonImgDir);
+        java.nio.file.Files.writeString(seasonImgDir.resolve(rawImageBase + "-front.avif"), "stub");
+
+        SitemapCollector collector = new SitemapCollector(tempDir, TODAY);
+        collector.collectCard(c);
+
+        List<SitemapUrlEntry> group = collector.cardGroupEntries().get("1997-98");
+        assertEquals(1, group.size());
+        assertEquals(1, group.get(0).images().size(), "Only existing front scan must be emitted");
+        assertTrue(group.get(0).images().get(0).loc().endsWith("-front.avif"));
+        assertTrue(group.get(0).images().get(0).title().endsWith(" - Front"));
+        assertTrue(group.get(0).images().get(0).caption().startsWith("Front scan of "));
+        assertEquals(1, collector.imagesAdded());
     }
 }

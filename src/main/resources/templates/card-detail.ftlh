@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
     <#-- PRELOAD LCP IMAGE FIRST: Placed before CSS/JS to maximize preload scanner efficiency -->
+    <#if hasFrontScan!true>
     <link rel="preload" as="image" href="${frontImgPath?replace('.avif', '-400w.avif')}" type="image/avif"
           imagesrcset="${frontImgPath?replace('.avif', '-400w.avif')} 400w, ${frontImgPath?replace('.avif', '-600w.avif')} 600w, ${frontImgPath?replace('.avif', '-900w.avif')} 900w, ${frontImgPath} 1200w"
           imagesizes="(max-width: 600px) 380px, (max-width: 1024px) 50vw, 580px"
           fetchpriority="high">
+    </#if>
     ${headHtml?no_esc}
     ${jsonLd?no_esc}
     <#if prevLink??><link rel="prefetch" href="${prevLink}"></#if>
@@ -115,30 +117,48 @@ ${topNavHtml?no_esc}
                 <div class="flip-card-inner">
                     <div class="flip-face-front">
                         <figure>
+                            <#if hasFrontScan!true>
                             <picture>
                                 <source type="image/avif"
                                         srcset="${frontImgPath?replace('.avif', '-400w.avif')} 400w, ${frontImgPath?replace('.avif', '-600w.avif')} 600w, ${frontImgPath?replace('.avif', '-900w.avif')} 900w, ${frontImgPath} 1200w"
                                         sizes="(max-width: 600px) 380px, (max-width: 1024px) 50vw, 580px">
-                                <img src="${frontImgPath?replace('.avif', '-400w.avif')}"
+                                <img src="${frontImgPath?replace('.avif', '-600w.avif')}"
                                      width="${frontImgWidth!600}" height="${frontImgHeight!840}"
                                      alt="${frontAlt}" title="${frontImgTitle}"
                                      fetchpriority="high" loading="eager" decoding="async" class="zoomable-img card-3d-interactive">
                             </picture>
-                            <figcaption>${frontAlt}</figcaption>
+                            <figcaption class="card-scan-caption">${frontCaption!frontAlt}</figcaption>
+                            <#else>
+                            <div class="missing-scan-placeholder" role="img" aria-label="${frontAlt}">
+                                <span class="missing-scan-icon" aria-hidden="true">&#x1F3C0;</span>
+                                <span class="missing-scan-label">Front Scan Pending Archive Upload</span>
+                                <span class="missing-scan-sub">${frontAlt}</span>
+                            </div>
+                            <figcaption class="card-scan-caption">${frontCaption!frontAlt}</figcaption>
+                            </#if>
                         </figure>
                     </div>
                     <div class="flip-face-back">
                         <figure>
+                            <#if hasBackScan!true>
                             <picture>
                                 <source type="image/avif"
                                         srcset="${backImgPath?replace('.avif', '-400w.avif')} 400w, ${backImgPath?replace('.avif', '-600w.avif')} 600w, ${backImgPath?replace('.avif', '-900w.avif')} 900w, ${backImgPath} 1200w"
                                         sizes="(max-width: 600px) 380px, (max-width: 1024px) 50vw, 580px">
-                                <img src="${backImgPath?replace('.avif', '-400w.avif')}"
+                                <img src="${backImgPath?replace('.avif', '-600w.avif')}"
                                      width="${backImgWidth!600}" height="${backImgHeight!840}"
-                                     alt="${backAlt}" title="${backImgTitle}" loading="lazy" decoding="async"
+                                     alt="${backAlt}" title="${backImgTitle}" loading="eager" decoding="async"
                                      class="zoomable-img card-3d-interactive">
                             </picture>
-                            <figcaption>${backAlt}</figcaption>
+                            <figcaption class="card-scan-caption">${backCaption!backAlt}</figcaption>
+                            <#else>
+                            <div class="missing-scan-placeholder" role="img" aria-label="${backAlt}">
+                                <span class="missing-scan-icon" aria-hidden="true">&#x1F4DC;</span>
+                                <span class="missing-scan-label">Back Scan Pending Archive Upload</span>
+                                <span class="missing-scan-sub">${backAlt}</span>
+                            </div>
+                            <figcaption class="card-scan-caption">${backCaption!backAlt}</figcaption>
+                            </#if>
                         </figure>
                     </div>
                 </div>
@@ -491,6 +511,7 @@ ${topNavHtml?no_esc}
                     <a href="${card.url}" class="related-card-item" title="${card.title}" aria-label="${card.title}">
                         <div class="related-card-thumb-wrapper">
                             <figure>
+                                <#if (card.hasFrontScan!'true') == 'true'>
                                 <picture>
                                 <source type="image/avif"
                                         srcset="${(card.imgBase)???then(card.imgBase, card.thumbAvif?replace('-400w.avif', ''))}-200w.avif 200w,
@@ -501,9 +522,12 @@ ${topNavHtml?no_esc}
                                      srcset="${(card.imgBase)???then(card.imgBase, card.thumbAvif?replace('-400w.avif', ''))}-200w.avif 200w,
                                              ${(card.imgBase)???then(card.imgBase, card.thumbAvif?replace('-400w.avif', ''))}-400w.avif 400w"
                                      sizes="(max-width: 600px) 140px, 180px"
-                                     alt="${card.title}" loading="lazy" decoding="async" width="180" height="252" class="related-card-thumb">
-                            </picture>
-                                <figcaption>${card.title}</figcaption>
+                                     alt="${card.alt!card.title}" title="${card.imgTitle!card.alt!card.title}" loading="lazy" decoding="async" width="180" height="252" class="related-card-thumb">
+                                </picture>
+                                <#else>
+                                <div class="related-card-placeholder" role="img" aria-label="${card.alt!card.title}">&#x1F3C0; Scan Pending</div>
+                                </#if>
+                                <figcaption>${card.alt!card.title}</figcaption>
                             </figure>
                         </div>
                         <div class="related-card-info">

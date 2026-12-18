@@ -114,6 +114,36 @@ public final class CardImageResolver {
         return keys.contains(prefix + ".jpg") || keys.contains(prefix + ".png") || keys.contains(prefix + ".avif");
     }
 
+    /** Returns {@code true} when at least one image file has been indexed under {@code images/} or {@code output/images/}. */
+    public static boolean hasAnyImagesIndexed() {
+        return !getExistingImageKeys().isEmpty();
+    }
+
+    /**
+     * Checks whether a specific card scan ({@code front} or {@code back}) actually exists on disk
+     * in {@code images/} or {@code output/images/}.
+     */
+    public static boolean hasScanOnDisk(String seasonFolder, String resolvedImageBase, String side) {
+        if (seasonFolder == null || resolvedImageBase == null || seasonFolder.isBlank() || resolvedImageBase.isBlank()) {
+            return false;
+        }
+        String s = (side == null || side.isBlank()) ? "front" : side.toLowerCase();
+        Set<String> keys = getExistingImageKeys();
+        String prefix = seasonFolder.toLowerCase() + "/" + resolvedImageBase.toLowerCase() + "-" + s;
+        return keys.contains(prefix + ".avif") || keys.contains(prefix + ".jpg") || keys.contains(prefix + ".png");
+    }
+
+    /**
+     * Like {@link #hasScanOnDisk}, except returns {@code true} when no image directories are indexed at all
+     * (e.g., headless CI environments without the gitignored {@code images/} directory).
+     */
+    public static boolean hasScanOrUnindexed(String seasonFolder, String resolvedImageBase, String side) {
+        if (!hasAnyImagesIndexed()) {
+            return true;
+        }
+        return hasScanOnDisk(seasonFolder, resolvedImageBase, side);
+    }
+
     private static final Map<String, Boolean> ORIENTATION_CACHE = new ConcurrentHashMap<>();
 
     public static boolean isImageLandscape(String seasonFolder, String imageBaseName) {

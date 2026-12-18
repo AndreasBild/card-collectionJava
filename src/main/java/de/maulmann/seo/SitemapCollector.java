@@ -10,6 +10,7 @@ import de.maulmann.seo.SitemapGenerator.SitemapUrlEntry;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -84,6 +85,58 @@ final class SitemapCollector {
         }
     }
 
+    private static boolean isDefaultOutputDir(Path dir) {
+        return dir != null
+                && dir.toAbsolutePath().normalize().equals(Paths.get("output").toAbsolutePath().normalize());
+    }
+
+    /**
+     * Checks whether a card scan exists under {@code outputDirPath/images/} (or {@code CardImageResolver} for the
+     * default {@code output/} directory). Returns {@code true} in isolated temp directories without an {@code images/}
+     * folder so synthetic unit tests remain unaffected unless they explicitly materialize {@code images/}.
+     */
+    private boolean scanExists(String seasonFolder, String resolvedImageBase, String side) {
+        if (isDefaultOutputDir(outputDirPath)) {
+            return CardImageResolver.hasScanOrUnindexed(seasonFolder, resolvedImageBase, side);
+        }
+        Path imagesDir = outputDirPath.resolve("images");
+        if (!Files.isDirectory(imagesDir)) {
+            return true;
+        }
+        return Files.exists(imagesDir.resolve(seasonFolder).resolve(resolvedImageBase + "-" + side + ".avif"));
+    }
+
+    /** Verifies an absolute image URL points to a real file when {@code outputDirPath/images/} exists. */
+    private boolean imageUrlExists(String absUrl) {
+        if (absUrl == null || !absUrl.startsWith(BASE_URL + "/")) {
+            return true;
+        }
+        Path imagesDir = outputDirPath.resolve("images");
+        if (!Files.isDirectory(imagesDir)) {
+            return true;
+        }
+        String relPath = absUrl.substring((BASE_URL + "/").length());
+        return Files.exists(outputDirPath.resolve(relPath));
+    }
+
+    private static String coreChangeFreq(String relativePath) {
+        return switch (relativePath) {
+            case "index.html", "Juwan-Howard-Collection.html" -> "daily";
+            case "imprint.html", "privacy.html" -> "yearly";
+            default -> "weekly";
+        };
+    }
+
+    private static String corePriority(String relativePath) {
+        return switch (relativePath) {
+            case "index.html", "Juwan-Howard-Collection.html" -> "1.0";
+            case "Flawless.html", "Panini.html", "Baseball.html", "Wantlist.html", "rainbows.html", "binder.html" -> "0.9";
+            case "sitemap.html" -> "0.8";
+            case "imprint.html", "privacy.html" -> "0.3";
+            default -> "0.7";
+        };
+    }
+
     /** Core HTML pages in the output root (always read from disk, about ten files). */
     void collectCorePages() throws IOException {
         List<Path> corePaths = new ArrayList<>();
@@ -125,13 +178,22 @@ final class SitemapCollector {
                         if (images.size() >= MAX_CORE_IMAGES_PER_URL) {
                             break;
                         }
+                        String imgAlt = img.attr("alt").trim();
+                        if (imgAlt.isEmpty() && !img.parents().select("[aria-hidden=true]").isEmpty()) {
+                            continue;
+                        }
+                        if (imgAlt.isEmpty() && img.closest("[aria-hidden=true]") != null) {
+                            continue;
+                        }
                         String src = img.attr("src");
                         if (src.isEmpty() || src.startsWith("data:")) continue;
                         String absLoc = SitemapImageResolver.resolveImageLoc(relativePath, src);
                         String highRes = SitemapImageResolver.toHighResLoc(absLoc);
-                        if (!highRes.isEmpty() && processedImageUrls.add(highRes)) {
+                        if (!highRes.isEmpty() && imageUrlExists(highRes) && processedImageUrls.add(highRes)) {
                             String imgTitle = img.attr("title").trim();
-                            images.add(new ImageEntry(highRes, imgTitle.isEmpty() ? pageTitle : imgTitle, pageTitle));
+                            String finalTitle = !imgTitle.isEmpty() ? imgTitle : (!imgAlt.isEmpty() ? imgAlt : pageTitle);
+                            String finalCaption = !imgAlt.isEmpty() ? imgAlt : finalTitle;
+                            images.add(new ImageEntry(highRes, finalTitle, finalCaption));
                             imagesAdded.incrementAndGet();
                         }
                     }
@@ -140,7 +202,8 @@ final class SitemapCollector {
                 log.error("Could not parse core page {}: {}", path, e.getMessage());
             }
 
-            mainEntries.add(new SitemapUrlEntry(relativePath, loc, lastModDate, "daily", "1.0", images));
+            mainEntries.add(new SitemapUrlEntry(
+                    relativePath, loc, lastModDate, coreChangeFreq(relativePath), corePriority(relativePath), images));
         }
     }
 
@@ -170,11 +233,33 @@ final class SitemapCollector {
         String backImgUrl = BASE_URL + "/images/" + c.seasonFolder + "/" + resolvedImageBase + "-back.avif";
 
         List<ImageEntry> images = new ArrayList<>();
-        images.add(new ImageEntry(frontImgUrl, h1Title + " (Front Scan)", h1Title));
-        images.add(new ImageEntry(backImgUrl, h1Title + " (Back Scan)", h1Title));
-        imagesAdded.addAndGet(2);
+        if (scanExists(c.seasonFolder, resolvedImageBase, "front")) {
+            images.add(new ImageEntry(
+                    frontImgUrl,
+                    CardMetadataRenderer.generateAltText(c, "front"),
+                    CardMetadataRenderer.generateCaption(c, "front")));
+        }
+        if (scanExists(c.seasonFolder, resolvedImageBase, "back")) {
+            images.add(new ImageEntry(
+                    backImgUrl,
+                    CardMetadataRenderer.generateAltText(c, "back"),
+                    CardMetadataRenderer.generateCaption(c, "back")));
+        }
+        imagesAdded.addAndGet(images.size());
 
-        // HTML Sitemap link
+        // HTML Sitemap link (includes normalized setName for Season -> Set grouping)
+        String company = c.get("Company").trim();
+        String brand = c.get("Brand").trim();
+        String setName;
+        if (!company.isEmpty() && !brand.isEmpty()) {
+            setName = brand.toLowerCase().startsWith(company.toLowerCase()) ? brand : company + " " + brand;
+        } else if (!brand.isEmpty()) {
+            setName = brand;
+        } else if (!company.isEmpty()) {
+            setName = company;
+        } else {
+            setName = "Other Sets";
+        }
         Map<String, String> linkMap = new HashMap<>();
         linkMap.put("url", relativePath);
         linkMap.put("player", c.get("Player"));
@@ -183,6 +268,7 @@ final class SitemapCollector {
         linkMap.put("theme", c.get("Theme"));
         linkMap.put("variant", c.get("Variant"));
         linkMap.put("number", c.get("Number"));
+        linkMap.put("setName", setName);
         linkMap.put("text", h1Title);
         seasonGroups.computeIfAbsent(c.seasonFolder, k -> new ArrayList<>()).add(linkMap);
 

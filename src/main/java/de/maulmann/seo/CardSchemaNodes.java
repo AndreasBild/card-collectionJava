@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import de.maulmann.core.CardUtils;
 import de.maulmann.model.CardData;
-import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -20,7 +19,15 @@ final class CardSchemaNodes {
 
     private CardSchemaNodes() {}
 
-    static ObjectNode buildArtwork(CardData c, String desc, String h1Title, String cardUrl, String frontImgUrl, String backImgUrl) {
+    static ObjectNode buildArtwork(
+            CardData c,
+            String desc,
+            String artworkName,
+            String cardUrl,
+            String frontImgUrl,
+            String backImgUrl,
+            boolean hasFrontScan,
+            boolean hasBackScan) {
         String playerPrimary = c.get("Player");
         if (playerPrimary != null && playerPrimary.contains(",")) playerPrimary = playerPrimary.split(",")[0].trim();
         String companyName = c.get("Company");
@@ -29,8 +36,12 @@ final class CardSchemaNodes {
         artwork.put("@type", "VisualArtwork");
         artwork.put("@id", cardUrl + "#artwork");
         artwork.put("mainEntityOfPage", cardUrl);
-        artwork.put("name", JsonLd.s(h1Title));
-        artwork.putArray("image").add(frontImgUrl).add(backImgUrl);
+        artwork.put("name", JsonLd.s(artworkName));
+        if (hasFrontScan || hasBackScan) {
+            ArrayNode images = artwork.putArray("image");
+            if (hasFrontScan) images.add(frontImgUrl);
+            if (hasBackScan) images.add(backImgUrl);
+        }
         artwork.put("description", JsonLd.s(desc));
         if (isValid(companyName)) {
             ObjectNode creator = artwork.putObject("creator");
@@ -83,14 +94,26 @@ final class CardSchemaNodes {
         return artwork;
     }
 
-    static ObjectNode buildProduct(CardData c, String desc, String h1Title, String cardUrl, String frontImgUrl, String backImgUrl) {
+    static ObjectNode buildProduct(
+            CardData c,
+            String desc,
+            String productName,
+            String cardUrl,
+            String frontImgUrl,
+            String backImgUrl,
+            boolean hasFrontScan,
+            boolean hasBackScan) {
         ObjectNode product = JsonLd.object();
         product.put("@context", "https://schema.org");
         product.put("@type", "Product");
         product.put("@id", cardUrl + "#product");
         product.put("mainEntityOfPage", cardUrl);
-        product.put("name", JsonLd.s(h1Title));
-        product.putArray("image").add(frontImgUrl).add(backImgUrl);
+        product.put("name", JsonLd.s(productName));
+        if (hasFrontScan || hasBackScan) {
+            ArrayNode images = product.putArray("image");
+            if (hasFrontScan) images.add(frontImgUrl);
+            if (hasBackScan) images.add(backImgUrl);
+        }
         product.put("description", JsonLd.s(desc));
         product.put("sku", String.valueOf(c.stableId));
 
@@ -129,24 +152,7 @@ final class CardSchemaNodes {
             product.put("material", "Premium Hobby Parallel");
         }
 
-        Double offerVal = null;
-        if (c.estimatedValue != null && c.estimatedValue > 0.0) {
-            offerVal = c.estimatedValue;
-        } else if (c.lastSoldPrice != null && c.lastSoldPrice > 0.0) {
-            offerVal = c.lastSoldPrice;
-        }
-        if (offerVal != null) {
-            String offerPrice = String.format(Locale.US, "%.2f", offerVal);
-            ObjectNode offer = product.putObject("offers");
-            offer.put("@type", "Offer");
-            offer.put("price", offerPrice);
-            offer.put("priceCurrency", "USD");
-            offer.put("availability", "https://schema.org/InStock");
-            offer.put("itemCondition", conditionUri);
-            ObjectNode seller = offer.putObject("seller");
-            seller.put("@type", "Person");
-            seller.put("name", "Andreas Bild");
-        }
+        // Private collection cards are not for sale; omit Offer/InStock markup to comply with Google Product guidelines.
 
         ArrayNode props = JsonLd.array();
         if (isValid(c.get("Serial/Print Run"))) {

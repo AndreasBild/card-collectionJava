@@ -135,7 +135,9 @@ public class SitemapGenerator {
         }
         try (Stream<Path> sitemapFiles = Files.list(outputDirPath)) {
             sitemapFiles.filter(p -> p.getFileName().toString().startsWith("sitemap") &&
-                                    (p.getFileName().toString().endsWith(".gz") || p.getFileName().toString().endsWith(".xml")))
+                                    (p.getFileName().toString().endsWith(".gz")
+                                            || p.getFileName().toString().endsWith(".br")
+                                            || p.getFileName().toString().endsWith(".xml")))
                         .forEach(p -> {
                             try { Files.deleteIfExists(p); } catch (Exception ex) { log.warn("Could not delete old sitemap file {}: {}", p, ex.getMessage()); }
                         });
@@ -312,8 +314,40 @@ public class SitemapGenerator {
 
             List<Map<String, Object>> cardSeasons = new ArrayList<>();
             for (Map.Entry<String, List<Map<String, String>>> entry : seasonGroups.entrySet()) {
+                Map<String, List<Map<String, String>>> bySet = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+                for (Map<String, String> link : entry.getValue()) {
+                    String setName = link.getOrDefault("setName", "");
+                    if (setName == null || setName.isBlank()) {
+                        String company = link.getOrDefault("company", "").trim();
+                        String brand = link.getOrDefault("brand", "").trim();
+                        if (!company.isEmpty() && !brand.isEmpty()) {
+                            setName = brand.toLowerCase().startsWith(company.toLowerCase()) ? brand : company + " " + brand;
+                        } else if (!brand.isEmpty()) {
+                            setName = brand;
+                        } else if (!company.isEmpty()) {
+                            setName = company;
+                        } else {
+                            setName = "Other Sets";
+                        }
+                    }
+                    bySet.computeIfAbsent(setName, k -> new ArrayList<>()).add(link);
+                }
+
+                List<Map<String, Object>> setGroups = new ArrayList<>();
+                for (Map.Entry<String, List<Map<String, String>>> setEntry : bySet.entrySet()) {
+                    Map<String, Object> setMap = new HashMap<>();
+                    setMap.put("name", setEntry.getKey());
+                    setMap.put("count", setEntry.getValue().size());
+                    setMap.put("links", setEntry.getValue());
+                    setGroups.add(setMap);
+                }
+
                 Map<String, Object> seasonMap = new HashMap<>();
+                seasonMap.put("id", "season-" + sanitizeFilename(entry.getKey()));
                 seasonMap.put("name", "Season " + entry.getKey());
+                seasonMap.put("shortName", entry.getKey());
+                seasonMap.put("count", entry.getValue().size());
+                seasonMap.put("sets", setGroups);
                 seasonMap.put("links", entry.getValue());
                 cardSeasons.add(seasonMap);
             }
