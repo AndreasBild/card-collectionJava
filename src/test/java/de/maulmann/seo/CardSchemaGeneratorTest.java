@@ -299,16 +299,62 @@ class CardSchemaGeneratorTest {
         assertEquals("Chromium / Refractor Foil", artworkNode.get("artworkSurface").asText());
         assertEquals("Trading Card", artworkNode.get("artMedium").asText());
 
-        // Check Product Offer and consistent itemCondition
+        // Check Product omits InStock Offer (private collection is not for sale) while keeping itemCondition
         Element productScript = doc.selectFirst("script#product-schema-template");
         assertNotNull(productScript);
         JsonNode productJson = objectMapper.readTree(productScript.html());
         assertEquals("https://schema.org/NewCondition", productJson.get("itemCondition").asText());
-        JsonNode offerNode = productJson.get("offers");
-        assertNotNull(offerNode);
-        assertEquals("250.00", offerNode.get("price").asText());
-        assertEquals("https://schema.org/InStock", offerNode.get("availability").asText());
-        assertEquals("https://schema.org/NewCondition", offerNode.get("itemCondition").asText());
+        assertFalse(productJson.has("offers"), "Private collection cards must not emit InStock Offer markup");
+    }
+
+    @Test
+    @DisplayName("VisualArtwork.name includes serial and missing scans are omitted from JSON-LD image fields")
+    void testMissingScansOmittedAndSerialInArtworkName() throws Exception {
+        CardJson c = CardJson.builder()
+                .player("Juwan Howard")
+                .season("1997-98")
+                .company("Fleer")
+                .brand("Metal Universe")
+                .variant("Precious Metal Gems Red")
+                .cardNumber("33")
+                .serialNumber("47")
+                .printRun(90)
+                .build();
+
+        CardData cardData = new CardData(c, "pmg-missing-img");
+        cardData.seasonFolder = "1997-98";
+        cardData.filename = "pmg-missing-img.html";
+
+        String jsonLdHtml = CardSchemaGenerator.generateJsonLd(
+                cardData,
+                "Rich 2-3 sentence description.",
+                "Juwan Howard | 1997-98 Fleer Metal Universe PMG Red #33",
+                "Juwan-Howard-Collection.html",
+                "pmg-missing-img",
+                null,
+                false,
+                false);
+
+        Document doc = Jsoup.parseBodyFragment(jsonLdHtml);
+        JsonNode root = objectMapper.readTree(doc.selectFirst("script[type=application/ld+json]").html());
+        JsonNode graph = root.get("@graph");
+
+        JsonNode pageNode = null;
+        JsonNode artworkNode = null;
+        for (JsonNode node : graph) {
+            if ("ItemPage".equals(node.get("@type").asText())) pageNode = node;
+            if ("VisualArtwork".equals(node.get("@type").asText())) artworkNode = node;
+        }
+        assertNotNull(pageNode);
+        assertNotNull(artworkNode);
+        assertFalse(pageNode.has("primaryImageOfPage"), "Missing front scan must omit primaryImageOfPage");
+        assertFalse(artworkNode.has("image"), "Missing scans must not emit 404 URLs in VisualArtwork.image");
+        assertTrue(artworkNode.get("name").asText().contains("47/90"), "VisualArtwork.name must include serial");
+        assertEquals("Rich 2-3 sentence description.", artworkNode.get("description").asText());
+
+        JsonNode productJson = objectMapper.readTree(doc.selectFirst("script#product-schema-template").html());
+        assertFalse(productJson.has("image"), "Missing scans must not emit 404 URLs in Product.image");
+        assertFalse(productJson.has("offers"), "Private collection must never emit Offer");
     }
 
     @Test
