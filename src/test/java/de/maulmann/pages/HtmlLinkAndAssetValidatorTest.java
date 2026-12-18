@@ -131,4 +131,58 @@ class HtmlLinkAndAssetValidatorTest {
             }
         }
     }
+
+    @Test
+    @DisplayName("Verify XML sitemaps contain zero 404 image URLs and sitemap.html groups by season and set")
+    void testSitemapImageIntegrityAndHtmlSitemapStructure() throws Exception {
+        Path indexHtml = OUTPUT_DIR.resolve("index.html");
+        Path sitemapHtml = OUTPUT_DIR.resolve("sitemap.html");
+        assertTrue(Files.exists(sitemapHtml), "output/sitemap.html must exist");
+        assertTrue(Files.readString(indexHtml).contains("sitemap.html"), "index.html must link directly to sitemap.html");
+
+        Document sitemapDoc = Jsoup.parse(Files.readString(sitemapHtml));
+        assertFalse(sitemapDoc.select("h3").isEmpty(), "sitemap.html must group cards by season (<h3>)");
+        assertFalse(sitemapDoc.select("h4.sitemap-set-title").isEmpty(), "sitemap.html must sub-group cards by set (<h4>)");
+        assertFalse(sitemapDoc.select("a.sitemap-card-link").isEmpty(), "sitemap.html must contain card detail text links");
+
+        // Verify all non-decorative images on root core pages have width, height, alt, and title
+        List<String> corePages = List.of("index.html", "rainbows.html", "binder.html");
+        for (String page : corePages) {
+            Path p = OUTPUT_DIR.resolve(page);
+            if (!Files.exists(p)) continue;
+            Document doc = Jsoup.parse(Files.readString(p));
+            for (Element img : doc.select("img")) {
+                if (img.closest("[aria-hidden=true]") != null) continue;
+                assertFalse(img.attr("width").isBlank(), page + " img missing width: " + img);
+                assertFalse(img.attr("height").isBlank(), page + " img missing height: " + img);
+                assertFalse(img.attr("alt").isBlank(), page + " img missing alt: " + img);
+                assertFalse(img.attr("title").isBlank(), page + " img missing title: " + img);
+            }
+        }
+
+        // When images/ exists locally, verify every <image:loc> in sitemap-*.xml exists under output/
+        if (Files.isDirectory(OUTPUT_DIR.resolve("images"))) {
+            List<String> missingSitemapImages = new ArrayList<>();
+            try (var stream = Files.list(OUTPUT_DIR)) {
+                List<Path> xmls = stream.filter(p -> {
+                    String n = p.getFileName().toString();
+                    return n.startsWith("sitemap-") && n.endsWith(".xml");
+                }).toList();
+                for (Path xml : xmls) {
+                    String content = Files.readString(xml);
+                    var matcher = java.util.regex.Pattern.compile("<image:loc>https://www\\.maulmann\\.de/([^<]+)</image:loc>").matcher(content);
+                    while (matcher.find()) {
+                        String rel = matcher.group(1);
+                        if (!Files.exists(OUTPUT_DIR.resolve(rel))) {
+                            missingSitemapImages.add(xml.getFileName() + ": " + rel);
+                        }
+                    }
+                }
+            }
+            assertTrue(
+                    missingSitemapImages.isEmpty(),
+                    "Found missing/404 image URLs in XML sitemaps (" + missingSitemapImages.size() + "): "
+                            + missingSitemapImages.stream().limit(10).toList());
+        }
+    }
 }

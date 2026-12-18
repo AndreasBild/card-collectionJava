@@ -96,13 +96,17 @@ final class CardPageModel {
         data.put("faqHtml", CardSchemaGenerator.generateFaqHtml(faqItems));
 
         String frontImgUrl = BASE_URL + "/images/" + c.seasonFolder + "/" + resolvedImageBase + "-front.avif";
-        boolean isLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "front");
+        boolean hasFrontScan = CardImageResolver.hasScanOrUnindexed(c.seasonFolder, resolvedImageBase, "front");
+        boolean hasBackScan = CardImageResolver.hasScanOrUnindexed(c.seasonFolder, resolvedImageBase, "back");
+        String ogImgUrl = hasFrontScan ? frontImgUrl : BASE_URL + "/" + CardUtils.DEFAULT_IMAGE;
+        boolean isLandscape = hasFrontScan && CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "front");
         int ogWidth = isLandscape ? 1680 : 1200;
         int ogHeight = isLandscape ? 1200 : 1680;
         String frontAlt = CardMetadataRenderer.generateAltText(c, "front");
+        String richDescription = CardMetadataRenderer.generateAiSnapshotText(c);
 
-        data.put("headHtml", SharedTemplates.getHead(browserTitle, metaDesc, ROOT, c.fullRelativePath, frontImgUrl, "", ogWidth, ogHeight, frontAlt));
-        data.put("jsonLd", CardSchemaGenerator.generateJsonLd(c, metaDesc, h1Title, overviewPage, resolvedImageBase, faqItems));
+        data.put("headHtml", SharedTemplates.getHead(browserTitle, metaDesc, ROOT, c.fullRelativePath, ogImgUrl, "", ogWidth, ogHeight, frontAlt));
+        data.put("jsonLd", CardSchemaGenerator.generateJsonLd(c, richDescription, h1Title, overviewPage, resolvedImageBase, faqItems, hasFrontScan, hasBackScan));
     }
 
     /** Top navigation, breadcrumb, footer and the previous/next card links used for prefetching. */
@@ -133,13 +137,18 @@ final class CardPageModel {
         data.put("backImgPath", backImgPath);
         data.put("frontAlt", CardMetadataRenderer.generateAltText(c, "front"));
         data.put("backAlt", CardMetadataRenderer.generateAltText(c, "back"));
-        String scanTitleTail = formatMulti(c.get("Player")) + " " + c.get("Season") + " " + c.get("Brand") + " " + c.get("Variant");
-        data.put("frontImgTitle", CardMetadataRenderer.getPrimaryPlayer(c) + " Private Collection - Front scan: " + scanTitleTail);
-        data.put("backImgTitle", CardMetadataRenderer.getPrimaryPlayer(c) + " Private Collection - Back scan: " + scanTitleTail);
+        data.put("frontImgTitle", CardMetadataRenderer.generateImgTitle(c, "front"));
+        data.put("backImgTitle", CardMetadataRenderer.generateImgTitle(c, "back"));
+        data.put("frontCaption", CardMetadataRenderer.generateCaption(c, "front"));
+        data.put("backCaption", CardMetadataRenderer.generateCaption(c, "back"));
 
         String resolvedImageBase = CardImageResolver.resolveDiskImageBase(c.seasonFolder, c.getRawImageBase(), c);
-        boolean frontLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "front");
-        boolean backLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "back");
+        boolean hasFrontScan = CardImageResolver.hasScanOrUnindexed(c.seasonFolder, resolvedImageBase, "front");
+        boolean hasBackScan = CardImageResolver.hasScanOrUnindexed(c.seasonFolder, resolvedImageBase, "back");
+        boolean frontLandscape = hasFrontScan && CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "front");
+        boolean backLandscape = hasBackScan && CardImageResolver.isImageLandscape(c.seasonFolder, resolvedImageBase, "back");
+        data.put("hasFrontScan", hasFrontScan);
+        data.put("hasBackScan", hasBackScan);
         data.put("frontImgWidth", frontLandscape ? 840 : 600);
         data.put("frontImgHeight", frontLandscape ? 600 : 840);
         data.put("backImgWidth", backLandscape ? 840 : 600);

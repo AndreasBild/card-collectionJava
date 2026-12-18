@@ -139,13 +139,179 @@ public class CardMetadataRenderer {
         return result;
     }
 
-    public static String generateAltText(CardData c, String view) {
-        String base = c.get("Season") + " " + c.get("Brand") + " " + formatMulti(c.get("Player"));
-        if (view.equals("front")) {
-            return "Front scan of " + base + " - " + c.get("Variant") + " edition (" + formatMulti(c.get("Team")) + ") - " + getPrimaryPlayer(c) + " Collector Private Collection";
-        } else {
-            return "Back scan of " + base + " showing stats for " + formatMulti(c.get("Team")) + " - " + getPrimaryPlayer(c) + " Collector Private Collection";
+    /**
+     * Formats the serial / print run label for titles, alt text, and JSON-LD (e.g. {@code "47/90"}, {@code "1/1"},
+     * {@code "/99"}, or {@code "#47"}). Returns an empty string if the card is unnumbered.
+     */
+    public static String formatSerialLabel(CardData c) {
+        if (c == null) return "";
+        String combined = c.get("Serial/Print Run");
+        if (CardData.isValid(combined)) {
+            return combined.trim();
         }
+        String serial = c.get("Serial");
+        String printRun = c.get("Print Run");
+        boolean hasSerial = CardData.isValid(serial);
+        boolean hasPrintRun = CardData.isValid(printRun);
+        if (hasSerial && hasPrintRun) {
+            return serial.trim() + "/" + printRun.trim();
+        }
+        if (hasPrintRun) {
+            String pr = printRun.trim();
+            return "1".equals(pr) ? "1/1" : "/" + pr;
+        }
+        if (hasSerial) {
+            String s = serial.trim();
+            return s.contains("/") ? s : "#" + s;
+        }
+        return "";
+    }
+
+    /**
+     * Builds a clean, non-redundant canonical card label following the SEO schema:
+     * {@code [Player] [Season] [Company] [Brand] [Theme] [Variant] [#Number] [Serial]}.
+     */
+    public static String buildCanonicalCardLabel(CardData c) {
+        if (c == null) return "";
+        List<String> parts = new ArrayList<>();
+
+        String player = formatMulti(c.get("Player"));
+        if (CardData.isValid(player)) parts.add(player.trim());
+
+        String season = c.get("Season");
+        if (CardData.isValid(season)) parts.add(season.trim());
+
+        String company = c.get("Company");
+        String brand = c.get("Brand");
+        boolean hasBrand = CardData.isValid(brand);
+        if (CardData.isValid(company)) {
+            String cleanCo = company.trim();
+            if (!hasBrand || !brand.trim().toLowerCase().startsWith(cleanCo.toLowerCase())) {
+                parts.add(cleanCo);
+            }
+        }
+        if (hasBrand) parts.add(brand.trim());
+
+        String theme = c.get("Theme");
+        String variant = c.get("Variant");
+        boolean hasNonBaseVariant = CardData.isValid(variant) && !variant.equalsIgnoreCase("Base");
+        if (CardData.isValid(theme)) {
+            String cleanTheme = theme.trim();
+            boolean redundantWithBrand = hasBrand && cleanTheme.equalsIgnoreCase(brand.trim());
+            boolean genericBaseSet = cleanTheme.equalsIgnoreCase("Base Set") && hasNonBaseVariant;
+            if (!redundantWithBrand && !genericBaseSet) {
+                parts.add(cleanTheme);
+            }
+        }
+        if (hasNonBaseVariant) {
+            parts.add(variant.trim());
+        }
+
+        if (c.has("Number")) {
+            String num = c.get("Number").trim();
+            if (!num.isEmpty()) {
+                parts.add(num.startsWith("#") ? num : "#" + num);
+            }
+        }
+
+        String serial = formatSerialLabel(c);
+        if (!serial.isEmpty()) {
+            parts.add(serial);
+        }
+
+        return String.join(" ", parts).replaceAll("\\s{2,}", " ").trim();
+    }
+
+    private static String buildCardDescriptorWithoutPlayer(CardData c) {
+        List<String> parts = new ArrayList<>();
+        String season = c.get("Season");
+        if (CardData.isValid(season)) parts.add(season.trim());
+
+        String company = c.get("Company");
+        String brand = c.get("Brand");
+        boolean hasBrand = CardData.isValid(brand);
+        if (CardData.isValid(company)) {
+            String cleanCo = company.trim();
+            if (!hasBrand || !brand.trim().toLowerCase().startsWith(cleanCo.toLowerCase())) {
+                parts.add(cleanCo);
+            }
+        }
+        if (hasBrand) parts.add(brand.trim());
+
+        String theme = c.get("Theme");
+        String variant = c.get("Variant");
+        boolean hasNonBaseVariant = CardData.isValid(variant) && !variant.equalsIgnoreCase("Base");
+        if (CardData.isValid(theme)) {
+            String cleanTheme = theme.trim();
+            boolean redundantWithBrand = hasBrand && cleanTheme.equalsIgnoreCase(brand.trim());
+            boolean genericBaseSet = cleanTheme.equalsIgnoreCase("Base Set") && hasNonBaseVariant;
+            if (!redundantWithBrand && !genericBaseSet) {
+                parts.add(cleanTheme);
+            }
+        }
+        if (hasNonBaseVariant) parts.add(variant.trim());
+        if (c.has("Number")) {
+            String num = c.get("Number").trim();
+            if (!num.isEmpty()) parts.add(num.startsWith("#") ? num : "#" + num);
+        }
+        return String.join(" ", parts).replaceAll("\\s{2,}", " ").trim();
+    }
+
+    public static String generateAltText(CardData c, String view) {
+        String side = "back".equalsIgnoreCase(view) ? "Back" : "Front";
+        return buildCanonicalCardLabel(c) + " - " + side;
+    }
+
+    public static String generateImgTitle(CardData c, String view) {
+        return generateAltText(c, view);
+    }
+
+    /**
+     * Generates a distinct, natural semantic caption for visible {@code <figcaption>} elements and XML
+     * {@code <image:caption>} tags so Google Images receives richer context than a duplicate of {@code alt}.
+     */
+    public static String generateCaption(CardData c, String view) {
+        if (c == null) return "";
+        String player = formatMulti(c.get("Player"));
+        if (!CardData.isValid(player)) player = getPrimaryPlayer(c);
+        String descriptor = buildCardDescriptorWithoutPlayer(c);
+        String team = formatMulti(c.get("Team"));
+        String serial = formatSerialLabel(c);
+        String gradingStr = getGradingString(c);
+
+        if ("back".equalsIgnoreCase(view)) {
+            StringBuilder sb = new StringBuilder();
+            sb.append("Back scan of ").append(player).append("'s ").append(descriptor);
+            if (CardData.isValid(team)) {
+                sb.append(" (").append(team).append(")");
+            }
+            sb.append(" displaying career statistics, set details, and manufacturer licensing.");
+            return sb.toString().replaceAll("\\s{2,}", " ").trim();
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Front scan of ").append(player).append("'s ").append(descriptor);
+        if (CardData.isValid(team)) {
+            sb.append(" (").append(team).append(")");
+        }
+
+        List<String> highlights = new ArrayList<>();
+        if (c.isRookie()) highlights.add("Rookie Card");
+        if (c.isAutograph()) highlights.add("certified autograph");
+        if (c.isPatch()) highlights.add("game-used memorabilia");
+        if (c.isOneOfOne()) {
+            highlights.add("unique 1/1 edition");
+        } else if (!serial.isEmpty()) {
+            highlights.add("numbered " + serial);
+        }
+        if (!gradingStr.isEmpty()) {
+            highlights.add("graded " + gradingStr);
+        }
+        if (!highlights.isEmpty()) {
+            sb.append(", featuring ").append(String.join(", ", highlights));
+        }
+        sb.append(".");
+        return sb.toString().replaceAll("\\s{2,}", " ").trim();
     }
 
     public static String generateAiSnapshotText(CardData c) {
@@ -157,58 +323,81 @@ public class CardMetadataRenderer {
         String variant = c.get("Variant");
         String number = c.get("Number");
         String team = formatMulti(c.get("Team"));
-        String serial = c.get("Serial");
-        String printRun = c.get("Print Run");
+        String serialLabel = formatSerialLabel(c);
+        String gradingStr = getGradingString(c);
 
         StringBuilder sb = new StringBuilder();
-        sb.append("This ").append(season).append(" ").append(company).append(" ").append(brand);
-
+        // Sentence 1: Identity (Year, Manufacturer, Brand/Set, Player, Team, Card #, Rookie status)
+        sb.append("This ").append(season);
+        if (CardData.isValid(company)) {
+            sb.append(" ").append(company);
+        }
+        if (CardData.isValid(brand)) {
+            sb.append(" ").append(brand);
+        }
         if (CardData.isValid(theme) && !theme.equalsIgnoreCase(brand)) {
             sb.append(" (").append(theme).append(")");
         }
-
-        sb.append(" card features ").append(player).append(" during his tenure with the ").append(team).append(".");
-
+        if (c.isRookie()) {
+            sb.append(" official Rookie Card (RC)");
+        } else {
+            sb.append(" basketball card");
+        }
+        sb.append(" features ").append(player);
+        if (CardData.isValid(team)) {
+            sb.append(" with the ").append(team);
+        }
         if (CardData.isValid(number) && !number.equals("-")) {
-            sb.append(" Card number #").append(number).append(".");
+            sb.append(", card #").append(number.startsWith("#") ? number.substring(1) : number);
         }
+        sb.append(".");
 
+        // Sentence 2: Rarity, parallel, serial/print run, auto, patch, pack odds
         boolean hasVariant = CardData.isValid(variant) && !variant.equalsIgnoreCase("Base");
-        if (hasVariant) {
-            sb.append(" This is the coveted ").append(variant).append(" parallel variation");
-        }
-
-        if (CardData.isValid(printRun)) {
-            if ("1".equals(printRun)) {
-                if (hasVariant) {
-                    sb.append(" with a printrun of 1. Masterpiece.");
+        if (hasVariant || !serialLabel.isEmpty() || c.isOneOfOne()) {
+            sb.append(" ");
+            if (hasVariant) {
+                sb.append("This is the ").append(variant).append(" parallel variation");
+                if (c.isOneOfOne()) {
+                    sb.append(", a unique 1-of-1 Masterpiece (print run of 1).");
+                } else if (!serialLabel.isEmpty()) {
+                    sb.append(" with a print run of ").append(serialLabel).append(".");
                 } else {
-                    sb.append(" Masterpiece with a printrun of 1.");
+                    sb.append(".");
                 }
+            } else if (c.isOneOfOne()) {
+                sb.append("This is a unique 1-of-1 Masterpiece (print run of 1).");
             } else {
-                if (hasVariant) {
-                    sb.append(" with a printrun of ").append(CardData.isValid(serial) ? serial + "/" + printRun : printRun).append(".");
-                } else {
-                    sb.append(" This card has a printrun of ").append(CardData.isValid(serial) ? serial + "/" + printRun : printRun).append(".");
-                }
+                sb.append("This limited edition card carries a print run of ").append(serialLabel).append(".");
             }
-        } else if (hasVariant) {
-            sb.append(".");
         }
 
-        if (c.has("Autograph") && c.get("Autograph").equalsIgnoreCase("Yes")) {
-            sb.append(" Includes official certified autograph.");
-        }
-
-        if (c.has("Memorabilia") && c.get("Memorabilia").equalsIgnoreCase("Yes")) {
-            sb.append(" Contains authentic game-used memorabilia patch.");
+        List<String> specialFeatures = new ArrayList<>();
+        if (c.isAutograph()) specialFeatures.add("an official manufacturer-certified autograph");
+        if (c.isPatch()) specialFeatures.add("an authentic game-used memorabilia swatch");
+        if (!specialFeatures.isEmpty()) {
+            sb.append(" It includes ").append(String.join(" and ", specialFeatures)).append(".");
         }
 
         if (c.has("Pack Odds")) {
             sb.append(" Factory pack insertion odds: ").append(c.get("Pack Odds")).append(".");
         }
 
-        return sb.toString();
+        // Sentence 3: Grading & Population census or archival vault provenance
+        if (!gradingStr.isEmpty()) {
+            sb.append(" Professionally graded ").append(gradingStr);
+            if (c.popTotal != null && c.popTotal > 0) {
+                sb.append(" with a total population of ").append(c.popTotal);
+                if (c.popHigher != null) {
+                    sb.append(c.popHigher == 0 ? " (highest graded, none higher)" : " (" + c.popHigher + " graded higher)");
+                }
+            }
+            sb.append(".");
+        } else {
+            sb.append(" Preserved in the private ").append(getPrimaryPlayer(c)).append(" Super Collector archive with front and back collector reference documentation.");
+        }
+
+        return sb.toString().replaceAll("\\s{2,}", " ").trim();
     }
 
     public static List<Map<String, String>> findRelatedCards(CardData target, CardIndex index, int limit, Set<String> rareCardIds) {
@@ -273,7 +462,11 @@ public class CardMetadataRenderer {
             item.put("thumbAvif", thumbAvif);
             item.put("thumb", thumbAvif);
             item.put("thumbFallback", thumbFallback);
-            item.put("alt", generateAltText(c, "front"));
+            String frontAlt = generateAltText(c, "front");
+            boolean hasFrontScan = CardImageResolver.hasScanOrUnindexed(c.seasonFolder, imageBaseName, "front");
+            item.put("alt", frontAlt);
+            item.put("imgTitle", generateImgTitle(c, "front"));
+            item.put("hasFrontScan", String.valueOf(hasFrontScan));
             item.put("variant", c.has("Variant") ? c.get("Variant") : "Base");
             item.put("season", c.get("Season"));
             item.put("brand", c.get("Brand"));

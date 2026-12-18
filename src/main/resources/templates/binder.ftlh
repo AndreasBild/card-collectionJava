@@ -85,7 +85,8 @@ ${topNavHtml?no_esc}
                                                         <source type="image/avif" srcset="${slot.frontImg}">
                                                         <img src="${slot.frontImgFallback!slot.frontImg}"
                                                              width="${slot.frontWidth!286}" height="${slot.frontHeight!400}"
-                                                             alt="${slot.title}"
+                                                             alt="${slot.title} - Front"
+                                                             title="${slot.title} - Front"
                                                              <#if (slot?index < 3)>loading="eager" fetchpriority="high"<#else>loading="lazy"</#if>
                                                              decoding="async" class="pocket-card-img">
                                                     </picture>
@@ -102,7 +103,7 @@ ${topNavHtml?no_esc}
                                                         <source type="image/avif" srcset="${slot.backImg}">
                                                         <img src="${slot.backImgFallback!slot.backImg}"
                                                              width="${slot.backWidth!286}" height="${slot.backHeight!400}"
-                                                             alt="${slot.title} Back" loading="lazy" decoding="async" class="pocket-card-img">
+                                                             alt="${slot.title} - Back" title="${slot.title} - Back" loading="lazy" decoding="async" class="pocket-card-img">
                                                     </picture>
                                                 </div>
                                             </div>
@@ -193,11 +194,11 @@ ${footerHtml?no_esc}
             '<div class="pocket-card-inner">' +
             '<div class="pocket-card-front ' + fOri + '">' +
             '<picture class="pocket-picture"><source type="image/avif" srcset="' + frontImg + '">' +
-            '<img src="' + frontImg + '" width="' + fw + '" height="' + fh + '" alt="' + title + '" loading="eager" decoding="async" class="pocket-card-img"></picture>' +
+            '<img src="' + frontImg + '" width="' + fw + '" height="' + fh + '" alt="' + title + ' - Front" title="' + title + ' - Front" loading="eager" decoding="async" class="pocket-card-img"></picture>' +
             '<div class="pocket-card-overlay">' + badges + '</div></div>' +
             '<div class="pocket-card-back ' + bOri + '">' +
             '<picture class="pocket-picture"><source type="image/avif" srcset="' + backImg + '">' +
-            '<img src="' + backImg + '" width="' + bw + '" height="' + bh + '" alt="' + title + ' Back" loading="lazy" decoding="async" class="pocket-card-img"></picture>' +
+            '<img src="' + backImg + '" width="' + bw + '" height="' + bh + '" alt="' + title + ' - Back" title="' + title + ' - Back" loading="lazy" decoding="async" class="pocket-card-img"></picture>' +
             '</div></div></div>' +
             '<div class="pocket-actions"><a href="' + escapeHtml(card.u) + '" class="pocket-detail-link" title="Open full detail view for ' + title + '" onclick="event.stopPropagation()"><span>🔍 Details</span></a></div>' +
             '<div class="pocket-caption"><span class="caption-title">' + escapeHtml(card.s) + ' ' + escapeHtml(card.b) + '</span>' +
