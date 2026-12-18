@@ -171,9 +171,27 @@ public class CardSchemaGenerator {
     }
 
     public static String generateJsonLd(CardData c, String desc, String h1Title, String overviewPage, String imageBaseName, List<FaqItem> faqItems) {
+        boolean hasFrontScan = CardImageResolver.hasScanOrUnindexed(c.seasonFolder, imageBaseName, "front");
+        boolean hasBackScan = CardImageResolver.hasScanOrUnindexed(c.seasonFolder, imageBaseName, "back");
+        return generateJsonLd(c, desc, h1Title, overviewPage, imageBaseName, faqItems, hasFrontScan, hasBackScan);
+    }
+
+    public static String generateJsonLd(
+            CardData c,
+            String desc,
+            String h1Title,
+            String overviewPage,
+            String imageBaseName,
+            List<FaqItem> faqItems,
+            boolean hasFrontScan,
+            boolean hasBackScan) {
         String frontImgUrl = BASE_URL + "/images/" + c.seasonFolder + "/" + imageBaseName + "-front.avif";
         String backImgUrl = BASE_URL + "/images/" + c.seasonFolder + "/" + imageBaseName + "-back.avif";
         String cardUrl = BASE_URL + "/cards/" + c.seasonFolder + "/" + c.filename;
+        String artworkName = CardMetadataRenderer.buildCanonicalCardLabel(c);
+        if (artworkName.isBlank()) {
+            artworkName = h1Title;
+        }
 
         // Determine matching collection name for breadcrumb
         String collectionName = switch (overviewPage != null ? overviewPage : "") {
@@ -206,19 +224,21 @@ public class CardSchemaGenerator {
         if (c.lastSoldDate != null && !c.lastSoldDate.isBlank()) {
             page.put("dateModified", c.lastSoldDate);
         }
-        boolean isLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, imageBaseName, "front");
-        ObjectNode primaryImage = page.putObject("primaryImageOfPage");
-        primaryImage.put("@type", "ImageObject");
-        primaryImage.put("@id", cardUrl + "#primaryimage");
-        primaryImage.put("url", frontImgUrl);
-        primaryImage.put("contentUrl", frontImgUrl);
-        primaryImage.put("width", isLandscape ? 1680 : 1200);
-        primaryImage.put("height", isLandscape ? 1200 : 1680);
-        primaryImage.put("caption", JsonLd.s(h1Title));
+        if (hasFrontScan) {
+            boolean isLandscape = CardImageResolver.isImageLandscape(c.seasonFolder, imageBaseName, "front");
+            ObjectNode primaryImage = page.putObject("primaryImageOfPage");
+            primaryImage.put("@type", "ImageObject");
+            primaryImage.put("@id", cardUrl + "#primaryimage");
+            primaryImage.put("url", frontImgUrl);
+            primaryImage.put("contentUrl", frontImgUrl);
+            primaryImage.put("width", isLandscape ? 1680 : 1200);
+            primaryImage.put("height", isLandscape ? 1200 : 1680);
+            primaryImage.put("caption", JsonLd.s(CardMetadataRenderer.generateCaption(c, "front")));
+        }
         page.putObject("breadcrumb").put("@id", cardUrl + "#breadcrumb");
 
         // 3. VisualArtwork
-        graph.add(CardSchemaNodes.buildArtwork(c, desc, h1Title, cardUrl, frontImgUrl, backImgUrl));
+        graph.add(CardSchemaNodes.buildArtwork(c, desc, artworkName, cardUrl, frontImgUrl, backImgUrl, hasFrontScan, hasBackScan));
 
         // 4. FAQPage (if present)
         if (faqItems != null && !faqItems.isEmpty()) {
@@ -231,13 +251,12 @@ public class CardSchemaGenerator {
             }
         }
 
-        // 5. Product Schema (Active JSON-LD once a rating exists, inert template otherwise)
-        // Single source of truth for rating parsing (also loads the cache lazily).
+        // 5. Product Schema (Active JSON-LD once a rating exists, inert template otherwise; no Offer because private collection)
         CachedRatingData cachedData = getCachedRating(c);
         long ratingCount = cachedData.ratingCount();
         boolean hasCachedRating = ratingCount > 0;
 
-        ObjectNode product = CardSchemaNodes.buildProduct(c, desc, h1Title, cardUrl, frontImgUrl, backImgUrl);
+        ObjectNode product = CardSchemaNodes.buildProduct(c, desc, artworkName, cardUrl, frontImgUrl, backImgUrl, hasFrontScan, hasBackScan);
         if (hasCachedRating) {
             product.set("aggregateRating", JsonLd.aggregateRating(Math.clamp(cachedData.average(), 1.0, 5.0), ratingCount));
         }

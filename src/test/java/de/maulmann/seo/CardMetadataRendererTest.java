@@ -68,9 +68,73 @@ class CardMetadataRendererTest {
         assertTrue(aiSnapshot.contains("Washington Bullets"));
         assertTrue(aiSnapshot.contains("1996-97 Topps Topps Chrome"));
         assertTrue(aiSnapshot.contains("Refractor parallel variation"));
-        assertTrue(aiSnapshot.contains("printrun of 5/25"));
-        assertTrue(aiSnapshot.contains("official certified autograph"));
+        assertTrue(aiSnapshot.contains("print run of 5/25"));
+        assertTrue(aiSnapshot.contains("official manufacturer-certified autograph"));
         assertTrue(aiSnapshot.contains("Factory pack insertion odds: 1:24 Packs."));
+    }
+
+    @Test
+    @DisplayName("alt, title, canonical label, and caption follow exact Google Images SEO schema")
+    void testAltTitleAndCaptionSchema() {
+        CardJson c = CardJson.builder()
+                .player("Juwan Howard")
+                .season("1997-98")
+                .company("Fleer")
+                .brand("Metal Universe")
+                .theme("Base Set")
+                .variant("Precious Metal Gems Red")
+                .cardNumber("33")
+                .team("Washington Bullets")
+                .serialNumber("47")
+                .printRun(90)
+                .build();
+
+        CardData cardData = new CardData(c, "pmg-red-33-47");
+        String expectedLabel = "Juwan Howard 1997-98 Fleer Metal Universe Precious Metal Gems Red #33 47/90";
+        assertEquals(expectedLabel, CardMetadataRenderer.buildCanonicalCardLabel(cardData));
+        assertEquals(expectedLabel + " - Front", CardMetadataRenderer.generateAltText(cardData, "front"));
+        assertEquals(expectedLabel + " - Back", CardMetadataRenderer.generateAltText(cardData, "back"));
+        assertEquals(expectedLabel + " - Front", CardMetadataRenderer.generateImgTitle(cardData, "front"));
+
+        String frontCaption = CardMetadataRenderer.generateCaption(cardData, "front");
+        String backCaption = CardMetadataRenderer.generateCaption(cardData, "back");
+        assertTrue(frontCaption.contains("numbered 47/90"));
+        assertTrue(frontCaption.contains("Washington Bullets"));
+        assertTrue(backCaption.contains("career statistics"));
+        assertNotEquals(CardMetadataRenderer.generateAltText(cardData, "front"), frontCaption);
+    }
+
+    @Test
+    @DisplayName("generateAiSnapshotText includes Rookie, 1-of-1 Masterpiece, and Grading/Pop context")
+    void testAiSnapshotRookieOneOfOneAndGrading() {
+        CardJson c = CardJson.builder()
+                .player("Juwan Howard")
+                .season("2018-19")
+                .company("Panini")
+                .brand("Contenders Optic")
+                .variant("Gold Vinyl")
+                .cardNumber("LC-JWH")
+                .team("Washington Wizards")
+                .serialNumber("1")
+                .printRun(1)
+                .isRookie(true)
+                .isAutograph(true)
+                .isPatch(true)
+                .gradingCompany("PSA")
+                .grade("10")
+                .popTotal(1)
+                .popHigher(0)
+                .build();
+
+        CardData cardData = new CardData(c, "co-gv-1");
+        String aiSnapshot = CardMetadataRenderer.generateAiSnapshotText(cardData);
+
+        assertTrue(aiSnapshot.contains("official Rookie Card (RC)"));
+        assertTrue(aiSnapshot.contains("1-of-1 Masterpiece (print run of 1)"));
+        assertTrue(aiSnapshot.contains("certified autograph"));
+        assertTrue(aiSnapshot.contains("memorabilia swatch"));
+        assertTrue(aiSnapshot.contains("Professionally graded PSA-10"));
+        assertTrue(aiSnapshot.contains("highest graded, none higher"));
     }
 
     @Test

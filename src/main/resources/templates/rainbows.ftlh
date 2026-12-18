@@ -123,7 +123,8 @@ ${topNavHtml?no_esc}
                                                 <img src="${(card.imgBase)???then(card.imgBase + '-200w.avif', card.imgPath)}"
                                                      srcset="${(card.imgBase)???then(card.imgBase + '-200w.avif 200w, ' + card.imgBase + '-400w.avif 400w', card.imgPath)}"
                                                      sizes="(max-width: 480px) 140px, (max-width: 900px) 160px, 195px"
-                                                     alt="${card.title} - ${card.variant}"
+                                                     alt="${card.title} - ${card.variant} - Front"
+                                                     title="${card.title} - ${card.variant} - Front"
                                                      width="${(card.isLandscape!false)?then('195', '138')}"
                                                      height="${(card.isLandscape!false)?then('138', '195')}"
                                                      loading="lazy" decoding="async" class="rainbow-card-img">
