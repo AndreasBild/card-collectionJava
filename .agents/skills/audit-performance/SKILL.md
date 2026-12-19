@@ -1,6 +1,6 @@
 ---
 name: audit-performance
-description: Audit Core Web Vitals, HTML/CSS minification payloads, Brotli/Gzip compression ratios, and asset budgets for maulmann.de.
+description: Audit Core Web Vitals, HTML/CSS minification payloads, Brotli/Gzip compression ratios, zero-404 image parity, and asset budgets for maulmann.de.
 ---
 
 # Performance & Compression Audit Skill
@@ -11,21 +11,21 @@ Use this skill to inspect and optimize Core Web Vitals (LCP < 1.2s, CLS = 0, INP
 
 ### 1. Execute Local Build
 ```bash
-mvn exec:java@local
+./mvnw exec:java@local
 ```
 
-### 2. Verify Pre-Compression Files in `output/`
-Ensure every generated HTML and CSS file has valid `.gz` and `.br` companions:
+### 2. Verify Pre-Compression Companions & Zero-404 Scan Integrity
 ```bash
-# Check presence of Brotli and GZIP companions
 ls -lh output/*.html output/*.br output/*.gz
+./mvnw test -Dtest=HtmlLinkAndAssetValidatorTest
 ```
+Confirms every generated HTML/CSS file has `.gz` and `.br` companions and zero missing `<img>`/`<source srcset>`/JSON scan URLs across `rainbows.html`, `binder.html`, and `binder-data.json`.
 
-### 3. Start Local Preview Server
+### 3. Local Preview Audit
 ```bash
-mvn exec:java@local -Dexec.args="--serve"
+./mvnw exec:java@local -Dexec.args="--serve"
 ```
-Open `http://localhost:8080` in Chrome DevTools to audit:
-- Network tab: Ensure Brotli/AVIF payload sizes match targets.
-- Performance tab: Confirm Largest Contentful Paint (LCP) is under 1.2s.
-- Layout Shift: Confirm Cumulative Layout Shift (CLS) = 0.
+Open `http://localhost:8080` in Chrome DevTools to verify:
+- **Network:** Brotli/AVIF payload sizes and `image/avif` pure AVIF delivery.
+- **Performance:** $\text{LCP} < 1.2\text{s}$, $\text{INP} = 0\text{ms}$.
+- **Layout:** $\text{CLS} = 0$ (explicit `width`/`height` on all `<img>` elements).

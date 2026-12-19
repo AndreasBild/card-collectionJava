@@ -1,48 +1,34 @@
 ---
 name: optimize-context
-description: Audit agent context budgets, detect rule bloat, migrate procedures into progressive skills, and adapt to newly released AI models and IDE optimizations. Trigger when auditing token usage or optimizing agent setup.
+description: Audit agent context budgets, eliminate rule bloat, run recursive self-improvement (/learn), and align setup with Antigravity Orchestrator, hooks, and cross-repo skill sharing. Trigger when auditing token usage or optimizing agent setup.
 ---
 
-# Automated Context & Token Optimization Skill
+# Context Optimization & Recursive Self-Improvement Skill
 
-Use this skill to audit repository rules, optimize prompt context budgets, and maintain peak token efficiency as new models, reasoning architectures, or IDE features are released.
+Use this skill to keep token usage minimal, eliminate unused configs, ingest learned patterns (`/learn`), and keep project setup aligned with current Antigravity capabilities.
 
-## 1. Context Token Audit Procedure
+## 1. Context Budget & Hygiene Audit
+1. **Root `AGENTS.md` Budget:** Keep `AGENTS.md` strictly **<= 35 lines** (~400 tokens) with universal invariants only — zero duplicated skill tables or runbooks.
+2. **Scoped Rules (`src/main/.../AGENTS.md` & `.agents/rules/*.md`):**
+   - Put directory-specific invariants in subtree `AGENTS.md` files (auto-loaded by path).
+   - Every file in `.agents/rules/` must carry YAML frontmatter (`trigger: glob` or `trigger: model_decision`) so it loads only when relevant.
+3. **Progressive Skills (`.agents/skills/*/SKILL.md`):**
+   - Every skill requires concise YAML frontmatter (`name`, `description` <= 50 tokens).
+   - Keep runbooks modular and non-overlapping; move bulky references into `references/` or `scripts/`.
+4. **Deterministic Enforcement (`.agents/hooks.json`):**
+   - `SessionStart`: Inject live git branch and dirty-file summary once per session.
+   - `PreToolUse`: Deterministically block `main` edits/commits, secret reads/writes/staging, `git add .`, and unbounded massive-file reads (`cards.json`, `market-data-cache.json`, `MissingImages.txt`, `output/*.html`, `output/binder-data.json`, `output/sitemap*.xml`).
+5. **Dataset & Secret Isolation:** Keep `.geminiignore` aligned with `.gitignore` and never inline large JSON/HTML datasets in rules or docs.
 
-When this skill is activated, run this diagnostic sequence:
+## 2. Recursive Self-Improvement Loop (`/learn`)
+Trigger on user corrections, repeated command friction, or scheduled weekly audits (`schedule` cron `0 9 * * 1`):
+1. **Observe & Diagnose:** Identify the exact delta that would have prevented wasted tokens or failure.
+2. **Guardrail Check:** Route 1-line absolute invariants to `AGENTS.md`, domain triggers to `.agents/rules/`, procedures to `.agents/skills/`, and hard blocks to `.agents/hooks.json`.
+3. **Surgical Adaptation:** Apply minimal `edit_file` diffs and remove superseded rules at the same time. Never weaken branch protection, secret guards, Java 27 `--enable-preview`, or URL stability.
+4. **Verify & PR:** Validate hook JSON/scripts, run `./mvnw spotless:check` if code changed, and open a PR on an isolated `chore/*` branch.
 
-### Step 1: Root & Subtree Rule Budget Check
-- Inspect [`AGENTS.md`](../../AGENTS.md):
-  - **Invariant**: Target line count must remain $\le 35$ lines ($\le 300$ tokens), containing only universal invariants and zero duplicate skill router tables (since Antigravity natively auto-discovers `.agents/skills/*/SKILL.md`).
-  - Domain-specific invariants should live in directory-scoped `AGENTS.md` files (`src/main/java/de/maulmann/AGENTS.md`, `src/main/resources/AGENTS.md`) so they load only when relevant files are active.
-  - Step-by-step procedures and runbooks must live in `.agents/skills/<skill-name>/SKILL.md`.
-  - Deterministic safety guards (`main` commit block, `git add .` block, bounded `read_file` on massive files) must be enforced via `.agents/hooks.json`.
-
-### Step 2: Progressive Disclosure Verification
-- Verify all skills in `.agents/skills/`:
-  - Each skill must contain valid YAML frontmatter (`name` and `description`).
-  - Descriptions must be concise (1–2 sentences, ~30–50 tokens) explaining *what* it does and *when* to trigger it.
-  - Bulky documentation and manuals must reside in subdirectories (`references/`, `scripts/`) to avoid pre-loading.
-
-### Step 3: Dataset Isolation Audit
-- Ensure that no rule file directly embeds or references raw contents of large datasets:
-  - `content/json/cards.json` (~770 KB)
-  - `content/json/market-data-cache.json` (~197 KB)
-  - Generated HTML files in `output/`
-
----
-
-## 2. Adapting to New Models & IDE Capabilities
-
-When newer LLM model generations (e.g., higher-capacity Flash, advanced Thinking/Reasoning models) or new IDE optimizations are released:
-
-1. **Dynamic Model Tier Calibration**:
-   - Update the mapping in [`.agents/rules/token-and-execution-efficiency.md`](../rules/token-and-execution-efficiency.md) to reflect new model capabilities:
-     - **Tier 1 (Fast / Medium)**: Routine edits, Freemarker styling, single-class JUnit tests, scrapers.
-     - **Tier 2 (Deep Reasoning / Pro)**: Concurrency, complex valuation math (IQR trimming), multi-system cloud sync.
-2. **Subagent Delegation Scaling**:
-   - When models support higher concurrency or isolated subagents, offload full Maven build passes (`mvn test`, `mvn exec:java@local`) and scraper loops to background subagents, having them return only a structured **Executive Memo** to the main chat.
-3. **Automated Ingestion of `/learn`**:
-   - When the user runs `/learn` to teach new patterns:
-     - If it is a step-by-step procedure $\rightarrow$ route to a custom skill in `.agents/skills/`.
-     - If it is an absolute invariant $\rightarrow$ add a concise 1-line rule in `AGENTS.md`.
+## 3. Current Antigravity Execution Patterns
+- **Orchestrator (Plan / Execute Split):** Use **Orchestrator** (Gemini 4 Neon / Carbon planner paired with Gemini 4 Hydrogen executor) for multi-step features and refactors to minimize cost while keeping architectural rigor.
+- **Subagent Offloading (`invoke_subagent`):** Offload full Maven builds (`./mvnw clean test`, `./mvnw exec:java@local`) and batch scrapers so only a concise **Executive Memo** enters main context.
+- **Parallel Workflows (`run_workflow`):** Use Python workflow scripts for fanning out independent audits across many files or modules.
+- **Cross-Project Reuse (`.agents/skills.json`):** Share common Java/git/context skills across sibling repos (e.g., `cardCollection`) via `.agents/skills.json` `inherits` or a local plugin instead of copying bootstrap scripts.

@@ -3,6 +3,8 @@ name: Auto Create Pull Request
 on:
   push:
     branches:
+      - 'feat/**'
+      - 'feat/*'
       - 'feature/**'
       - 'feature/*'
       - 'fix/**'

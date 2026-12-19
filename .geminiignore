@@ -10,7 +10,6 @@ build/
 # IDE & Editor Metadata
 .idea/
 .vscode/
-.junie/
 *.iml
 *.ipr
 *.iws
@@ -20,6 +19,7 @@ build/
 # Static Site Output & Heavy Asset Dumps
 output/
 images/
+gradingImages/
 cards/
 MissingImages.txt
 server.log
@@ -38,5 +38,11 @@ cp.txt
 
 # Secret & Environment Files
 src/main/resources/config/firebase_config.json
+firebase/
+*adminsdk*.json
+.env
+.env.*
 *.env
 *.key
+*.pem
+*.p12
