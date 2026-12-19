@@ -144,6 +144,35 @@ public final class CardImageResolver {
         return hasScanOnDisk(seasonFolder, resolvedImageBase, side);
     }
 
+    /**
+     * Checks whether a card scan exists for the given output directory.
+     *
+     * <p>For the default {@code output/} directory, delegates to {@link #hasScanOrUnindexed}.
+     * For isolated temp directories (unit tests), returns {@code true} when {@code outputDir/images/}
+     * does not exist so synthetic tests without materialized scan files stay unaffected, and checks
+     * disk files inside {@code outputDir/images/} when it does exist.
+     */
+    public static boolean scanExistsForOutputDir(
+            Path outputDir, String seasonFolder, String resolvedImageBase, String side) {
+        if (outputDir == null
+                || outputDir.toAbsolutePath().normalize().equals(Paths.get("output").toAbsolutePath().normalize())) {
+            return hasScanOrUnindexed(seasonFolder, resolvedImageBase, side);
+        }
+        Path imagesDir = outputDir.resolve("images");
+        if (!Files.isDirectory(imagesDir)) {
+            return true;
+        }
+        if (seasonFolder == null || resolvedImageBase == null || seasonFolder.isBlank() || resolvedImageBase.isBlank()) {
+            return false;
+        }
+        String s = (side == null || side.isBlank()) ? "front" : side.toLowerCase();
+        Path seasonDir = imagesDir.resolve(seasonFolder);
+        return Files.exists(seasonDir.resolve(resolvedImageBase + "-" + s + ".avif"))
+                || Files.exists(seasonDir.resolve(resolvedImageBase + "-" + s + "-400w.avif"))
+                || Files.exists(seasonDir.resolve(resolvedImageBase + "-" + s + "-200w.avif"))
+                || Files.exists(seasonDir.resolve(resolvedImageBase + "-" + s + ".jpg"));
+    }
+
     private static final Map<String, Boolean> ORIENTATION_CACHE = new ConcurrentHashMap<>();
 
     public static boolean isImageLandscape(String seasonFolder, String imageBaseName) {

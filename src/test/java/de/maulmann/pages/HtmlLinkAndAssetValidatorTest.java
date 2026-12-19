@@ -3,6 +3,8 @@ package de.maulmann.pages;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import de.maulmann.market.CardDataLoader;
 import de.maulmann.model.CardData;
 import de.maulmann.seo.SitemapGenerator;
@@ -183,6 +185,53 @@ class HtmlLinkAndAssetValidatorTest {
                     missingSitemapImages.isEmpty(),
                     "Found missing/404 image URLs in XML sitemaps (" + missingSitemapImages.size() + "): "
                             + missingSitemapImages.stream().limit(10).toList());
+
+            // Verify zero 404 images in rainbows.html and binder.html (<img src> and <source srcset>)
+            List<String> missingShowcaseImages = new ArrayList<>();
+            for (String page : List.of("rainbows.html", "binder.html")) {
+                Path pagePath = OUTPUT_DIR.resolve(page);
+                if (!Files.exists(pagePath)) continue;
+                Document doc = Jsoup.parse(Files.readString(pagePath));
+                for (Element img : doc.select("img[src]")) {
+                    String src = img.attr("src").trim();
+                    if (src.startsWith("images/") && !Files.exists(OUTPUT_DIR.resolve(src))) {
+                        missingShowcaseImages.add(page + " img[src]: " + src);
+                    }
+                }
+                for (Element source : doc.select("source[srcset]")) {
+                    for (String candidate : source.attr("srcset").split(",")) {
+                        String url = candidate.trim().split("\\s+")[0];
+                        if (url.startsWith("images/") && !Files.exists(OUTPUT_DIR.resolve(url))) {
+                            missingShowcaseImages.add(page + " source[srcset]: " + url);
+                        }
+                    }
+                }
+            }
+            assertTrue(
+                    missingShowcaseImages.isEmpty(),
+                    "Found missing/404 image URLs in showcase pages (" + missingShowcaseImages.size() + "): "
+                            + missingShowcaseImages.stream().limit(10).toList());
+
+            // Verify zero 404 non-empty image URLs in binder-data.json
+            Path binderDataPath = OUTPUT_DIR.resolve("binder-data.json");
+            if (Files.exists(binderDataPath)) {
+                ObjectMapper mapper = new ObjectMapper();
+                JsonNode cards = mapper.readTree(Files.readString(binderDataPath));
+                List<String> missingBinderJsonImages = new ArrayList<>();
+                for (int i = 0; i < cards.size(); i++) {
+                    JsonNode node = cards.get(i);
+                    for (String key : List.of("f", "k")) {
+                        String rel = node.path(key).asText("");
+                        if (!rel.isEmpty() && !Files.exists(OUTPUT_DIR.resolve(rel))) {
+                            missingBinderJsonImages.add("binder-data.json[" + i + "]." + key + ": " + rel);
+                        }
+                    }
+                }
+                assertTrue(
+                        missingBinderJsonImages.isEmpty(),
+                        "Found missing/404 image URLs in binder-data.json (" + missingBinderJsonImages.size() + "): "
+                                + missingBinderJsonImages.stream().limit(10).toList());
+            }
         }
     }
 }

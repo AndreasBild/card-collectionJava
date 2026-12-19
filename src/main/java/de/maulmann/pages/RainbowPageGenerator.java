@@ -3,10 +3,13 @@ package de.maulmann.pages;
 
 import de.maulmann.core.SharedTemplates;
 import de.maulmann.core.TimestampTracker;
+import de.maulmann.media.CardImageResolver;
 import de.maulmann.model.CardData;
 import de.maulmann.model.CardJson;
 import de.maulmann.model.CardStatsService;
 import de.maulmann.seo.CardSchemaGenerator;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -46,6 +49,7 @@ public class RainbowPageGenerator {
             bcItems.add(Map.of("name", "Rainbow Tracker", "link", ""));
             data.put("breadcrumbHtml", SharedTemplates.getBreadcrumb(bcItems));
 
+            Path outDirPath = Paths.get(pathOutput);
             List<Map<String, Object>> rainbowSets = new ArrayList<>();
 
             // Group all cards strictly by: Season | Company | Brand | Theme | Normalized Card Number
@@ -327,11 +331,17 @@ public class RainbowPageGenerator {
 
                         String rawImageBase = cd.filenameBase.contains("-") ? cd.filenameBase.substring(0, cd.filenameBase.lastIndexOf("-")) : cd.filenameBase;
                         String imageBaseName = CardPageGenerator.resolveDiskImageBase(cd.seasonFolder, rawImageBase, cd);
-                        String imgBase = "images/" + cd.seasonFolder + "/" + imageBaseName + "-front";
-                        itemMap.put("imgBase", imgBase);
-                        String frontImg = imgBase + "-200w.avif";
-                        itemMap.put("imgPath", frontImg);
-                        boolean isLandscape = CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName);
+                        boolean hasFrontScan = CardImageResolver.scanExistsForOutputDir(outDirPath, cd.seasonFolder, imageBaseName, "front");
+                        itemMap.put("hasFrontScan", hasFrontScan);
+                        if (hasFrontScan) {
+                            String imgBase = "images/" + cd.seasonFolder + "/" + imageBaseName + "-front";
+                            itemMap.put("imgBase", imgBase);
+                            String frontImg = imgBase + "-200w.avif";
+                            itemMap.put("imgPath", frontImg);
+                        } else {
+                            itemMap.put("imgPath", "");
+                        }
+                        boolean isLandscape = hasFrontScan && CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName);
                         itemMap.put("isLandscape", isLandscape);
                         itemMap.put("orientationClass", isLandscape ? "is-landscape" : "is-portrait");
 
@@ -407,11 +417,17 @@ public class RainbowPageGenerator {
 
                             String rawImageBase = cd.filenameBase.contains("-") ? cd.filenameBase.substring(0, cd.filenameBase.lastIndexOf("-")) : cd.filenameBase;
                             String imageBaseName = CardPageGenerator.resolveDiskImageBase(cd.seasonFolder, rawImageBase, cd);
-                            String imgBase = "images/" + cd.seasonFolder + "/" + imageBaseName + "-front";
-                            itemMap.put("imgBase", imgBase);
-                            String frontImg = imgBase + "-200w.avif";
-                            itemMap.put("imgPath", frontImg);
-                            boolean isLandscape = CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName);
+                            boolean hasFrontScan = CardImageResolver.scanExistsForOutputDir(outDirPath, cd.seasonFolder, imageBaseName, "front");
+                            itemMap.put("hasFrontScan", hasFrontScan);
+                            if (hasFrontScan) {
+                                String imgBase = "images/" + cd.seasonFolder + "/" + imageBaseName + "-front";
+                                itemMap.put("imgBase", imgBase);
+                                String frontImg = imgBase + "-200w.avif";
+                                itemMap.put("imgPath", frontImg);
+                            } else {
+                                itemMap.put("imgPath", "");
+                            }
+                            boolean isLandscape = hasFrontScan && CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName);
                             itemMap.put("isLandscape", isLandscape);
                             itemMap.put("orientationClass", isLandscape ? "is-landscape" : "is-portrait");
 
