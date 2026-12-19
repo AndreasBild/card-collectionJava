@@ -84,6 +84,21 @@ class RunConfigIntegrityTest {
 
     private static void assertValidMavenConfig(
             Path configFile, Element config, Map<String, String> pomExecutions) {
+        String jreName = findOptionValue(config, "jreName");
+        assertEquals(
+                "#USE_PROJECT_JDK",
+                jreName,
+                configFile + " Maven config should use jreName=\"#USE_PROJECT_JDK\"");
+
+        String vmOptions = findOptionValue(config, "vmOptions");
+        assertNotNull(vmOptions, configFile + " Maven config must explicitly set vmOptions (IDEA ignores .mvn/jvm.config)");
+        assertTrue(
+                vmOptions.contains("--enable-preview"),
+                configFile + " Maven vmOptions must include --enable-preview");
+        assertTrue(
+                vmOptions.contains("--enable-native-access=ALL-UNNAMED"),
+                configFile + " Maven vmOptions must include --enable-native-access=ALL-UNNAMED");
+
         String workingDir = findOptionValue(config, "workingDirPath");
         assertEquals(
                 "$PROJECT_DIR$",
