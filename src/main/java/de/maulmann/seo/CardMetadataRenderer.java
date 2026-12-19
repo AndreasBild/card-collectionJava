@@ -329,11 +329,15 @@ public class CardMetadataRenderer {
         StringBuilder sb = new StringBuilder();
         // Sentence 1: Identity (Year, Manufacturer, Brand/Set, Player, Team, Card #, Rookie status)
         sb.append("This ").append(season);
+        boolean hasBrand = CardData.isValid(brand);
         if (CardData.isValid(company)) {
-            sb.append(" ").append(company);
+            String cleanCo = company.trim();
+            if (!hasBrand || !brand.trim().toLowerCase().startsWith(cleanCo.toLowerCase())) {
+                sb.append(" ").append(cleanCo);
+            }
         }
-        if (CardData.isValid(brand)) {
-            sb.append(" ").append(brand);
+        if (hasBrand) {
+            sb.append(" ").append(brand.trim());
         }
         if (CardData.isValid(theme) && !theme.equalsIgnoreCase(brand)) {
             sb.append(" (").append(theme).append(")");
