@@ -66,7 +66,8 @@ class CardMetadataRendererTest {
         String aiSnapshot = CardMetadataRenderer.generateAiSnapshotText(cardData);
 
         assertTrue(aiSnapshot.contains("Washington Bullets"));
-        assertTrue(aiSnapshot.contains("1996-97 Topps Topps Chrome"));
+        assertTrue(aiSnapshot.contains("1996-97 Topps Chrome"));
+        assertFalse(aiSnapshot.contains("Topps Topps"));
         assertTrue(aiSnapshot.contains("Refractor parallel variation"));
         assertTrue(aiSnapshot.contains("print run of 5/25"));
         assertTrue(aiSnapshot.contains("official manufacturer-certified autograph"));
