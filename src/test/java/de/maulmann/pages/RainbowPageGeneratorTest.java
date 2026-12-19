@@ -10,6 +10,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -76,5 +78,32 @@ class RainbowPageGeneratorTest {
 
         // Verify checklist pills with seeking state support
         assertTrue(html.contains("checklist-pill"), "Checklist pills must be rendered");
+    }
+
+    @Test
+    @DisplayName("Missing scans render placeholder elements instead of broken rainbow <img> tags")
+    void testMissingScansRenderPlaceholderInsteadOfBrokenImg(@TempDir Path tempDir) throws IOException {
+        File cardsFile = new File("content/json/cards.json");
+        if (!cardsFile.exists()) {
+            return;
+        }
+
+        List<CardJson> allCards = FileGenerator.getCachedCards();
+        assertNotNull(allCards);
+        assertFalse(allCards.isEmpty());
+
+        // Materialize an empty images/ directory so zero scans exist for tempDir
+        Files.createDirectories(tempDir.resolve("images"));
+
+        String outputDir = tempDir.toString() + File.separator;
+        TimestampTracker tracker = new TimestampTracker(tempDir.resolve("timestamps.properties").toString());
+        RainbowPageGenerator.buildRainbowsPage(allCards, tracker, outputDir);
+
+        Path htmlPath = tempDir.resolve("rainbows.html");
+        assertTrue(Files.exists(htmlPath), "rainbows.html must be generated");
+
+        Document doc = Jsoup.parse(Files.readString(htmlPath));
+        assertTrue(doc.select(".rainbow-card-img").isEmpty(), "missing scans must not emit .rainbow-card-img elements");
+        assertFalse(doc.select(".rainbow-card-placeholder").isEmpty(), "missing scans must render .rainbow-card-placeholder elements");
     }
 }

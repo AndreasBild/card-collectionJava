@@ -81,15 +81,22 @@ ${topNavHtml?no_esc}
                                             <div class="pocket-card-inner">
                                                 <!-- FRONT FACE -->
                                                 <div class="pocket-card-front ${slot.frontOrientationClass!'is-portrait'}">
-                                                    <picture class="pocket-picture">
-                                                        <source type="image/avif" srcset="${slot.frontImg}">
-                                                        <img src="${slot.frontImgFallback!slot.frontImg}"
-                                                             width="${slot.frontWidth!286}" height="${slot.frontHeight!400}"
-                                                             alt="${slot.title} - Front"
-                                                             title="${slot.title} - Front"
-                                                             <#if (slot?index < 3)>loading="eager" fetchpriority="high"<#else>loading="lazy"</#if>
-                                                             decoding="async" class="pocket-card-img">
-                                                    </picture>
+                                                    <#if slot.hasFrontScan!true>
+                                                        <picture class="pocket-picture">
+                                                            <source type="image/avif" srcset="${slot.frontImg}">
+                                                            <img src="${slot.frontImgFallback!slot.frontImg}"
+                                                                 width="${slot.frontWidth!286}" height="${slot.frontHeight!400}"
+                                                                 alt="${slot.title} - Front"
+                                                                 title="${slot.title} - Front"
+                                                                 <#if (slot?index < 3)>loading="eager" fetchpriority="high"<#else>loading="lazy"</#if>
+                                                                 decoding="async" class="pocket-card-img">
+                                                        </picture>
+                                                    <#else>
+                                                        <div class="pocket-scan-placeholder" role="img" aria-label="${slot.title} - Front">
+                                                            <span class="pocket-placeholder-icon" aria-hidden="true">&#x1F3C0;</span>
+                                                            <span class="pocket-placeholder-label">Scan Pending</span>
+                                                        </div>
+                                                    </#if>
                                                     <div class="pocket-card-overlay">
                                                         <#if slot.is1of1!false><span class="pocket-badge b-1of1">1/1</span></#if>
                                                         <#if slot.isAuto!false><span class="pocket-badge b-auto">AUTO</span></#if>
@@ -99,12 +106,19 @@ ${topNavHtml?no_esc}
                                                 </div>
                                                 <!-- BACK FACE -->
                                                 <div class="pocket-card-back ${slot.backOrientationClass!'is-portrait'}">
-                                                    <picture class="pocket-picture">
-                                                        <source type="image/avif" srcset="${slot.backImg}">
-                                                        <img src="${slot.backImgFallback!slot.backImg}"
-                                                             width="${slot.backWidth!286}" height="${slot.backHeight!400}"
-                                                             alt="${slot.title} - Back" title="${slot.title} - Back" loading="lazy" decoding="async" class="pocket-card-img">
-                                                    </picture>
+                                                    <#if slot.hasBackScan!true>
+                                                        <picture class="pocket-picture">
+                                                            <source type="image/avif" srcset="${slot.backImg}">
+                                                            <img src="${slot.backImgFallback!slot.backImg}"
+                                                                 width="${slot.backWidth!286}" height="${slot.backHeight!400}"
+                                                                 alt="${slot.title} - Back" title="${slot.title} - Back" loading="lazy" decoding="async" class="pocket-card-img">
+                                                        </picture>
+                                                    <#else>
+                                                        <div class="pocket-scan-placeholder" role="img" aria-label="${slot.title} - Back">
+                                                            <span class="pocket-placeholder-icon" aria-hidden="true">&#x1F4DC;</span>
+                                                            <span class="pocket-placeholder-label">Scan Pending</span>
+                                                        </div>
+                                                    </#if>
                                                 </div>
                                             </div>
                                         </div>
@@ -187,18 +201,25 @@ ${footerHtml?no_esc}
             (card.r ? '<span class="pocket-badge b-rc">RC</span>' : '');
         const serialHtml = card.n ? ' &bull; ' + escapeHtml(card.n) : '';
 
+        const frontMediaHtml = card.f
+            ? '<picture class="pocket-picture"><source type="image/avif" srcset="' + frontImg + '">' +
+              '<img src="' + frontImg + '" width="' + fw + '" height="' + fh + '" alt="' + title + ' - Front" title="' + title + ' - Front" loading="eager" decoding="async" class="pocket-card-img"></picture>'
+            : '<div class="pocket-scan-placeholder" role="img" aria-label="' + title + ' - Front"><span class="pocket-placeholder-icon" aria-hidden="true">&#x1F3C0;</span><span class="pocket-placeholder-label">Scan Pending</span></div>';
+        const backMediaHtml = card.k
+            ? '<picture class="pocket-picture"><source type="image/avif" srcset="' + backImg + '">' +
+              '<img src="' + backImg + '" width="' + bw + '" height="' + bh + '" alt="' + title + ' - Back" title="' + title + ' - Back" loading="lazy" decoding="async" class="pocket-card-img"></picture>'
+            : '<div class="pocket-scan-placeholder" role="img" aria-label="' + title + ' - Back"><span class="pocket-placeholder-icon" aria-hidden="true">&#x1F4DC;</span><span class="pocket-placeholder-label">Scan Pending</span></div>';
+
         return '<div class="pocket-slot">' +
             '<div class="pocket-sleeve-weld"></div>' +
             '<div class="pocket-sleeve-glare" aria-hidden="true"></div>' +
             '<div class="pocket-card-flip" onclick="togglePocketCardFlip(this)" title="Tap to flip card • Click icon to open details">' +
             '<div class="pocket-card-inner">' +
             '<div class="pocket-card-front ' + fOri + '">' +
-            '<picture class="pocket-picture"><source type="image/avif" srcset="' + frontImg + '">' +
-            '<img src="' + frontImg + '" width="' + fw + '" height="' + fh + '" alt="' + title + ' - Front" title="' + title + ' - Front" loading="eager" decoding="async" class="pocket-card-img"></picture>' +
+            frontMediaHtml +
             '<div class="pocket-card-overlay">' + badges + '</div></div>' +
             '<div class="pocket-card-back ' + bOri + '">' +
-            '<picture class="pocket-picture"><source type="image/avif" srcset="' + backImg + '">' +
-            '<img src="' + backImg + '" width="' + bw + '" height="' + bh + '" alt="' + title + ' - Back" title="' + title + ' - Back" loading="lazy" decoding="async" class="pocket-card-img"></picture>' +
+            backMediaHtml +
             '</div></div></div>' +
             '<div class="pocket-actions"><a href="' + escapeHtml(card.u) + '" class="pocket-detail-link" title="Open full detail view for ' + title + '" onclick="event.stopPropagation()"><span>🔍 Details</span></a></div>' +
             '<div class="pocket-caption"><span class="caption-title">' + escapeHtml(card.s) + ' ' + escapeHtml(card.b) + '</span>' +

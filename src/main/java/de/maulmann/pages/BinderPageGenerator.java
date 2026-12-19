@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import de.maulmann.core.CardUtils;
 import de.maulmann.core.SharedTemplates;
 import de.maulmann.core.TimestampTracker;
+import de.maulmann.media.CardImageResolver;
 import de.maulmann.model.CardData;
 import de.maulmann.model.CardJson;
 import de.maulmann.model.CardStatsService;
@@ -45,6 +46,8 @@ public class BinderPageGenerator {
             bcItems.add(Map.of("name", "3D Binder", "link", ""));
             data.put("breadcrumbHtml", SharedTemplates.getBreadcrumb(bcItems));
 
+            Path outDir = Paths.get(pathOutput);
+
             // Transform cards into structured binder slot items
             List<Map<String, Object>> binderCardItems = new ArrayList<>();
             for (CardJson c : allCards) {
@@ -65,13 +68,17 @@ public class BinderPageGenerator {
                 String frontBase = "images/" + cd.seasonFolder + "/" + imageBaseName + "-front";
                 String backBase = "images/" + cd.seasonFolder + "/" + imageBaseName + "-back";
 
-                item.put("frontImg", frontBase + "-400w.avif");
-                item.put("frontImgFallback", frontBase + "-400w.avif");
-                item.put("backImg", backBase + "-400w.avif");
-                item.put("backImgFallback", backBase + "-400w.avif");
+                boolean hasFrontScan = CardImageResolver.scanExistsForOutputDir(outDir, cd.seasonFolder, imageBaseName, "front");
+                boolean hasBackScan = CardImageResolver.scanExistsForOutputDir(outDir, cd.seasonFolder, imageBaseName, "back");
+                item.put("hasFrontScan", hasFrontScan);
+                item.put("hasBackScan", hasBackScan);
+                item.put("frontImg", hasFrontScan ? frontBase + "-400w.avif" : "");
+                item.put("frontImgFallback", hasFrontScan ? frontBase + "-400w.avif" : "");
+                item.put("backImg", hasBackScan ? backBase + "-400w.avif" : "");
+                item.put("backImgFallback", hasBackScan ? backBase + "-400w.avif" : "");
 
-                boolean isFrontLandscape = CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName, "front");
-                boolean isBackLandscape = CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName, "back");
+                boolean isFrontLandscape = hasFrontScan && CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName, "front");
+                boolean isBackLandscape = hasBackScan && CardPageGenerator.isImageLandscape(cd.seasonFolder, imageBaseName, "back");
                 item.put("isFrontLandscape", isFrontLandscape);
                 item.put("isBackLandscape", isBackLandscape);
                 item.put("frontOrientationClass", isFrontLandscape ? "is-landscape" : "is-portrait");
@@ -113,7 +120,6 @@ public class BinderPageGenerator {
                 if (Boolean.TRUE.equals(item.get("isPatch"))) node.put("p", true);
                 if (Boolean.TRUE.equals(item.get("isRookie"))) node.put("r", true);
             }
-            Path outDir = Paths.get(pathOutput);
             Files.createDirectories(outDir);
             Files.writeString(outDir.resolve("binder-data.json"), MAPPER.writeValueAsString(binderJson), StandardCharsets.UTF_8);
 
