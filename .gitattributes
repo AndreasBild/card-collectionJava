@@ -19,10 +19,13 @@
 
 # Shell & wrapper scripts
 mvnw text eol=lf
-mvnw.cmd text eol=crlf
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+# Maven Wrapper batch script is updated with raw CRLF blobs by Dependabot via the
+# GitHub API (bypassing Git clean filters); disable EOL conversion so it stays
+# CRLF on all platforms without causing phantom dirty diffs.
+mvnw.cmd -text !eol
 
 # Binary assets
 *.jar binary
