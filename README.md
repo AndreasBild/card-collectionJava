@@ -76,14 +76,14 @@ Executes full site generation, image optimization, minification, compression, Fi
 content/json/                      # Source datasets (cards.json, market-data-cache.json, etc.)
 src/main/
 ├── java/de/maulmann/
-│   ├── core/                      # Shared utilities, templates, file & timestamp tracking
+│   ├── core/                      # Shared utilities, templates, file/timestamp tracking & UrlRedirects
 │   ├── deploy/                    # Minifiers, GZIP/Brotli compressors, S3/CloudFront uploaders
 │   ├── firebase/                  # Firebase config, Firestore rating injector & seeder
 │   ├── market/                    # Pricing loaders, Point130/PSA/TCDB/SportsCardsPro/Beckett enrichers
 │   ├── media/                     # AVIF ImageConverter, CardImageResolver, missing-scan reports, SVG sparklines
 │   ├── model/                     # Immutable records (CardData, CardJson, CardIndex, PopReport, PricePoint, stats)
 │   ├── pages/                     # Card, Binder, Rainbow, Static, RelatedCard & File generators
-│   ├── pipeline/                  # SiteBuilderPipeline, LocalDevPipeline & HtmlToJsonConverter
+│   ├── pipeline/                  # SiteBuilderPipeline & LocalDevPipeline
 │   └── seo/                       # JSON-LD schemas, metadata renderer, sitemaps, llms.txt & IndexNow
 └── resources/
     ├── css/                       # Vanilla CSS styles & theme tokens

@@ -73,7 +73,7 @@ class RainbowPageGeneratorTest {
 
         // Verify newly added dynamic sets are present
         assertTrue(html.contains("2023-24 Topps Chrome Base Set #101 Rainbow"), "Topps Chrome #101 rainbow must be present");
-        assertTrue(html.contains("HI-JH2"), "Leaf Metal Helloween #HI-JH2 must be present");
+        assertTrue(html.contains("HI-JH2"), "Leaf Metal Halloween #HI-JH2 must be present");
         assertTrue(html.contains("IA-JUW"), "Panini Spectra #IA-JUW must be present");
 
         // Verify checklist pills with seeking state support
