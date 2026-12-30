@@ -1,3980 +1,4148 @@
-CREATE DATABASE  IF NOT EXISTS `sys` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
-USE `sys`;
--- MySQL dump 10.13  Distrib 8.0.44, for macos15 (arm64)
---
--- Host: localhost    Database: sys
--- ------------------------------------------------------
--- Server version	9.7.1
+# ************************************************************
+# Sequel Ace SQL dump
+# Version 20117
+#
+# https://sequel-ace.com/
+# https://github.com/Sequel-Ace/Sequel-Ace
+#
+# Host: 127.0.0.1 (MySQL 26.10.0)
+# Datenbank: card_collection
+# Verarbeitungszeit: 2026-12-30 14:01:14 +0000
+# ************************************************************
+
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!50503 SET NAMES utf8 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+SET NAMES utf8mb4;
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40101 SET @OLD_SQL_MODE='NO_AUTO_VALUE_ON_ZERO', SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-SET @MYSQLDUMP_TEMP_LOG_BIN = @@SESSION.SQL_LOG_BIN;
-SET @@SESSION.SQL_LOG_BIN= 0;
 
---
--- GTID state at the beginning of the backup 
---
 
-SET @@GLOBAL.GTID_PURGED=/*!80000 '+'*/ '7a26c000-b33a-11f0-86ee-e9d15a4f7c80:1-3577,
-c438073e-4563-11f0-afc9-c39087f22c03:1-642';
-
---
--- Temporary view structure for view `host_summary`
---
-
-DROP TABLE IF EXISTS `host_summary`;
-/*!50001 DROP VIEW IF EXISTS `host_summary`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `host_summary` AS SELECT 
- 1 AS `host`,
- 1 AS `statements`,
- 1 AS `statement_latency`,
- 1 AS `statement_avg_latency`,
- 1 AS `table_scans`,
- 1 AS `file_ios`,
- 1 AS `file_io_latency`,
- 1 AS `current_connections`,
- 1 AS `total_connections`,
- 1 AS `unique_users`,
- 1 AS `current_memory`,
- 1 AS `total_memory_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `host_summary_by_file_io`
---
-
-DROP TABLE IF EXISTS `host_summary_by_file_io`;
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_file_io`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `host_summary_by_file_io` AS SELECT 
- 1 AS `host`,
- 1 AS `ios`,
- 1 AS `io_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `host_summary_by_file_io_type`
---
-
-DROP TABLE IF EXISTS `host_summary_by_file_io_type`;
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_file_io_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `host_summary_by_file_io_type` AS SELECT 
- 1 AS `host`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `host_summary_by_stages`
---
-
-DROP TABLE IF EXISTS `host_summary_by_stages`;
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_stages`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `host_summary_by_stages` AS SELECT 
- 1 AS `host`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `host_summary_by_statement_latency`
---
-
-DROP TABLE IF EXISTS `host_summary_by_statement_latency`;
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_statement_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `host_summary_by_statement_latency` AS SELECT 
- 1 AS `host`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `host_summary_by_statement_type`
---
-
-DROP TABLE IF EXISTS `host_summary_by_statement_type`;
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_statement_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `host_summary_by_statement_type` AS SELECT 
- 1 AS `host`,
- 1 AS `statement`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `innodb_buffer_stats_by_schema`
---
-
-DROP TABLE IF EXISTS `innodb_buffer_stats_by_schema`;
-/*!50001 DROP VIEW IF EXISTS `innodb_buffer_stats_by_schema`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `innodb_buffer_stats_by_schema` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `allocated`,
- 1 AS `data`,
- 1 AS `pages`,
- 1 AS `pages_hashed`,
- 1 AS `pages_old`,
- 1 AS `rows_cached`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `innodb_buffer_stats_by_table`
---
-
-DROP TABLE IF EXISTS `innodb_buffer_stats_by_table`;
-/*!50001 DROP VIEW IF EXISTS `innodb_buffer_stats_by_table`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `innodb_buffer_stats_by_table` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `object_name`,
- 1 AS `allocated`,
- 1 AS `data`,
- 1 AS `pages`,
- 1 AS `pages_hashed`,
- 1 AS `pages_old`,
- 1 AS `rows_cached`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `innodb_lock_waits`
---
-
-DROP TABLE IF EXISTS `innodb_lock_waits`;
-/*!50001 DROP VIEW IF EXISTS `innodb_lock_waits`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `innodb_lock_waits` AS SELECT 
- 1 AS `wait_started`,
- 1 AS `wait_age`,
- 1 AS `wait_age_secs`,
- 1 AS `locked_table`,
- 1 AS `locked_table_schema`,
- 1 AS `locked_table_name`,
- 1 AS `locked_table_partition`,
- 1 AS `locked_table_subpartition`,
- 1 AS `locked_index`,
- 1 AS `locked_type`,
- 1 AS `waiting_trx_id`,
- 1 AS `waiting_trx_started`,
- 1 AS `waiting_trx_age`,
- 1 AS `waiting_trx_rows_locked`,
- 1 AS `waiting_trx_rows_modified`,
- 1 AS `waiting_pid`,
- 1 AS `waiting_query`,
- 1 AS `waiting_lock_id`,
- 1 AS `waiting_lock_mode`,
- 1 AS `blocking_trx_id`,
- 1 AS `blocking_pid`,
- 1 AS `blocking_query`,
- 1 AS `blocking_lock_id`,
- 1 AS `blocking_lock_mode`,
- 1 AS `blocking_trx_started`,
- 1 AS `blocking_trx_age`,
- 1 AS `blocking_trx_rows_locked`,
- 1 AS `blocking_trx_rows_modified`,
- 1 AS `sql_kill_blocking_query`,
- 1 AS `sql_kill_blocking_connection`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `io_by_thread_by_latency`
---
-
-DROP TABLE IF EXISTS `io_by_thread_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `io_by_thread_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `io_by_thread_by_latency` AS SELECT 
- 1 AS `user`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`,
- 1 AS `thread_id`,
- 1 AS `processlist_id`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `io_global_by_file_by_bytes`
---
-
-DROP TABLE IF EXISTS `io_global_by_file_by_bytes`;
-/*!50001 DROP VIEW IF EXISTS `io_global_by_file_by_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `io_global_by_file_by_bytes` AS SELECT 
- 1 AS `file`,
- 1 AS `count_read`,
- 1 AS `total_read`,
- 1 AS `avg_read`,
- 1 AS `count_write`,
- 1 AS `total_written`,
- 1 AS `avg_write`,
- 1 AS `total`,
- 1 AS `write_pct`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `io_global_by_file_by_latency`
---
-
-DROP TABLE IF EXISTS `io_global_by_file_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `io_global_by_file_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `io_global_by_file_by_latency` AS SELECT 
- 1 AS `file`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `count_read`,
- 1 AS `read_latency`,
- 1 AS `count_write`,
- 1 AS `write_latency`,
- 1 AS `count_misc`,
- 1 AS `misc_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `io_global_by_wait_by_bytes`
---
-
-DROP TABLE IF EXISTS `io_global_by_wait_by_bytes`;
-/*!50001 DROP VIEW IF EXISTS `io_global_by_wait_by_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `io_global_by_wait_by_bytes` AS SELECT 
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`,
- 1 AS `count_read`,
- 1 AS `total_read`,
- 1 AS `avg_read`,
- 1 AS `count_write`,
- 1 AS `total_written`,
- 1 AS `avg_written`,
- 1 AS `total_requested`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `io_global_by_wait_by_latency`
---
-
-DROP TABLE IF EXISTS `io_global_by_wait_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `io_global_by_wait_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `io_global_by_wait_by_latency` AS SELECT 
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`,
- 1 AS `read_latency`,
- 1 AS `write_latency`,
- 1 AS `misc_latency`,
- 1 AS `count_read`,
- 1 AS `total_read`,
- 1 AS `avg_read`,
- 1 AS `count_write`,
- 1 AS `total_written`,
- 1 AS `avg_written`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `latest_file_io`
---
-
-DROP TABLE IF EXISTS `latest_file_io`;
-/*!50001 DROP VIEW IF EXISTS `latest_file_io`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `latest_file_io` AS SELECT 
- 1 AS `thread`,
- 1 AS `file`,
- 1 AS `latency`,
- 1 AS `operation`,
- 1 AS `requested`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `memory_by_host_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `memory_by_host_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `memory_by_host_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `memory_by_host_by_current_bytes` AS SELECT 
- 1 AS `host`,
- 1 AS `current_count_used`,
- 1 AS `current_allocated`,
- 1 AS `current_avg_alloc`,
- 1 AS `current_max_alloc`,
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `memory_by_thread_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `memory_by_thread_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `memory_by_thread_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `memory_by_thread_by_current_bytes` AS SELECT 
- 1 AS `thread_id`,
- 1 AS `user`,
- 1 AS `current_count_used`,
- 1 AS `current_allocated`,
- 1 AS `current_avg_alloc`,
- 1 AS `current_max_alloc`,
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `memory_by_user_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `memory_by_user_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `memory_by_user_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `memory_by_user_by_current_bytes` AS SELECT 
- 1 AS `user`,
- 1 AS `current_count_used`,
- 1 AS `current_allocated`,
- 1 AS `current_avg_alloc`,
- 1 AS `current_max_alloc`,
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `memory_global_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `memory_global_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `memory_global_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `memory_global_by_current_bytes` AS SELECT 
- 1 AS `event_name`,
- 1 AS `current_count`,
- 1 AS `current_alloc`,
- 1 AS `current_avg_alloc`,
- 1 AS `high_count`,
- 1 AS `high_alloc`,
- 1 AS `high_avg_alloc`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `memory_global_total`
---
-
-DROP TABLE IF EXISTS `memory_global_total`;
-/*!50001 DROP VIEW IF EXISTS `memory_global_total`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `memory_global_total` AS SELECT 
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `metrics`
---
-
-DROP TABLE IF EXISTS `metrics`;
-/*!50001 DROP VIEW IF EXISTS `metrics`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `metrics` AS SELECT 
- 1 AS `Variable_name`,
- 1 AS `Variable_value`,
- 1 AS `Type`,
- 1 AS `Enabled`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `processlist`
---
-
-DROP TABLE IF EXISTS `processlist`;
-/*!50001 DROP VIEW IF EXISTS `processlist`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `processlist` AS SELECT 
- 1 AS `thd_id`,
- 1 AS `conn_id`,
- 1 AS `user`,
- 1 AS `db`,
- 1 AS `command`,
- 1 AS `state`,
- 1 AS `time`,
- 1 AS `current_statement`,
- 1 AS `execution_engine`,
- 1 AS `statement_latency`,
- 1 AS `progress`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_examined`,
- 1 AS `rows_sent`,
- 1 AS `rows_affected`,
- 1 AS `tmp_tables`,
- 1 AS `tmp_disk_tables`,
- 1 AS `full_scan`,
- 1 AS `last_statement`,
- 1 AS `last_statement_latency`,
- 1 AS `current_memory`,
- 1 AS `last_wait`,
- 1 AS `last_wait_latency`,
- 1 AS `source`,
- 1 AS `trx_latency`,
- 1 AS `trx_state`,
- 1 AS `trx_autocommit`,
- 1 AS `pid`,
- 1 AS `program_name`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `ps_check_lost_instrumentation`
---
-
-DROP TABLE IF EXISTS `ps_check_lost_instrumentation`;
-/*!50001 DROP VIEW IF EXISTS `ps_check_lost_instrumentation`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `ps_check_lost_instrumentation` AS SELECT 
- 1 AS `variable_name`,
- 1 AS `variable_value`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_auto_increment_columns`
---
-
-DROP TABLE IF EXISTS `schema_auto_increment_columns`;
-/*!50001 DROP VIEW IF EXISTS `schema_auto_increment_columns`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_auto_increment_columns` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `column_name`,
- 1 AS `data_type`,
- 1 AS `column_type`,
- 1 AS `is_signed`,
- 1 AS `is_unsigned`,
- 1 AS `max_value`,
- 1 AS `auto_increment`,
- 1 AS `auto_increment_ratio`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_index_statistics`
---
-
-DROP TABLE IF EXISTS `schema_index_statistics`;
-/*!50001 DROP VIEW IF EXISTS `schema_index_statistics`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_index_statistics` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `index_name`,
- 1 AS `rows_selected`,
- 1 AS `select_latency`,
- 1 AS `rows_inserted`,
- 1 AS `insert_latency`,
- 1 AS `rows_updated`,
- 1 AS `update_latency`,
- 1 AS `rows_deleted`,
- 1 AS `delete_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_object_overview`
---
-
-DROP TABLE IF EXISTS `schema_object_overview`;
-/*!50001 DROP VIEW IF EXISTS `schema_object_overview`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_object_overview` AS SELECT 
- 1 AS `db`,
- 1 AS `object_type`,
- 1 AS `count`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_redundant_indexes`
---
-
-DROP TABLE IF EXISTS `schema_redundant_indexes`;
-/*!50001 DROP VIEW IF EXISTS `schema_redundant_indexes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_redundant_indexes` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `redundant_index_name`,
- 1 AS `redundant_index_columns`,
- 1 AS `redundant_index_non_unique`,
- 1 AS `dominant_index_name`,
- 1 AS `dominant_index_columns`,
- 1 AS `dominant_index_non_unique`,
- 1 AS `subpart_exists`,
- 1 AS `sql_drop_index`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_table_lock_waits`
---
-
-DROP TABLE IF EXISTS `schema_table_lock_waits`;
-/*!50001 DROP VIEW IF EXISTS `schema_table_lock_waits`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_table_lock_waits` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `object_name`,
- 1 AS `waiting_thread_id`,
- 1 AS `waiting_pid`,
- 1 AS `waiting_account`,
- 1 AS `waiting_lock_type`,
- 1 AS `waiting_lock_duration`,
- 1 AS `waiting_query`,
- 1 AS `waiting_query_secs`,
- 1 AS `waiting_query_rows_affected`,
- 1 AS `waiting_query_rows_examined`,
- 1 AS `blocking_thread_id`,
- 1 AS `blocking_pid`,
- 1 AS `blocking_account`,
- 1 AS `blocking_lock_type`,
- 1 AS `blocking_lock_duration`,
- 1 AS `sql_kill_blocking_query`,
- 1 AS `sql_kill_blocking_connection`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_table_statistics`
---
-
-DROP TABLE IF EXISTS `schema_table_statistics`;
-/*!50001 DROP VIEW IF EXISTS `schema_table_statistics`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_table_statistics` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `total_latency`,
- 1 AS `rows_fetched`,
- 1 AS `fetch_latency`,
- 1 AS `rows_inserted`,
- 1 AS `insert_latency`,
- 1 AS `rows_updated`,
- 1 AS `update_latency`,
- 1 AS `rows_deleted`,
- 1 AS `delete_latency`,
- 1 AS `io_read_requests`,
- 1 AS `io_read`,
- 1 AS `io_read_latency`,
- 1 AS `io_write_requests`,
- 1 AS `io_write`,
- 1 AS `io_write_latency`,
- 1 AS `io_misc_requests`,
- 1 AS `io_misc_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_table_statistics_with_buffer`
---
-
-DROP TABLE IF EXISTS `schema_table_statistics_with_buffer`;
-/*!50001 DROP VIEW IF EXISTS `schema_table_statistics_with_buffer`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_table_statistics_with_buffer` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `rows_fetched`,
- 1 AS `fetch_latency`,
- 1 AS `rows_inserted`,
- 1 AS `insert_latency`,
- 1 AS `rows_updated`,
- 1 AS `update_latency`,
- 1 AS `rows_deleted`,
- 1 AS `delete_latency`,
- 1 AS `io_read_requests`,
- 1 AS `io_read`,
- 1 AS `io_read_latency`,
- 1 AS `io_write_requests`,
- 1 AS `io_write`,
- 1 AS `io_write_latency`,
- 1 AS `io_misc_requests`,
- 1 AS `io_misc_latency`,
- 1 AS `innodb_buffer_allocated`,
- 1 AS `innodb_buffer_data`,
- 1 AS `innodb_buffer_free`,
- 1 AS `innodb_buffer_pages`,
- 1 AS `innodb_buffer_pages_hashed`,
- 1 AS `innodb_buffer_pages_old`,
- 1 AS `innodb_buffer_rows_cached`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_tables_with_full_table_scans`
---
-
-DROP TABLE IF EXISTS `schema_tables_with_full_table_scans`;
-/*!50001 DROP VIEW IF EXISTS `schema_tables_with_full_table_scans`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_tables_with_full_table_scans` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `object_name`,
- 1 AS `rows_full_scanned`,
- 1 AS `latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `schema_unused_indexes`
---
-
-DROP TABLE IF EXISTS `schema_unused_indexes`;
-/*!50001 DROP VIEW IF EXISTS `schema_unused_indexes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `schema_unused_indexes` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `object_name`,
- 1 AS `index_name`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `session`
---
-
-DROP TABLE IF EXISTS `session`;
-/*!50001 DROP VIEW IF EXISTS `session`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `session` AS SELECT 
- 1 AS `thd_id`,
- 1 AS `conn_id`,
- 1 AS `user`,
- 1 AS `db`,
- 1 AS `command`,
- 1 AS `state`,
- 1 AS `time`,
- 1 AS `current_statement`,
- 1 AS `execution_engine`,
- 1 AS `statement_latency`,
- 1 AS `progress`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_examined`,
- 1 AS `rows_sent`,
- 1 AS `rows_affected`,
- 1 AS `tmp_tables`,
- 1 AS `tmp_disk_tables`,
- 1 AS `full_scan`,
- 1 AS `last_statement`,
- 1 AS `last_statement_latency`,
- 1 AS `current_memory`,
- 1 AS `last_wait`,
- 1 AS `last_wait_latency`,
- 1 AS `source`,
- 1 AS `trx_latency`,
- 1 AS `trx_state`,
- 1 AS `trx_autocommit`,
- 1 AS `pid`,
- 1 AS `program_name`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `session_ssl_status`
---
-
-DROP TABLE IF EXISTS `session_ssl_status`;
-/*!50001 DROP VIEW IF EXISTS `session_ssl_status`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `session_ssl_status` AS SELECT 
- 1 AS `thread_id`,
- 1 AS `ssl_version`,
- 1 AS `ssl_cipher`,
- 1 AS `ssl_sessions_reused`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `statement_analysis`
---
-
-DROP TABLE IF EXISTS `statement_analysis`;
-/*!50001 DROP VIEW IF EXISTS `statement_analysis`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `statement_analysis` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `full_scan`,
- 1 AS `exec_count`,
- 1 AS `err_count`,
- 1 AS `warn_count`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `avg_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_sent_avg`,
- 1 AS `rows_examined`,
- 1 AS `rows_examined_avg`,
- 1 AS `rows_affected`,
- 1 AS `rows_affected_avg`,
- 1 AS `tmp_tables`,
- 1 AS `tmp_disk_tables`,
- 1 AS `rows_sorted`,
- 1 AS `sort_merge_passes`,
- 1 AS `max_controlled_memory`,
- 1 AS `max_total_memory`,
- 1 AS `digest`,
- 1 AS `first_seen`,
- 1 AS `last_seen`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `statements_with_errors_or_warnings`
---
-
-DROP TABLE IF EXISTS `statements_with_errors_or_warnings`;
-/*!50001 DROP VIEW IF EXISTS `statements_with_errors_or_warnings`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `statements_with_errors_or_warnings` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `errors`,
- 1 AS `error_pct`,
- 1 AS `warnings`,
- 1 AS `warning_pct`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `statements_with_full_table_scans`
---
-
-DROP TABLE IF EXISTS `statements_with_full_table_scans`;
-/*!50001 DROP VIEW IF EXISTS `statements_with_full_table_scans`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `statements_with_full_table_scans` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `total_latency`,
- 1 AS `no_index_used_count`,
- 1 AS `no_good_index_used_count`,
- 1 AS `no_index_used_pct`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_sent_avg`,
- 1 AS `rows_examined_avg`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `statements_with_runtimes_in_95th_percentile`
---
-
-DROP TABLE IF EXISTS `statements_with_runtimes_in_95th_percentile`;
-/*!50001 DROP VIEW IF EXISTS `statements_with_runtimes_in_95th_percentile`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `statements_with_runtimes_in_95th_percentile` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `full_scan`,
- 1 AS `exec_count`,
- 1 AS `err_count`,
- 1 AS `warn_count`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `avg_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_sent_avg`,
- 1 AS `rows_examined`,
- 1 AS `rows_examined_avg`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `statements_with_sorting`
---
-
-DROP TABLE IF EXISTS `statements_with_sorting`;
-/*!50001 DROP VIEW IF EXISTS `statements_with_sorting`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `statements_with_sorting` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `total_latency`,
- 1 AS `sort_merge_passes`,
- 1 AS `avg_sort_merges`,
- 1 AS `sorts_using_scans`,
- 1 AS `sort_using_range`,
- 1 AS `rows_sorted`,
- 1 AS `avg_rows_sorted`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `statements_with_temp_tables`
---
-
-DROP TABLE IF EXISTS `statements_with_temp_tables`;
-/*!50001 DROP VIEW IF EXISTS `statements_with_temp_tables`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `statements_with_temp_tables` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `total_latency`,
- 1 AS `memory_tmp_tables`,
- 1 AS `disk_tmp_tables`,
- 1 AS `avg_tmp_tables_per_query`,
- 1 AS `tmp_tables_to_disk_pct`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Table structure for table `sys_config`
---
-
-DROP TABLE IF EXISTS `sys_config`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `sys_config` (
-  `variable` varchar(128) NOT NULL,
-  `value` varchar(128) DEFAULT NULL,
-  `set_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  `set_by` varchar(128) DEFAULT NULL,
-  PRIMARY KEY (`variable`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `sys_config`
---
-
-LOCK TABLES `sys_config` WRITE;
-/*!40000 ALTER TABLE `sys_config` DISABLE KEYS */;
-INSERT INTO `sys_config` VALUES ('diagnostics.allow_i_s_tables','OFF','2025-10-27 13:40:19',NULL),('diagnostics.include_raw','OFF','2025-10-27 13:40:19',NULL),('ps_thread_trx_info.max_length','65535','2025-10-27 13:40:19',NULL),('statement_performance_analyzer.limit','100','2025-10-27 13:40:19',NULL),('statement_performance_analyzer.view',NULL,'2025-10-27 13:40:19',NULL),('statement_truncate_len','64','2025-10-27 13:40:19',NULL);
-/*!40000 ALTER TABLE `sys_config` ENABLE KEYS */;
+# Tabellen-Dump card
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `card`;
+
+CREATE TABLE `card` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `print_run` int DEFAULT NULL,
+  `pack_odds` varchar(50) DEFAULT NULL,
+  `serial_number` int NOT NULL,
+  `number` varchar(255) NOT NULL DEFAULT '',
+  `theme_id` bigint NOT NULL,
+  `season_id` bigint NOT NULL,
+  `variant_id` bigint NOT NULL,
+  `rookie_card` bit(1) NOT NULL DEFAULT b'0',
+  `game_used_material` bit(1) NOT NULL DEFAULT b'0',
+  `autograph` bit(1) NOT NULL DEFAULT b'0',
+  `grading_id` bigint DEFAULT NULL,
+  `grading_cert_number` varchar(64) DEFAULT NULL,
+  `manufacturer_id` bigint NOT NULL,
+  `brand_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_card_print_run` (`print_run`),
+  KEY `idx_card_mfg_brand_theme_variant` (`manufacturer_id`,`brand_id`,`theme_id`,`variant_id`),
+  KEY `idx_card_attributes` (`rookie_card`,`game_used_material`,`autograph`),
+  KEY `fk_card_grading` (`grading_id`),
+  KEY `FK_card_season` (`season_id`),
+  KEY `fk_card_variant` (`variant_id`),
+  KEY `idx_card_number` (`number`),
+  KEY `idx_card_grading_cert_number` (`grading_cert_number`),
+  KEY `idx_card_pack_odds` (`pack_odds`),
+  KEY `idx_card_serial_number` (`serial_number`),
+  KEY `idx_card_brand_theme` (`brand_id`,`theme_id`),
+  KEY `idx_card_theme_variant` (`theme_id`,`variant_id`),
+  CONSTRAINT `fk_card_brand` FOREIGN KEY (`brand_id`) REFERENCES `card_brand` (`id`),
+  CONSTRAINT `fk_card_grading` FOREIGN KEY (`grading_id`) REFERENCES `grading` (`id`) ON DELETE SET NULL,
+  CONSTRAINT `fk_card_manufacturer` FOREIGN KEY (`manufacturer_id`) REFERENCES `card_manufacturer` (`id`),
+  CONSTRAINT `FK_card_season` FOREIGN KEY (`season_id`) REFERENCES `season` (`id`),
+  CONSTRAINT `fk_card_theme` FOREIGN KEY (`theme_id`) REFERENCES `card_theme` (`id`),
+  CONSTRAINT `fk_card_variant` FOREIGN KEY (`variant_id`) REFERENCES `variant` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=202101 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `card` WRITE;
+/*!40000 ALTER TABLE `card` DISABLE KEYS */;
+
+INSERT INTO `card` (`id`, `print_run`, `pack_odds`, `serial_number`, `number`, `theme_id`, `season_id`, `variant_id`, `rookie_card`, `game_used_material`, `autograph`, `grading_id`, `grading_cert_number`, `manufacturer_id`, `brand_id`)
+VALUES
+	(10,NULL,NULL,0,'278',30,1,100,1,0,0,NULL,NULL,1,1000),
+	(20,NULL,'1:1 Pack',0,'278',110,1,480,0,0,0,NULL,NULL,1,1000),
+	(30,NULL,'1:36 Packs',0,'278',110,1,380,0,0,0,NULL,NULL,1,1000),
+	(40,750,NULL,689,'278',20,1,100,1,0,1,NULL,NULL,1,1000),
+	(50,NULL,'1:20 Packs',0,'S4',1060,1,2070,0,0,0,NULL,NULL,1,1000),
+	(60,NULL,'1:20 Packs',0,'S4',1060,1,380,0,0,0,NULL,NULL,1,1000),
+	(70,NULL,'1:36 Packs (Exchange Card)',0,'5',1010,1,100,0,0,0,NULL,NULL,1,1000),
+	(80,NULL,NULL,0,'105',30,1,100,1,0,0,NULL,NULL,2,2060),
+	(90,NULL,'1:1 Packs',0,'105',3900,1,380,0,0,0,NULL,NULL,2,2060),
+	(100,NULL,NULL,0,'98',6500,1,100,1,0,0,NULL,NULL,3,3400),
+	(110,NULL,NULL,0,'103',100,1,100,0,0,0,NULL,NULL,3,3400),
+	(120,NULL,NULL,0,'259',4020,1,100,0,0,0,NULL,NULL,2,2070),
+	(130,NULL,'1:12 Packs',0,'259',4020,1,810,0,0,0,NULL,NULL,2,2070),
+	(140,NULL,NULL,0,'288',30,1,100,1,0,0,NULL,NULL,2,2070),
+	(150,NULL,'1:12 Packs',0,'288',30,1,810,0,0,0,NULL,NULL,2,2070),
+	(160,NULL,'1:12 Packs',0,'288',30,1,810,0,0,0,NULL,NULL,2,2070),
+	(170,NULL,NULL,0,'RP3',4130,1,100,0,0,0,NULL,NULL,2,2070),
+	(180,NULL,NULL,0,'RP3',4130,1,810,0,0,0,NULL,NULL,2,2070),
+	(190,NULL,NULL,0,'319',30,1,100,1,0,0,NULL,NULL,3,3020),
+	(200,NULL,'1:7 Packs',0,'3',5010,1,100,0,0,0,NULL,NULL,3,3020),
+	(210,NULL,NULL,0,'381',30,1,100,1,0,0,NULL,NULL,3,3050),
+	(220,NULL,'1:150 Packs',0,'5',5250,1,100,0,0,0,NULL,NULL,3,3050),
+	(230,NULL,NULL,0,'378',30,1,100,1,0,0,NULL,NULL,3,3410),
+	(240,NULL,NULL,0,'425',6730,1,100,0,0,0,NULL,NULL,3,3410),
+	(250,NULL,'1:360 Packs',0,'5',6620,1,100,0,0,0,NULL,NULL,3,3410),
+	(260,NULL,'1:12 Packs',0,'AR5',6670,1,100,0,0,0,NULL,NULL,3,3410),
+	(270,NULL,'1:36 Packs',0,'FAR5',6670,1,2280,0,0,0,NULL,NULL,3,3410),
+	(280,NULL,'1:1 Pack',0,'AR5',6670,1,2390,0,0,0,NULL,NULL,3,3410),
+	(290,NULL,NULL,0,'3',6100,1,100,0,0,0,NULL,NULL,3,3340),
+	(300,NULL,NULL,0,'5',30,1,100,1,0,0,NULL,NULL,1,1010),
+	(310,NULL,NULL,0,'5',30,1,100,1,0,0,NULL,NULL,1,1010),
+	(320,NULL,'1:1 Pack',0,'D5',30,1,1770,0,0,0,NULL,NULL,1,1010),
+	(330,NULL,'1:1 Pack',0,'D5',30,1,1770,0,0,0,NULL,NULL,1,1010),
+	(340,NULL,'1:5 Packs',0,'PC24',1110,1,100,0,0,0,NULL,NULL,1,1010),
+	(350,NULL,'1:75 Packs',0,'DPC24',1110,1,1770,0,0,0,NULL,NULL,1,1010),
+	(360,NULL,NULL,0,'134',30,1,100,1,0,0,NULL,NULL,1,1030),
+	(370,NULL,'1:1 Pack',0,'134',30,1,1770,0,0,0,NULL,NULL,1,1030),
+	(380,NULL,NULL,0,'293',30,1,100,1,0,0,NULL,NULL,3,3450),
+	(390,NULL,NULL,0,'DP5',7020,1,100,0,0,0,NULL,NULL,3,3450),
+	(400,NULL,'1:480 Packs',0,'2',7040,1,100,0,0,0,NULL,NULL,3,3450),
+	(410,NULL,NULL,0,'210',30,1,100,1,0,0,NULL,NULL,2,2210),
+	(420,NULL,'1:24 Packs',0,'210',30,1,130,0,0,0,NULL,NULL,2,2210),
+	(430,NULL,NULL,0,'210',30,1,2440,0,0,0,NULL,NULL,2,2210),
+	(440,NULL,NULL,0,'210',30,1,2680,0,0,0,NULL,NULL,2,2210),
+	(450,NULL,NULL,0,'393',30,1,100,1,0,0,NULL,NULL,2,2000),
+	(460,NULL,'1:4 Packs',0,'393',30,1,2640,0,0,0,NULL,NULL,2,2000),
+	(470,NULL,NULL,0,'343',30,1,100,1,0,0,NULL,NULL,3,3480),
+	(480,NULL,'1:5 Series 2 Packs',0,'3',7210,1,100,0,0,0,NULL,NULL,3,3480),
+	(490,NULL,NULL,0,'196',3040,1,100,0,0,0,NULL,NULL,1,1450),
+	(500,NULL,NULL,0,'331',30,1,100,1,0,0,NULL,NULL,1,1450),
+	(510,NULL,'1:240 Series 1 Packs (Exchange Card)',0,'D5',3050,1,100,0,0,0,NULL,NULL,1,1450),
+	(520,NULL,'1:30 Series 2 Hobby Packs',0,'H38',3130,1,100,0,0,0,NULL,NULL,1,1450),
+	(530,NULL,NULL,0,'H38',3130,1,2070,0,0,0,NULL,NULL,1,1450),
+	(540,NULL,'1:1 Pack',0,'178',3170,1,100,0,0,0,NULL,NULL,1,1450),
+	(550,NULL,'1:35 Packs',0,'178',3170,1,380,0,0,0,NULL,NULL,1,1450),
+	(560,NULL,NULL,0,'27',3170,1,2390,1,0,0,NULL,NULL,1,1450),
+	(570,NULL,'1:30 Packs',0,'RS5',6100,1,100,0,0,0,NULL,NULL,1,1450),
+	(580,NULL,NULL,0,'38',30,2,100,0,0,0,NULL,NULL,1,1000),
+	(590,NULL,'1:1 Packs',0,'38',30,2,2510,0,0,0,NULL,NULL,1,1000),
+	(600,NULL,'1:34 Packs',0,'38',30,2,2520,0,0,0,NULL,NULL,1,1000),
+	(610,NULL,NULL,0,'38',30,2,1790,0,0,0,NULL,NULL,1,1000),
+	(620,NULL,'1:1 Packs',0,'349',1030,2,2510,0,0,0,NULL,NULL,1,1000),
+	(630,NULL,'1:34 Packs',0,'349',1030,2,2520,0,0,0,NULL,NULL,1,1000),
+	(640,NULL,'1:5 Packs',0,'C3',1000,2,480,0,0,0,NULL,NULL,1,1000),
+	(650,NULL,'1:24 Packs',0,'C3',1000,2,380,0,0,0,NULL,NULL,1,1000),
+	(660,NULL,'1:5 Packs',0,'C3B',1000,2,480,0,0,0,NULL,NULL,1,1000),
+	(670,NULL,'1:24 Packs',0,'C3B',1000,2,380,0,0,0,NULL,NULL,1,1000),
+	(680,NULL,'1:5 Packs',0,'C3C',1000,2,480,0,0,0,NULL,NULL,1,1000),
+	(690,NULL,'1:24 Packs',0,'C3C',1000,2,380,0,0,0,NULL,NULL,1,1000),
+	(700,NULL,NULL,0,'C3',1000,2,2090,0,0,0,NULL,NULL,1,1000),
+	(710,NULL,NULL,0,'C3',1000,2,2080,0,0,0,NULL,NULL,1,1000),
+	(720,NULL,NULL,0,'88',30,2,100,0,0,0,NULL,NULL,3,3010),
+	(730,NULL,NULL,0,'88',30,2,100,0,0,0,NULL,NULL,3,3010),
+	(740,NULL,'1:1 Packs',0,'88',30,2,340,0,0,0,NULL,NULL,3,3010),
+	(750,NULL,'1:6 Packs',0,'20',4900,2,100,0,0,0,NULL,NULL,3,3010),
+	(760,NULL,NULL,0,'224',30,2,100,0,0,0,NULL,NULL,2,2070),
+	(770,NULL,'1:12 Packs',0,'224',30,2,810,0,0,0,NULL,NULL,2,2070),
+	(780,NULL,'1:24 Packs',0,'DS29',4030,2,100,0,0,0,NULL,NULL,2,2070),
+	(790,NULL,'1:24 Packs',0,'M20',4090,2,100,0,0,0,NULL,NULL,2,2070),
+	(800,NULL,'1:12 Packs',0,'M20',4100,2,810,0,0,0,NULL,NULL,2,2070),
+	(810,NULL,'1:12 Packs',0,'M20',4100,2,810,0,0,0,6,'40534062',2,2070),
+	(820,NULL,'1:12 Packs',0,'M20',4100,2,810,0,0,0,8,'26880752',2,2070),
+	(830,NULL,'1:12 Packs',0,'M20',4100,2,810,0,0,0,10,'26215655',2,2070),
+	(840,NULL,'1:24 Packs',0,'M20',4110,2,100,0,0,0,NULL,NULL,2,2070),
+	(850,NULL,'1:12 Packs',0,'M20',4110,2,810,0,0,0,NULL,NULL,2,2070),
+	(860,NULL,'1:12 Packs',0,'M20',4110,2,810,0,0,0,NULL,NULL,2,2070),
+	(870,NULL,'1:12 Packs',0,'M20',4110,2,810,0,0,0,10,'26741999',2,2070),
+	(880,NULL,NULL,0,'145',30,2,100,0,0,0,NULL,NULL,3,3020),
+	(890,NULL,NULL,0,'193',30,2,100,0,0,0,NULL,NULL,3,3050),
+	(900,NULL,'1:2 Series 2 Packs',0,'4',5200,2,100,0,0,0,NULL,NULL,3,3050),
+	(910,NULL,NULL,0,'3',5270,2,100,0,0,0,NULL,NULL,3,3050),
+	(920,NULL,NULL,0,'166',30,2,100,0,0,0,NULL,NULL,3,3410),
+	(930,NULL,NULL,0,'200',6690,2,100,0,0,0,NULL,NULL,3,3410),
+	(940,NULL,'1:2 Series 1 Packs',0,'14',6600,2,100,0,0,0,NULL,NULL,3,3410),
+	(950,NULL,'1:16 Series 2 Packs',0,'HS11',6660,2,100,0,0,0,NULL,NULL,3,3410),
+	(960,NULL,'1 Per Series 2 Box',0,'SL49',6700,2,100,0,0,0,NULL,NULL,3,3410),
+	(970,NULL,NULL,0,'116',30,2,100,0,0,0,NULL,NULL,3,3340),
+	(980,NULL,NULL,0,'D116',30,2,1770,0,0,0,NULL,NULL,3,3340),
+	(990,NULL,NULL,0,'116',30,2,100,0,0,0,NULL,NULL,3,3210),
+	(1000,NULL,'1:6 Packs',0,'116',30,2,2610,0,0,0,NULL,NULL,3,3210),
+	(1010,NULL,NULL,0,'121',30,2,100,0,0,0,NULL,NULL,3,3450),
+	(1020,NULL,NULL,0,'121',30,2,100,0,0,0,NULL,NULL,3,3450),
+	(1030,NULL,NULL,0,'297',7030,2,100,0,0,0,NULL,NULL,3,3450),
+	(1040,NULL,'1:9 Packs',0,'C9',7010,2,100,0,0,0,NULL,NULL,3,3450),
+	(1050,NULL,'1:18 Hobby Packs',0,'SO2',7070,2,100,0,0,0,NULL,NULL,3,3450),
+	(1060,NULL,NULL,0,'144',30,2,100,0,0,0,NULL,NULL,1,1010),
+	(1070,NULL,NULL,0,'144',30,2,100,0,0,0,NULL,NULL,1,1010),
+	(1080,NULL,'1:3 Packs',0,'AS9',1100,2,100,0,0,0,NULL,NULL,1,1010),
+	(1090,NULL,'1:61 Packs',0,'AS9',1100,2,380,0,0,0,NULL,NULL,1,1010),
+	(1100,NULL,'1:5 Packs',0,'PC39',1110,2,100,0,0,0,NULL,NULL,1,1010),
+	(1110,NULL,'1:75 Packs',0,'PC39',1110,2,1770,0,0,0,NULL,NULL,1,1010),
+	(1120,NULL,NULL,0,'114',30,2,100,0,0,0,NULL,NULL,1,1030),
+	(1130,NULL,NULL,0,'146',1320,2,100,0,0,0,NULL,NULL,1,1030),
+	(1150,NULL,'1:6 Packs',0,'C29',1300,2,100,0,0,0,NULL,NULL,1,1030),
+	(1160,NULL,'1:75 Packs',0,'C29',1300,2,1770,0,0,0,NULL,NULL,1,1030),
+	(1170,NULL,NULL,0,'S7',1310,2,100,0,0,0,NULL,NULL,1,1030),
+	(1180,NULL,'1:62 Packs',0,'S7',1310,2,380,0,0,0,NULL,NULL,1,1030),
+	(1190,NULL,NULL,0,'10',30,2,100,0,0,0,NULL,NULL,2,2210),
+	(1200,NULL,'1:18 Series 1 Packs',0,'BT2',4700,2,100,0,0,0,NULL,NULL,2,2210),
+	(1210,NULL,NULL,0,'BT2',4700,2,2440,0,0,0,NULL,NULL,2,2210),
+	(1220,NULL,NULL,0,'32',30,2,2440,0,0,0,NULL,NULL,2,2210),
+	(1230,NULL,NULL,0,'32',30,2,2440,0,0,0,NULL,NULL,2,2210),
+	(1240,NULL,NULL,0,'161',30,2,100,0,0,0,NULL,NULL,2,2000),
+	(1250,NULL,'1:24 Series 1 Packs',0,'WK3',3470,2,100,0,0,0,NULL,NULL,2,2000),
+	(1260,NULL,'1:12 Series 2 Retail Packs',0,'R1',3400,2,100,0,0,0,NULL,NULL,2,2000),
+	(1300,NULL,NULL,0,'21',30,2,100,0,0,0,NULL,NULL,2,2090),
+	(1310,NULL,'1:12 Packs',0,'21',30,2,2500,0,0,0,NULL,NULL,2,2090),
+	(1330,NULL,NULL,0,'192',30,2,100,0,0,0,NULL,NULL,3,3480),
+	(1340,NULL,'1:1 Pack',0,'192',30,2,950,0,0,0,NULL,NULL,3,3480),
+	(1350,NULL,NULL,0,'315',7240,2,100,0,0,0,NULL,NULL,3,3480),
+	(1360,NULL,'1:7 Series 1 Packs',0,'6',7200,2,100,0,0,0,NULL,NULL,3,3480),
+	(1370,NULL,'1:2 Packs',0,'6',7200,2,950,0,0,0,NULL,NULL,3,3480),
+	(1400,NULL,NULL,0,'160',30,2,100,0,0,0,NULL,NULL,1,1450),
+	(1410,NULL,'1:1 Packs',0,'160',30,2,2200,0,0,0,NULL,NULL,1,1450),
+	(1420,NULL,'1:1 Packs',0,'160',30,2,2200,0,0,0,NULL,NULL,1,1450),
+	(1430,NULL,'1:35 Packs',0,'160',30,2,2210,0,0,0,NULL,NULL,1,1450),
+	(1440,NULL,NULL,0,'207',30,2,100,0,0,0,NULL,NULL,1,1450),
+	(1450,NULL,'1:1 Packs',0,'207',30,2,2200,0,0,0,NULL,NULL,1,1450),
+	(1460,NULL,'1:35 Packs',0,'207',30,2,2210,0,0,0,NULL,NULL,1,1450),
+	(1470,NULL,NULL,0,'348',3160,2,100,0,0,0,NULL,NULL,1,1450),
+	(1480,NULL,'1:1 Packs',0,'348',3160,2,2200,0,0,0,NULL,NULL,1,1450),
+	(1490,NULL,'1:27 Retail Packs',0,'348',3160,2,2210,0,0,0,NULL,NULL,1,1450),
+	(1500,NULL,'1:1 Pack',0,'SE88',3170,2,100,0,0,0,NULL,NULL,1,1450),
+	(1510,NULL,'1:27 Packs',0,'SE88',3170,2,380,0,0,0,NULL,NULL,1,1450),
+	(1550,NULL,NULL,0,'33',30,3,100,0,0,0,NULL,NULL,2,2020),
+	(1560,NULL,'1:12 Packs',0,'33',30,3,810,0,0,0,NULL,NULL,2,2020),
+	(1570,NULL,'1:24 Packs',0,'33',30,3,510,0,0,0,NULL,NULL,2,2020),
+	(1580,NULL,'1:24 Hobby Packs',0,'BC3',3600,3,100,0,0,0,NULL,NULL,2,2020),
+	(1590,NULL,'1:24 Hobby Packs',0,'BC3',3600,3,100,0,0,0,NULL,NULL,2,2020),
+	(1600,NULL,'1:24 Packs',0,'BC3',3600,3,810,0,0,0,NULL,NULL,2,2020),
+	(1610,NULL,'1:48 Packs',0,'BC3',3600,3,510,0,0,0,NULL,NULL,2,2020),
+	(1620,NULL,'1:48 Packs',0,'BC3',3600,3,510,0,0,0,NULL,NULL,2,2020),
+	(1640,NULL,NULL,0,'TB20',90,3,100,0,0,0,NULL,NULL,2,2020),
+	(1650,NULL,'1:24 Packs',0,'TB20',90,3,810,0,0,0,NULL,NULL,2,2020),
+	(1660,NULL,'1:48 Packs',0,'TB20',90,3,510,0,0,0,NULL,NULL,2,2020),
+	(1670,NULL,'1:48 Hobby Packs',0,'HR9',3610,3,100,0,0,0,NULL,NULL,2,2020),
+	(1680,NULL,'1:24 Packs',0,'HR9',3610,3,810,0,0,0,NULL,NULL,2,2020),
+	(1700,NULL,'1:24 Packs',0,'HR9',3610,3,810,0,0,0,NULL,NULL,2,2020),
+	(1710,NULL,'1:48 Packs',0,'HR9',3610,3,510,0,0,0,NULL,NULL,2,2020),
+	(1800,NULL,NULL,0,'352',30,3,100,0,0,0,NULL,NULL,1,1000),
+	(1810,NULL,NULL,0,'M178',1020,3,100,0,0,0,NULL,NULL,1,1000),
+	(1820,NULL,NULL,0,'M178',1020,3,380,0,0,0,NULL,NULL,1,1000),
+	(1830,NULL,NULL,0,'S29',1050,3,100,0,0,0,NULL,NULL,1,1000),
+	(1840,NULL,NULL,0,'C29',1070,3,480,0,0,0,NULL,NULL,1,1000),
+	(1850,NULL,NULL,0,'C29',1070,3,380,0,0,0,NULL,NULL,1,1000),
+	(1860,NULL,NULL,0,'C29',1080,3,480,0,0,0,NULL,NULL,1,1000),
+	(1870,NULL,NULL,0,'C29',1080,3,380,0,0,0,NULL,NULL,1,1000),
+	(1880,NULL,NULL,0,'R29',1090,3,480,0,0,0,NULL,NULL,1,1000),
+	(1890,NULL,NULL,0,'R29',1090,3,380,0,0,0,NULL,NULL,1,1000),
+	(1950,NULL,NULL,0,'79',30,3,100,0,0,0,NULL,NULL,3,3370),
+	(1960,499,'1:360 Packs',259,'79',30,3,1210,0,0,0,NULL,NULL,3,3370),
+	(1970,NULL,'1:9 Packs',0,'6',6200,3,100,0,0,0,NULL,NULL,3,3370),
+	(2000,NULL,NULL,0,'85',4080,3,100,0,0,0,NULL,NULL,2,2070),
+	(2010,NULL,'1:12 Packs',0,'85',4080,3,810,0,0,0,NULL,NULL,2,2070),
+	(2020,NULL,'1:4 Packs',0,'261',4070,3,100,0,0,0,NULL,NULL,2,2070),
+	(2030,NULL,'1:4 Packs',0,'261',4070,3,100,0,0,0,NULL,NULL,2,2070),
+	(2060,NULL,'1:12 Packs',0,'261',4070,3,810,0,0,0,NULL,NULL,2,2070),
+	(2070,NULL,'1:24 Packs',0,'140',4140,3,100,0,0,0,NULL,NULL,2,2070),
+	(2080,NULL,'1:12 Packs',0,'140',4140,3,810,0,0,0,NULL,NULL,2,2070),
+	(2100,NULL,'1:24 Packs',0,'ROW 0 SEAT 5',5180,3,100,0,0,0,NULL,NULL,3,3040),
+	(2110,NULL,'1:4 Packs',0,'ROW 1 SEAT 5',5170,3,100,0,0,0,NULL,NULL,3,3040),
+	(2120,NULL,NULL,0,'ROW 2 SEAT 5',5160,3,100,0,0,0,NULL,NULL,3,3040),
+	(2130,150,'1:30 Packs',11,'ROW 0 SEAT 5',5180,3,1440,0,0,0,NULL,NULL,3,3040),
+	(2140,150,'1:30 Packs',13,'ROW 1 SEAT 5',5170,3,1440,0,0,0,NULL,NULL,3,3040),
+	(2150,150,'1:30 Packs',22,'ROW 2 SEAT 5',5160,3,1440,0,0,0,NULL,NULL,3,3040),
+	(2160,NULL,'1:24 Packs',0,'10',5000,3,1770,0,0,0,NULL,NULL,3,3020),
+	(2200,NULL,NULL,0,'116',30,3,100,0,0,0,NULL,NULL,3,3050),
+	(2210,NULL,NULL,0,'148',5230,3,100,0,0,0,NULL,NULL,3,3050),
+	(2220,NULL,NULL,0,'297',5260,3,100,0,0,0,NULL,NULL,3,3050),
+	(2230,NULL,'1:54 Series 1 Packs',0,'4',5210,3,100,0,0,0,NULL,NULL,3,3050),
+	(2240,NULL,'1:44 Packs',0,'3',5280,3,100,0,0,0,NULL,NULL,3,3050),
+	(2300,NULL,NULL,0,'170',30,3,100,0,0,0,NULL,NULL,3,3410),
+	(2310,NULL,NULL,0,'333',6610,3,100,0,0,0,NULL,NULL,3,3410),
+	(2320,NULL,'1:4 Series 1 Packs',0,'H20',6650,3,100,0,0,0,NULL,NULL,3,3410),
+	(2330,NULL,'1:24 Series 2 Retail Packs',0,'2',6630,3,100,0,0,0,NULL,NULL,3,3410),
+	(2340,NULL,'1:12 Series 2 Packs',0,'29',6710,3,100,0,0,0,NULL,NULL,3,3410),
+	(2400,NULL,NULL,0,'106',30,3,100,0,0,0,NULL,NULL,3,3210),
+	(2410,NULL,NULL,0,'240',5610,3,100,0,0,0,NULL,NULL,3,3210),
+	(2420,NULL,NULL,0,'240',5610,3,430,0,0,0,NULL,NULL,3,3210),
+	(2430,NULL,'1:180 Packs',0,'11',5600,3,100,0,0,0,NULL,NULL,3,3210),
+	(2440,NULL,'1:72 Packs',0,'5',5620,3,100,0,0,0,NULL,NULL,3,3210),
+	(2450,NULL,'1:288 Packs',0,'4',5630,3,100,0,0,0,NULL,NULL,3,3210),
+	(2460,NULL,'1:18 Series 1 Packs',0,'4',5640,3,100,0,0,0,NULL,NULL,3,3210),
+	(2500,NULL,NULL,0,'127',30,3,100,0,0,0,NULL,NULL,3,3450),
+	(2510,NULL,NULL,0,'127',30,3,460,0,0,0,NULL,NULL,3,3450),
+	(2520,NULL,NULL,0,'245',30,3,100,0,0,0,NULL,NULL,3,3450),
+	(2530,NULL,NULL,0,'245',30,3,460,0,0,0,NULL,NULL,3,3450),
+	(2540,NULL,NULL,0,'30',7000,3,330,0,0,1,NULL,NULL,3,3450),
+	(2550,NULL,NULL,0,'30',7000,3,340,0,0,1,NULL,NULL,3,3450),
+	(2560,NULL,'1:24 Packs',0,'CU3',7010,3,100,0,0,0,NULL,NULL,3,3450),
+	(2570,NULL,'1:48 Series 2 Hobby Packs',0,'6',7060,3,100,0,0,0,NULL,NULL,3,3450),
+	(2580,NULL,'1:144 Series 2 Packs',0,'10',7080,3,100,0,0,0,NULL,NULL,3,3450),
+	(2600,NULL,NULL,0,'123',30,3,100,0,0,0,NULL,NULL,1,1010),
+	(2610,NULL,'1:10 Packs',0,'PC40',1110,3,100,0,0,0,NULL,NULL,1,1010),
+	(2620,NULL,'1:360 Packs',0,'F2',1120,3,100,0,0,0,NULL,NULL,1,1010),
+	(2630,NULL,'1:360 Packs',0,'F2',1120,3,100,0,0,0,4,'148977170',1,1010),
+	(2650,NULL,NULL,0,'98',30,3,100,0,0,0,NULL,NULL,2,2210),
+	(2660,NULL,'1:24 Series 2 Packs',0,'CA4',4710,3,100,0,0,0,NULL,NULL,2,2210),
+	(2670,NULL,'1:24 Packs',0,'CA4',4710,3,810,0,0,0,NULL,NULL,2,2210),
+	(2680,NULL,'1:72 Packs',0,'CA4',4710,3,510,0,0,0,NULL,NULL,2,2210),
+	(2690,NULL,NULL,0,'F18',4730,3,100,0,0,0,NULL,NULL,2,2210),
+	(2700,NULL,NULL,0,'F18',4730,3,2440,0,0,0,NULL,NULL,2,2210),
+	(2710,NULL,NULL,0,'F18',4730,3,2440,0,0,0,NULL,NULL,2,2210),
+	(2720,NULL,NULL,0,'F18',4730,3,200,0,0,0,NULL,NULL,2,2210),
+	(2730,NULL,'1:36 Series 2 Packs',0,'HR15',4740,3,100,0,0,0,NULL,NULL,2,2210),
+	(2740,NULL,NULL,0,'HR15',4740,3,2440,0,0,0,NULL,NULL,2,2210),
+	(2750,NULL,'1:24 Series 1 Packs',0,'TC7',4760,3,100,0,0,0,NULL,NULL,2,2210),
+	(2760,NULL,NULL,0,'45',4750,3,2440,0,0,0,NULL,NULL,2,2210),
+	(2770,NULL,NULL,0,'45',4750,3,2440,0,0,0,NULL,NULL,2,2210),
+	(2790,NULL,NULL,0,'137',30,3,100,0,0,0,NULL,NULL,2,2000),
+	(2800,NULL,'1:6 Packs',0,'137',3350,3,100,0,0,0,NULL,NULL,2,2000),
+	(2810,NULL,'1:9 Packs',0,'PF12',3390,3,100,0,0,0,NULL,NULL,2,2000),
+	(2820,NULL,'1:36 Series 2 Packs',0,'M5',3330,3,100,0,0,0,NULL,NULL,2,2000),
+	(2830,NULL,'1:72 Series 2 Packs',0,'M5',3340,3,100,0,0,0,NULL,NULL,2,2000),
+	(2840,NULL,'1:12 Packs',0,'M5',3330,3,810,0,0,0,NULL,NULL,2,2000),
+	(2850,NULL,'1:12 Packs',0,'M5',3340,3,810,0,0,0,NULL,NULL,2,2000),
+	(2860,NULL,NULL,0,'M5',3430,3,100,0,0,0,NULL,NULL,2,2000),
+	(2870,NULL,NULL,0,'M5',3440,3,100,0,0,0,NULL,NULL,2,2000),
+	(2880,NULL,NULL,0,'M5',3440,3,100,0,0,0,NULL,NULL,2,2000),
+	(2890,NULL,'1:72 Packs',0,'M5',3430,3,810,0,0,0,NULL,NULL,2,2000),
+	(2900,NULL,'1:72 Packs',0,'M5',3430,3,810,0,0,0,NULL,NULL,2,2000),
+	(2910,NULL,NULL,0,'ST29',3450,3,100,0,0,0,NULL,NULL,2,2000),
+	(2950,NULL,NULL,0,'137',30,3,100,0,0,0,NULL,NULL,2,2030),
+	(2960,NULL,'1:12 Packs',0,'137R',30,3,810,0,0,0,NULL,NULL,2,2030),
+	(2970,NULL,'1:8 Packs',0,'PF12',3390,3,100,0,0,0,NULL,NULL,2,2030),
+	(3000,NULL,NULL,0,'37',30,3,100,0,0,0,NULL,NULL,1,1430),
+	(3010,NULL,'1:1 Hobby Packs',0,'W11',2920,3,100,0,0,0,NULL,NULL,1,1430),
+	(3050,NULL,NULL,0,'121',30,3,100,0,0,0,NULL,NULL,3,3480),
+	(3060,NULL,'1:1 Pack',0,'G121',30,3,950,0,0,0,NULL,NULL,3,3480),
+	(3070,NULL,'1:180 Packs',0,'P121',30,3,1040,0,0,0,NULL,NULL,3,3480),
+	(3080,NULL,NULL,0,'127',7280,3,100,0,0,0,NULL,NULL,3,3480),
+	(3090,NULL,NULL,0,'127',7280,3,100,0,0,0,NULL,NULL,3,3480),
+	(3100,NULL,'1:1 Pack',0,'G127',7280,3,950,0,0,0,NULL,NULL,3,3480),
+	(3110,NULL,'1:180 Packs',0,'P127',7280,3,1040,0,0,0,NULL,NULL,3,3480),
+	(3120,NULL,'1:180 Retail Packs',0,'12',7230,3,100,0,0,0,NULL,NULL,3,3480),
+	(3130,NULL,'1:180 Hobby Packs',0,'5',7310,3,100,0,0,0,NULL,NULL,3,3480),
+	(3140,NULL,NULL,0,'5',7310,3,2220,0,0,0,NULL,NULL,3,3480),
+	(3200,NULL,NULL,0,'164',3010,3,100,0,0,0,NULL,NULL,1,1450),
+	(3210,NULL,NULL,0,'312',30,3,100,0,0,0,NULL,NULL,1,1450),
+	(3220,NULL,NULL,0,'P20',3140,3,100,0,0,0,NULL,NULL,1,1450),
+	(3230,NULL,NULL,0,'TV20',3150,3,2070,0,0,0,NULL,NULL,1,1450),
+	(3250,NULL,NULL,0,'95',30,3,100,0,0,0,NULL,NULL,3,3470),
+	(3260,NULL,NULL,0,'176',7150,3,100,0,0,0,NULL,NULL,3,3470),
+	(3270,NULL,NULL,0,'V4',7120,3,100,0,0,0,NULL,NULL,3,3470),
+	(3280,NULL,NULL,0,'95',7130,3,100,0,0,0,NULL,NULL,3,3470),
+	(3300,NULL,NULL,0,'50',30,3,100,0,0,0,NULL,NULL,1,1060),
+	(3310,NULL,'1:9 Packs',0,'50',30,3,380,0,0,0,NULL,NULL,1,1060),
+	(3320,NULL,'1:75 Packs',0,'H12',1500,3,100,0,0,0,NULL,NULL,1,1060),
+	(3350,NULL,NULL,0,'SD15',2710,3,100,0,0,0,NULL,NULL,1,1360),
+	(3400,NULL,NULL,0,'38',30,3,100,0,0,0,NULL,NULL,1,1180),
+	(3500,NULL,NULL,0,'34',30,4,100,0,0,0,NULL,NULL,2,2020),
+	(3510,NULL,'1:12 Packs',0,'34',30,4,810,0,0,0,NULL,NULL,2,2020),
+	(3520,NULL,'1:24 Packs',0,'34',30,4,510,0,0,0,NULL,NULL,2,2020),
+	(3530,NULL,NULL,0,'184',30,4,100,0,0,0,NULL,NULL,1,1000),
+	(3540,NULL,NULL,0,'352',30,4,100,0,0,0,NULL,NULL,1,1000),
+	(3550,NULL,NULL,0,'352',30,4,100,0,0,0,NULL,NULL,1,1000),
+	(3560,NULL,'1:1 Packs',0,'M29',1020,4,100,0,0,0,NULL,NULL,1,1000),
+	(3570,NULL,'1:2 Packs',0,'S29',1050,4,100,0,0,0,NULL,NULL,1,1000),
+	(3580,NULL,'1:21 Packs',0,'SQ63',1040,4,450,0,0,0,NULL,NULL,1,1000),
+	(3590,NULL,NULL,0,'SQ143',1040,4,340,0,0,0,NULL,NULL,1,1000),
+	(3640,NULL,NULL,0,'32',30,4,100,0,0,0,NULL,NULL,3,3390),
+	(3650,NULL,NULL,0,'32',30,4,100,0,0,0,NULL,NULL,3,3390),
+	(3660,32,'1:72 Packs',29,'32',6400,4,1230,0,0,0,NULL,NULL,3,3390),
+	(3670,49,'1:72 Packs',21,'32',6400,4,1220,0,0,0,NULL,NULL,3,3390),
+	(3700,NULL,NULL,0,'9 FF11',4060,4,100,0,0,0,NULL,NULL,2,2070),
+	(3710,NULL,'1:12 Packs',0,'9 FF11',4060,4,810,0,0,0,NULL,NULL,2,2070),
+	(3720,NULL,'1:24 Packs',0,'158 C8',4010,4,100,0,0,0,NULL,NULL,2,2070),
+	(3730,289,'1:12 Packs',89,'158 C8',4010,4,810,0,0,0,NULL,NULL,2,2070),
+	(3740,NULL,'1:96 Packs',0,'158 C8',4010,4,1780,0,0,0,NULL,NULL,2,2070),
+	(3750,74,'1:24 Packs',45,'158 C8',4010,4,570,0,0,0,NULL,NULL,2,2070),
+	(3800,2000,'1:10 Packs',1244,'ROW 0 SEAT 64',5150,4,100,0,0,0,NULL,NULL,3,3040),
+	(3810,2000,'1:10 Packs',1543,'ROW 0 SEAT 64',5150,4,100,0,0,0,NULL,NULL,3,3040),
+	(3820,NULL,'1:10 Packs',0,'ROW 1 SEAT 64',5120,4,100,0,0,0,NULL,NULL,3,3040),
+	(3830,NULL,'1:4 Packs',0,'ROW 2 SEAT 64',5190,4,100,0,0,0,NULL,NULL,3,3040),
+	(3840,NULL,'1:4 Packs',0,'ROW 2 SEAT 64',5190,4,100,0,0,0,NULL,NULL,3,3040),
+	(3850,NULL,'1:24 Packs',0,'ROW 3 SEAT 64',5100,4,100,0,0,0,NULL,NULL,3,3040),
+	(3860,100,'1:36 Packs',69,'ROW 0 SEAT 64',5150,4,1440,0,0,0,NULL,NULL,3,3040),
+	(3870,100,'1:36 Packs',60,'ROW 1 SEAT 64',5120,4,1440,0,0,0,NULL,NULL,3,3040),
+	(3880,100,'1:36 Packs',86,'ROW 2 SEAT 64',5190,4,1440,0,0,0,NULL,NULL,3,3040),
+	(3890,100,'1:36 Packs',79,'ROW 3 SEAT 64',5100,4,1440,0,0,0,NULL,NULL,3,3040),
+	(3900,NULL,NULL,0,'125',30,4,100,0,0,0,NULL,NULL,3,3050),
+	(3910,NULL,NULL,0,'207',30,4,100,0,0,0,NULL,NULL,3,3050),
+	(3930,NULL,'1:2 Packs',0,'125',5290,4,2180,0,0,0,NULL,NULL,3,3050),
+	(3940,NULL,'1:2 Packs',0,'207',5290,4,2180,0,0,0,NULL,NULL,3,3050),
+	(3950,NULL,'1:20 Hobby Packs',0,'125',5290,4,190,0,0,0,NULL,NULL,3,3050),
+	(3960,NULL,'1:20 Hobby Packs',0,'207',5290,4,190,0,0,0,NULL,NULL,3,3050),
+	(3970,NULL,'1:36 Packs',0,'6',5210,4,100,0,0,0,NULL,NULL,3,3050),
+	(3980,NULL,'1:288 Packs',0,'12',5220,4,100,0,0,0,NULL,NULL,3,3050),
+	(3990,NULL,'1:2 Packs',0,'4',5240,4,100,0,0,0,NULL,NULL,3,3050),
+	(4000,NULL,'1:18 Packs',0,'4',5240,4,380,0,0,0,NULL,NULL,3,3050),
+	(4010,NULL,NULL,0,'3',5280,4,100,0,0,0,NULL,NULL,3,3050),
+	(4020,NULL,'1:36 Packs',0,'8',5300,4,100,0,0,0,NULL,NULL,3,3050),
+	(4050,NULL,NULL,0,'160',30,4,100,0,0,0,NULL,NULL,3,3410),
+	(4060,NULL,NULL,0,'328',30,4,100,0,0,0,NULL,NULL,3,3410),
+	(4070,NULL,'1:36 Series 1 Hobby Packs',0,'FF19',6640,4,100,0,0,0,NULL,NULL,3,3410),
+	(4080,NULL,'1:360 Series 1 Hobby Packs',0,'FF19',6640,4,1680,0,0,0,NULL,NULL,3,3410),
+	(4090,NULL,'1:1 Series 1 Packs',0,'TH29',6720,4,100,0,0,0,NULL,NULL,3,3410),
+	(4150,NULL,NULL,0,'11',30,4,100,0,0,0,NULL,NULL,3,3230),
+	(4160,50,'1:288 Packs',32,'11',30,4,1300,0,0,0,NULL,NULL,3,3230),
+	(4170,50,'1:6 Packs',32,'18',5800,4,100,0,0,0,NULL,NULL,3,3230),
+	(4200,NULL,NULL,0,'33',30,4,100,0,0,0,NULL,NULL,3,3220),
+	(4210,NULL,NULL,0,'33',30,4,100,0,0,0,NULL,NULL,3,3220),
+	(4220,100,'1:288 Packs',47,'33 PMG',30,4,1320,0,0,0,NULL,NULL,3,3220),
+	(4230,100,'1:288 Packs',7,'33 PMG',30,4,1310,0,0,0,NULL,NULL,3,3220),
+	(4240,NULL,'1:6 Packs',0,'9',5720,4,100,0,0,0,NULL,NULL,3,3220),
+	(4250,NULL,'1:72 Packs',0,'20',5730,4,100,0,0,0,NULL,NULL,3,3220),
+	(4260,NULL,'1:192 Retail Packs',0,'6 GU',5710,4,100,0,0,0,NULL,NULL,3,3220),
+	(4300,NULL,NULL,0,'58',30,4,100,0,0,0,NULL,NULL,3,3450),
+	(4310,50,'1:240 Packs',31,'58 SR',30,4,460,0,0,0,NULL,NULL,3,3450),
+	(4320,NULL,NULL,0,'51',7000,4,330,0,0,1,NULL,NULL,3,3450),
+	(4330,100,NULL,30,'51',7000,4,1200,0,0,1,NULL,NULL,3,3450),
+	(4340,NULL,'1:18 Packs',0,'7 JP',7050,4,100,0,0,0,NULL,NULL,3,3450),
+	(4400,NULL,NULL,0,'153',30,4,100,0,0,0,NULL,NULL,1,1020),
+	(4410,NULL,'1:3 Packs',0,'P29',3390,4,1510,0,0,0,NULL,NULL,1,1020),
+	(4420,NULL,'1:3 Packs',0,'P29',3390,4,1520,0,0,0,NULL,NULL,1,1020),
+	(4430,100,'1:3 Packs',41,'P29',3390,4,1530,0,0,0,NULL,NULL,1,1020),
+	(4440,NULL,'1:42 Packs',0,'HW',1220,4,100,0,0,1,NULL,NULL,1,1020),
+	(4450,NULL,NULL,0,'14 (94/95)',1210,4,100,0,0,1,NULL,NULL,1,1020),
+	(4460,NULL,NULL,0,'15 (95/96)',1210,4,100,0,0,1,NULL,NULL,1,1020),
+	(4470,NULL,NULL,0,'15 (95/96)',1210,4,100,0,0,1,NULL,NULL,1,1020),
+	(4480,NULL,NULL,0,'16 (95/96 AS)',1210,4,100,0,0,1,NULL,NULL,1,1020),
+	(4490,NULL,NULL,0,'49',30,4,100,0,0,0,NULL,NULL,1,1060),
+	(4500,NULL,NULL,0,'49',30,4,100,0,0,0,NULL,NULL,1,1060),
+	(4510,NULL,'1:1 Pack',0,'49',30,4,2620,0,0,0,NULL,NULL,1,1060),
+	(4520,NULL,'1:3 Packs',0,'49',30,4,350,0,0,0,NULL,NULL,1,1060),
+	(4530,NULL,'1:9 Packs',0,'49',30,4,480,0,0,0,NULL,NULL,1,1060),
+	(4540,NULL,'1:18 Packs',0,'49',30,4,380,0,0,0,NULL,NULL,1,1060),
+	(4550,50,NULL,40,'49',30,4,1800,0,0,0,NULL,NULL,1,1060),
+	(4590,NULL,NULL,0,'113',30,4,2440,0,0,0,NULL,NULL,2,2210),
+	(4600,NULL,NULL,0,'113',30,4,100,0,0,0,NULL,NULL,2,2210),
+	(4610,NULL,NULL,0,'113',30,4,100,0,0,0,NULL,NULL,2,2210),
+	(4620,NULL,'1:24 Retail Packs',0,'113',30,4,130,0,0,0,NULL,NULL,2,2210),
+	(4630,150,'1:150 Packs',18,'113',30,4,2490,0,0,0,NULL,NULL,2,2210),
+	(4640,NULL,NULL,0,'114',30,4,2440,0,0,0,NULL,NULL,2,2210),
+	(4650,NULL,NULL,0,'114',30,4,100,0,0,0,NULL,NULL,2,2210),
+	(4660,NULL,'1:24 Retail Packs',0,'114',30,4,130,0,0,0,NULL,NULL,2,2210),
+	(4670,150,'1:150 Packs',107,'114',30,4,2490,0,0,0,NULL,NULL,2,2210),
+	(4680,NULL,'1:288 Packs',0,'CO7',4720,4,100,0,0,1,NULL,NULL,2,2210),
+	(4690,NULL,'1:288 Packs',0,'CO9',4720,4,100,0,0,1,NULL,NULL,2,2210),
+	(4691,NULL,'1:288 Packs',0,'CO9',4720,4,100,0,0,1,NULL,NULL,2,2210),
+	(4700,NULL,'1:96 Packs',0,'T3A',4770,4,100,0,0,0,NULL,NULL,2,2210),
+	(4710,NULL,'1:96 Packs',0,'T3A',4770,4,100,0,0,0,NULL,NULL,2,2210),
+	(4720,NULL,'1:192 Packs',0,'T3A',4770,4,2420,0,0,0,NULL,NULL,2,2210),
+	(4730,NULL,'1:384 Packs',0,'T3A',4770,4,2350,0,0,0,NULL,NULL,2,2210),
+	(4740,NULL,'1:384 Packs',0,'T3A',4770,4,2350,0,0,0,NULL,NULL,2,2210),
+	(4800,NULL,'1:96 Packs',0,'T3B',4770,4,100,0,0,0,NULL,NULL,2,2210),
+	(4810,NULL,'1:192 Packs',0,'T3B',4770,4,2420,0,0,0,NULL,NULL,2,2210),
+	(4830,NULL,'1:384 Packs',0,'T3B',4770,4,2350,0,0,0,NULL,NULL,2,2210),
+	(4850,NULL,'1:96 Packs',0,'T3C',4770,4,100,0,0,0,NULL,NULL,2,2210),
+	(4860,NULL,'1:192 Packs',0,'T3C',4770,4,2420,0,0,0,NULL,NULL,2,2210),
+	(4870,NULL,'1:384 Packs',0,'T3C',4770,4,2350,0,0,0,NULL,NULL,2,2210),
+	(4900,NULL,NULL,0,'27',30,4,100,0,0,0,NULL,NULL,2,2000),
+	(4910,NULL,NULL,0,'27',3370,4,100,0,0,0,NULL,NULL,2,2000),
+	(4920,NULL,'1:6 Packs',0,'27',3320,4,100,0,0,0,NULL,NULL,2,2000),
+	(4930,NULL,'1:212 Series 1 Hobby Packs',0,'2',20,4,100,0,0,1,NULL,NULL,2,2000),
+	(4940,NULL,'1:36 Packs',0,'RS7',3410,4,100,0,0,0,NULL,NULL,2,2000),
+	(4950,NULL,'1:144 Packs',0,'RS7',3410,4,810,0,0,0,NULL,NULL,2,2000),
+	(4960,NULL,'1:12 Packs',0,'T40-32',3460,4,100,0,0,0,NULL,NULL,2,2000),
+	(4970,NULL,'1:12 Packs',0,'T40-32',3460,4,100,0,0,0,NULL,NULL,2,2000),
+	(5000,NULL,NULL,0,'27',30,4,100,0,0,0,NULL,NULL,2,2030),
+	(5010,NULL,'1:12 Packs',0,'27',30,4,810,0,0,0,NULL,NULL,2,2030),
+	(5020,NULL,NULL,0,'T40-32',30,4,100,0,0,0,NULL,NULL,2,2030),
+	(5030,NULL,'1:12 Packs',0,'T40-32',30,4,810,0,0,0,NULL,NULL,2,2030),
+	(5040,NULL,'1:12 Packs',0,'T40-32',30,4,810,0,0,0,NULL,NULL,2,2030),
+	(5100,NULL,NULL,0,'26 AS',2900,4,100,0,0,0,NULL,NULL,1,1430),
+	(5110,NULL,'1:1,800 Packs',0,'JH',2910,4,100,0,0,1,NULL,NULL,1,1430),
+	(5120,NULL,'1:1,800 Packs',0,'JH',2910,4,100,0,0,1,NULL,NULL,1,1430),
+	(5130,NULL,NULL,0,'JHT',2910,4,2070,0,0,0,NULL,NULL,1,1430),
+	(5200,NULL,NULL,0,'257',30,4,100,0,0,0,NULL,NULL,3,3480),
+	(5210,NULL,'1:1 Pack',0,'257 G',30,4,950,0,0,0,NULL,NULL,3,3480),
+	(5220,100,'1:180 Packs',34,'257 P',30,4,1040,0,0,0,NULL,NULL,3,3480),
+	(5230,NULL,'1:4 Series 1 Packs',0,'7',7220,4,100,0,0,0,NULL,NULL,3,3480),
+	(5240,NULL,'1:4 Series 1 Packs',0,'7',7220,4,100,0,0,0,NULL,NULL,3,3480),
+	(5250,NULL,'1:6 Series 1 Packs',0,'2',7250,4,100,0,0,0,NULL,NULL,3,3480),
+	(5260,NULL,'1:8 Series 1 Packs',0,'11',7260,4,100,0,0,0,NULL,NULL,3,3480),
+	(5270,NULL,'1:8 Series 1 Packs',0,'11',7260,4,100,0,0,0,NULL,NULL,3,3480),
+	(5280,NULL,'1:8 Series 2 Packs',0,'NF9',7270,4,100,0,0,0,NULL,NULL,3,3480),
+	(5290,NULL,'1:8 Series 2 Packs',0,'RR2',7300,4,100,0,0,0,NULL,NULL,3,3480),
+	(5300,NULL,'1:6 Series 2 Packs',0,'SD7',7320,4,100,0,0,0,NULL,NULL,3,3480),
+	(5310,NULL,'1:6 Packs',0,'20',7330,4,180,0,0,0,NULL,NULL,3,3480),
+	(5330,NULL,'1:6 Packs',0,'20',7330,4,180,0,0,0,NULL,NULL,3,3480),
+	(5340,NULL,'1:28 Packs',0,'20',7330,4,2110,0,0,0,NULL,NULL,3,3480),
+	(5350,NULL,'1:288 Packs',0,'20',7330,4,2700,0,0,0,NULL,NULL,3,3480),
+	(5400,NULL,NULL,0,'169',3020,4,100,0,0,0,NULL,NULL,1,1450),
+	(5410,NULL,NULL,0,'P5',3020,4,2390,0,0,0,NULL,NULL,1,1450),
+	(5420,NULL,NULL,0,'314',30,4,100,0,0,0,NULL,NULL,1,1450),
+	(5440,NULL,'1:4 Series 1 Packs',0,'T57',3190,4,100,0,0,0,NULL,NULL,1,1450),
+	(5450,NULL,NULL,0,'U11',3200,4,100,0,0,0,NULL,NULL,1,1450),
+	(5460,NULL,NULL,0,'2',3100,4,100,0,0,0,NULL,NULL,1,1450),
+	(5500,NULL,NULL,0,'5',30,4,100,0,0,0,NULL,NULL,3,3470),
+	(5510,NULL,NULL,0,'5',30,4,100,0,0,0,NULL,NULL,3,3470),
+	(5520,NULL,NULL,0,'180',30,4,100,0,0,0,NULL,NULL,3,3470),
+	(5530,NULL,NULL,0,'180',30,4,100,0,0,0,NULL,NULL,3,3470),
+	(5550,399,'1:288 Packs',307,'5',30,4,1330,0,0,0,NULL,NULL,3,3470),
+	(5560,399,'1:288 Packs',358,'5',30,4,1330,0,0,0,NULL,NULL,3,3470),
+	(5570,399,'1:288 Packs',18,'180',30,4,1330,0,0,0,NULL,NULL,3,3470),
+	(5580,399,'1:288 Packs',326,'180',30,4,1330,0,0,0,NULL,NULL,3,3470),
+	(5590,50,'1:1152 Packs',7,'180',30,4,1350,0,0,0,NULL,NULL,3,3470),
+	(6600,NULL,'1:24 Series 1 Packs',0,'4',7100,4,100,0,0,0,NULL,NULL,3,3470),
+	(6610,NULL,'1:360 Packs',0,'5',7110,4,100,0,0,0,NULL,NULL,3,3470),
+	(6620,NULL,'1:6 Packs',0,'6',7140,4,100,0,0,0,NULL,NULL,3,3470),
+	(6700,NULL,NULL,0,'50',30,4,100,0,0,0,NULL,NULL,1,1210),
+	(6710,NULL,NULL,0,'50',30,4,100,0,0,0,NULL,NULL,1,1210),
+	(6720,NULL,NULL,0,'50',2220,4,100,0,0,0,NULL,NULL,1,1210),
+	(6730,500,NULL,374,'50',2220,4,2540,0,0,0,NULL,NULL,1,1210),
+	(6740,1300,NULL,950,'H29',2210,4,100,0,0,0,NULL,NULL,1,1210),
+	(7000,NULL,NULL,0,'89',30,5,910,0,0,0,NULL,NULL,1,1110),
+	(7010,3000,NULL,1740,'89',30,5,920,0,0,0,NULL,NULL,1,1110),
+	(7020,1000,NULL,694,'89',30,5,1130,0,0,0,NULL,NULL,1,1110),
+	(7100,NULL,NULL,0,'81',30,5,100,0,0,0,NULL,NULL,2,2020),
+	(7110,NULL,'1:12 Packs',0,'81',30,5,810,0,0,0,NULL,NULL,2,2020),
+	(7120,100,'1:24 Packs',21,'81',30,5,510,0,0,0,NULL,NULL,2,2020),
+	(7130,100,'1:24 Packs',89,'81',30,5,510,0,0,0,NULL,NULL,2,2020),
+	(7140,NULL,NULL,0,'MI13',3620,5,100,0,0,0,NULL,NULL,2,2020),
+	(7150,NULL,NULL,0,'MI13',3620,5,100,0,0,0,NULL,NULL,2,2020),
+	(7160,100,'1:24 Packs',31,'MI13',3620,5,810,0,0,0,NULL,NULL,2,2020),
+	(7170,100,'1:24 Packs',39,'MI13',3620,5,810,0,0,0,NULL,NULL,2,2020),
+	(7180,25,'1:48 Packs',16,'MI13',3620,5,510,0,0,0,NULL,NULL,2,2020),
+	(7200,NULL,NULL,0,'34',30,5,100,0,0,0,NULL,NULL,3,3380),
+	(7210,57,NULL,43,'34',6300,5,1230,0,0,0,NULL,NULL,3,3380),
+	(7220,34,NULL,15,'34',6300,5,1220,0,0,0,NULL,NULL,3,3380),
+	(7300,NULL,NULL,0,'6',30,5,100,0,0,0,NULL,NULL,2,2070),
+	(7310,NULL,NULL,0,'6',30,5,100,0,0,0,NULL,NULL,2,2070),
+	(7320,NULL,NULL,0,'6',4120,5,100,0,0,0,NULL,NULL,2,2070),
+	(7330,NULL,'1:12 Packs',0,'6',30,5,810,0,0,0,NULL,NULL,2,2070),
+	(7340,NULL,'1:12 Packs',0,'6',4120,5,810,0,0,0,NULL,NULL,2,2070),
+	(7350,NULL,NULL,0,'AS15',4000,5,100,0,0,0,NULL,NULL,2,2070),
+	(7400,NULL,NULL,0,'42',5140,5,100,0,0,0,NULL,NULL,3,3040),
+	(7410,NULL,NULL,0,'42',5130,5,100,0,0,0,NULL,NULL,3,3040),
+	(7420,NULL,NULL,0,'42',5150,5,100,0,0,0,NULL,NULL,3,3040),
+	(7430,99,'1:36 Packs',20,'42',5140,5,1440,0,0,0,NULL,NULL,3,3040),
+	(7440,99,'1:36 Packs',7,'42',5130,5,1440,0,0,0,NULL,NULL,3,3040),
+	(7450,99,'1:36 Packs',66,'42',5150,5,1440,0,0,0,NULL,NULL,3,3040),
+	(7500,NULL,NULL,0,'5',30,5,100,0,0,0,NULL,NULL,3,3050),
+	(7600,NULL,NULL,0,'97',30,5,100,0,0,0,NULL,NULL,3,3090),
+	(7610,NULL,NULL,0,'97',30,5,100,0,0,0,NULL,NULL,3,3090),
+	(7620,NULL,NULL,0,'97B',30,5,340,0,0,0,NULL,NULL,3,3090),
+	(7630,NULL,NULL,0,'97B',30,5,340,0,0,0,NULL,NULL,3,3090),
+	(7650,99,NULL,24,'97G',30,5,380,0,0,0,NULL,NULL,3,3090),
+	(7660,24,'1:24 Packs',14,'97TG',30,5,300,0,0,0,NULL,NULL,3,3090),
+	(7750,NULL,NULL,0,'5',30,5,100,0,0,0,NULL,NULL,3,3330),
+	(7760,61,NULL,16,'5C',30,5,110,0,0,0,NULL,NULL,3,3330),
+	(7770,61,NULL,53,'5C',30,5,110,0,0,0,NULL,NULL,3,3330),
+	(7810,NULL,NULL,0,'109',30,5,100,0,0,0,NULL,NULL,3,3410),
+	(7820,NULL,NULL,0,'30',6680,5,100,0,0,0,NULL,NULL,3,3410),
+	(7840,NULL,NULL,0,'5',30,5,100,0,0,0,NULL,NULL,3,3220),
+	(7850,50,NULL,33,'5',30,5,1300,0,0,0,NULL,NULL,3,3220),
+	(7860,NULL,NULL,0,'13',5700,5,100,0,0,0,NULL,NULL,3,3220),
+	(7900,NULL,NULL,0,'109',6900,5,100,0,0,0,NULL,NULL,3,3440),
+	(7910,NULL,NULL,0,'9F',6910,5,100,0,0,0,NULL,NULL,3,3440),
+	(7920,NULL,NULL,0,'9F',6910,5,2710,0,0,0,NULL,NULL,3,3440),
+	(7930,NULL,NULL,0,'9F',6910,5,2710,0,0,0,NULL,NULL,3,3440),
+	(7940,NULL,NULL,0,'9',6920,5,100,0,0,0,NULL,NULL,3,3440),
+	(8000,NULL,NULL,0,'4',30,5,100,0,0,0,NULL,NULL,3,3450),
+	(8010,NULL,NULL,0,'57',7000,5,330,0,0,1,NULL,NULL,3,3450),
+	(8020,50,NULL,39,'57',7000,5,340,0,0,1,NULL,NULL,3,3450),
+	(8030,NULL,NULL,0,'12NS',7060,5,100,0,0,0,NULL,NULL,3,3450),
+	(8100,NULL,NULL,0,'125',30,5,100,0,0,0,NULL,NULL,3,3460),
+	(8150,NULL,NULL,0,'88',30,5,100,0,0,0,NULL,NULL,1,1020),
+	(8160,NULL,NULL,0,'HW',1220,5,350,0,0,1,NULL,NULL,1,1020),
+	(8170,NULL,NULL,0,'HW',1220,5,350,0,0,1,NULL,NULL,1,1020),
+	(8180,NULL,NULL,0,'T8',1200,5,100,0,0,0,NULL,NULL,1,1020),
+	(8200,10000,NULL,2819,'76',30,5,100,0,0,0,NULL,NULL,1,1070),
+	(8210,5400,NULL,1072,'92',1600,5,100,0,0,0,NULL,NULL,1,1070),
+	(8220,3390,NULL,572,'195',1610,5,100,0,0,0,NULL,NULL,1,1070),
+	(8250,5000,NULL,2681,'76',30,5,1830,0,0,0,NULL,NULL,1,1070),
+	(8260,2700,NULL,1998,'92',1600,5,1830,0,0,0,NULL,NULL,1,1070),
+	(8270,2700,NULL,1388,'92',1600,5,1830,0,0,0,NULL,NULL,1,1070),
+	(8280,1130,NULL,501,'195',1610,5,1830,0,0,0,NULL,NULL,1,1070),
+	(8290,1130,NULL,529,'195',1610,5,1830,0,0,0,NULL,NULL,1,1070),
+	(8300,350,NULL,291,'76',30,5,1850,0,0,0,NULL,NULL,1,1070),
+	(8310,350,NULL,350,'76',30,5,1850,0,0,0,NULL,NULL,1,1070),
+	(8320,250,NULL,223,'92',1600,5,1850,0,0,0,NULL,NULL,1,1070),
+	(8330,50,NULL,32,'195',1610,5,1850,0,0,0,NULL,NULL,1,1070),
+	(8400,NULL,NULL,0,'183',30,5,100,0,0,0,NULL,NULL,2,2210),
+	(8410,200,NULL,124,'183',30,5,130,0,0,0,NULL,NULL,2,2210),
+	(8420,150,NULL,98,'183',30,5,2490,0,0,0,NULL,NULL,2,2210),
+	(8500,NULL,NULL,0,'SCC13',30,5,100,0,0,0,NULL,NULL,2,2220),
+	(8510,NULL,NULL,0,'SCC13',30,5,100,0,0,0,NULL,NULL,2,2220),
+	(8520,NULL,'1:12 Packs',0,'SCC13',30,5,810,0,0,0,NULL,NULL,2,2220),
+	(8530,NULL,'1:12 Packs',0,'SCC13',30,5,810,0,0,0,NULL,NULL,2,2220),
+	(8540,NULL,'1:12 Packs',0,'SCC13',30,5,810,0,0,0,NULL,NULL,2,2220),
+	(8600,NULL,NULL,0,'155',30,5,100,0,0,0,NULL,NULL,2,2000),
+	(8610,NULL,NULL,0,'EW11',3300,5,100,0,0,0,NULL,NULL,2,2000),
+	(8620,NULL,NULL,0,'EW11',3300,5,810,0,0,0,NULL,NULL,2,2000),
+	(8650,NULL,NULL,0,'155',30,5,100,0,0,0,NULL,NULL,2,2030),
+	(8660,NULL,NULL,0,'155',30,5,100,0,0,0,NULL,NULL,2,2030),
+	(8670,NULL,'1:12 Packs',0,'155',30,5,810,0,0,0,NULL,NULL,2,2030),
+	(8700,NULL,NULL,0,'153',30,5,100,0,0,0,NULL,NULL,1,1130),
+	(8710,NULL,NULL,0,'153',30,5,100,0,0,0,NULL,NULL,1,1130),
+	(8720,NULL,NULL,0,'153',2000,5,100,0,0,0,NULL,NULL,1,1130),
+	(8730,NULL,NULL,0,'153',2000,5,100,0,0,0,NULL,NULL,1,1130),
+	(8740,NULL,NULL,0,'153',2010,5,100,0,0,0,NULL,NULL,1,1130),
+	(8750,NULL,NULL,0,'SQ29',1040,5,340,0,0,0,NULL,NULL,1,1130),
+	(8760,NULL,NULL,0,'SQ29',1040,5,390,0,0,0,NULL,NULL,1,1130),
+	(8770,NULL,NULL,0,'SQ29',1040,5,450,0,0,0,NULL,NULL,1,1130),
+	(8780,100,NULL,64,'SQ29',1040,5,380,0,0,0,NULL,NULL,1,1130),
+	(8800,NULL,NULL,0,'59',30,5,100,0,0,0,NULL,NULL,1,1250),
+	(8810,750,NULL,136,'59',30,5,1840,0,0,0,NULL,NULL,1,1250),
+	(8820,NULL,NULL,0,'S23',2400,5,100,0,0,0,NULL,NULL,1,1250),
+	(8850,NULL,NULL,0,'40',30,5,100,0,0,0,NULL,NULL,1,1260),
+	(8900,NULL,NULL,0,'27',30,5,100,0,0,0,NULL,NULL,3,3480),
+	(8910,NULL,'1:1 Pack',0,'27G',30,5,950,0,0,0,NULL,NULL,3,3480),
+	(8920,NULL,'1:1 Pack',0,'27G',30,5,950,0,0,0,NULL,NULL,3,3480),
+	(8930,99,'1:180 Packs',10,'27P',30,5,1040,0,0,0,NULL,NULL,3,3480),
+	(9000,NULL,NULL,0,'160',30,5,100,0,0,0,NULL,NULL,1,1450),
+	(9010,NULL,NULL,0,'163',3080,5,100,0,0,0,NULL,NULL,1,1450),
+	(9020,100,NULL,22,'163',3080,5,350,0,0,0,NULL,NULL,1,1450),
+	(9030,NULL,NULL,0,'297',3090,5,100,0,0,0,NULL,NULL,1,1450),
+	(9040,NULL,NULL,0,'297',3090,5,100,0,0,0,NULL,NULL,1,1450),
+	(9060,100,NULL,37,'297',3090,5,350,0,0,0,NULL,NULL,1,1450),
+	(9070,NULL,NULL,0,'359',3030,5,100,0,0,0,NULL,NULL,1,1450),
+	(9080,NULL,NULL,0,'A24',3000,5,2620,0,0,0,NULL,NULL,1,1450),
+	(9090,2000,NULL,1565,'A24',3000,5,350,0,0,0,NULL,NULL,1,1450),
+	(9100,100,NULL,17,'A24',3000,5,480,0,0,0,NULL,NULL,1,1450),
+	(9110,25,NULL,8,'A24',3000,5,380,0,0,0,NULL,NULL,1,1450),
+	(9120,NULL,NULL,0,'PS29',3180,5,2620,0,0,0,NULL,NULL,1,1450),
+	(9130,1000,NULL,641,'PS29',3180,5,350,0,0,0,NULL,NULL,1,1450),
+	(9140,100,NULL,20,'PS29',3180,5,480,0,0,0,NULL,NULL,1,1450),
+	(9150,50,NULL,32,'PS29',3180,5,380,0,0,0,NULL,NULL,1,1450),
+	(9160,NULL,NULL,0,'F29',3070,5,2620,0,0,0,NULL,NULL,1,1450),
+	(9170,1000,NULL,403,'F29',3070,5,350,0,0,0,NULL,NULL,1,1450),
+	(9180,50,NULL,50,'F29',3070,5,480,0,0,0,NULL,NULL,1,1450),
+	(9190,25,NULL,6,'F29',3070,5,380,0,0,0,NULL,NULL,1,1450),
+	(9200,NULL,NULL,0,'88',30,5,100,0,0,0,NULL,NULL,1,1140),
+	(9210,NULL,NULL,0,'88',30,5,100,0,0,0,NULL,NULL,1,1140),
+	(9220,125,NULL,54,'88',30,5,2250,0,0,0,NULL,NULL,1,1140),
+	(9230,125,NULL,95,'88',30,5,2250,0,0,0,NULL,NULL,1,1140),
+	(9300,NULL,NULL,0,'69',30,5,100,0,0,0,NULL,NULL,1,1290),
+	(9310,1000,NULL,280,'69',30,5,380,0,0,0,NULL,NULL,1,1290),
+	(9400,NULL,NULL,0,'88',30,6,100,0,0,0,NULL,NULL,1,1110),
+	(9410,NULL,NULL,0,'88',1800,6,100,0,0,0,NULL,NULL,1,1110),
+	(9420,100,NULL,56,'88',1800,6,2260,0,0,0,NULL,NULL,1,1110),
+	(9430,NULL,NULL,0,'DM17',1810,6,100,0,0,0,NULL,NULL,1,1110),
+	(9500,NULL,NULL,0,'71',30,6,100,0,0,0,NULL,NULL,2,2020),
+	(9510,400,'1:12 Packs',293,'71',30,6,810,0,0,0,NULL,NULL,2,2020),
+	(9520,100,'1:24 Packs',98,'71',30,6,510,0,0,0,NULL,NULL,2,2020),
+	(9600,NULL,NULL,0,'15',30,6,100,0,0,0,NULL,NULL,3,3000),
+	(9610,46,NULL,46,'15',6300,6,1220,0,0,0,NULL,NULL,3,3000),
+	(9620,15,NULL,4,'15',6300,6,1230,0,0,0,NULL,NULL,3,3000),
+	(9700,NULL,NULL,0,'56',30,6,100,0,0,0,NULL,NULL,2,2070),
+	(9710,NULL,'1:12 Packs',0,'56',30,6,810,0,0,0,NULL,NULL,2,2070),
+	(9720,100,'1:24 Packs',7,'56',30,6,610,0,0,0,NULL,NULL,2,2070),
+	(9730,NULL,'1:24 Packs',0,'DF13',4040,6,660,0,0,0,NULL,NULL,2,2070),
+	(9740,NULL,'1:24 Packs',0,'DF13',4040,6,820,0,0,0,NULL,NULL,2,2070),
+	(9750,NULL,'1:24 Packs',0,'DF13',4040,6,820,0,0,0,NULL,NULL,2,2070),
+	(9760,NULL,'1:48 Packs',0,'DF13',4040,6,560,0,0,0,NULL,NULL,2,2070),
+	(9800,NULL,NULL,0,'18',30,6,100,0,0,0,NULL,NULL,3,3040),
+	(9810,NULL,NULL,0,'18',30,6,100,0,0,0,NULL,NULL,3,3040),
+	(9820,20,NULL,14,'18',30,6,1430,0,0,0,NULL,NULL,3,3040),
+	(9830,NULL,NULL,0,'9',5110,6,100,0,0,1,NULL,NULL,3,3040),
+	(9850,NULL,NULL,0,'68',30,6,100,0,0,0,NULL,NULL,3,3310),
+	(9860,NULL,NULL,0,'68RB',30,6,1550,0,0,0,NULL,NULL,3,3310),
+	(9870,20,NULL,14,'68SC',30,6,1570,0,0,0,NULL,NULL,3,3310),
+	(9900,NULL,NULL,0,'65',30,6,100,0,0,0,NULL,NULL,3,3110),
+	(9910,300,NULL,267,'65',30,6,1820,0,0,0,NULL,NULL,3,3110),
+	(9920,NULL,NULL,0,'9',5110,6,1820,0,0,1,NULL,NULL,3,3110),
+	(9950,NULL,NULL,0,'68',30,6,100,0,0,0,NULL,NULL,3,3120),
+	(9960,NULL,NULL,0,'68',30,6,2290,0,0,0,NULL,NULL,3,3120),
+	(10000,NULL,NULL,0,'38',30,6,100,0,0,0,NULL,NULL,3,3240),
+	(10010,NULL,NULL,0,'38',30,6,380,0,0,0,NULL,NULL,3,3240),
+	(10050,NULL,NULL,0,'43',30,6,100,0,0,0,NULL,NULL,3,3410),
+	(10060,NULL,NULL,0,'68',30,6,100,0,0,0,NULL,NULL,3,3420),
+	(10070,NULL,NULL,0,'68',30,6,2330,0,0,0,NULL,NULL,3,3420),
+	(10080,NULL,NULL,0,'68',30,6,2340,0,0,0,NULL,NULL,3,3420),
+	(10090,NULL,NULL,0,'5',6800,6,1920,0,1,0,NULL,NULL,3,3420),
+	(10100,NULL,NULL,0,'5',6800,6,1930,0,1,0,NULL,NULL,3,3420),
+	(10150,NULL,NULL,0,'37',30,6,100,0,0,0,NULL,NULL,3,3210),
+	(10160,NULL,NULL,0,'37',30,6,100,0,0,0,NULL,NULL,3,3210),
+	(10170,NULL,NULL,0,'37',30,6,100,0,0,0,NULL,NULL,3,3210),
+	(10180,NULL,NULL,0,'37 E',30,6,370,0,0,0,NULL,NULL,3,3210),
+	(10200,NULL,NULL,0,'122',30,6,100,0,0,0,NULL,NULL,3,3350),
+	(10210,50,NULL,7,'122X',30,6,2760,0,0,0,NULL,NULL,3,3350),
+	(10250,NULL,NULL,0,'56',30,6,100,0,0,0,NULL,NULL,3,3360),
+	(10300,NULL,NULL,0,'132',30,6,100,0,0,0,NULL,NULL,3,3430),
+	(10350,NULL,NULL,0,'66',30,6,100,0,0,0,NULL,NULL,3,3450),
+	(10370,45,NULL,35,'66',30,6,1340,0,0,0,NULL,NULL,3,3450),
+	(10400,NULL,NULL,0,'89',30,6,100,0,0,0,NULL,NULL,1,1020),
+	(10450,NULL,NULL,0,'88',30,6,100,0,0,0,NULL,NULL,1,1060),
+	(10460,100,NULL,33,'88',30,6,1830,0,0,0,NULL,NULL,1,1060),
+	(10470,NULL,NULL,0,'55',1510,6,100,0,0,0,NULL,NULL,1,1060),
+	(10500,NULL,NULL,0,'35',30,6,100,0,0,0,NULL,NULL,2,2210),
+	(10550,NULL,NULL,0,'25',30,6,100,0,0,0,NULL,NULL,2,2220),
+	(10560,NULL,NULL,0,'25',30,6,100,0,0,0,NULL,NULL,2,2220),
+	(10570,NULL,NULL,0,'25',30,6,100,0,0,0,NULL,NULL,2,2220),
+	(10590,100,NULL,67,'25',30,6,130,0,0,0,NULL,NULL,2,2220),
+	(10610,25,NULL,3,'25',30,6,580,0,0,0,NULL,NULL,2,2220),
+	(10630,150,NULL,132,'25',30,6,2490,0,0,0,NULL,NULL,2,2220),
+	(10640,NULL,NULL,0,'12',30,6,100,0,0,0,NULL,NULL,2,2000),
+	(10650,NULL,NULL,0,'PP6',30,6,2550,0,0,0,NULL,NULL,2,2000),
+	(10670,NULL,NULL,0,'PIC4',3380,6,100,0,0,0,NULL,NULL,2,2000),
+	(10680,NULL,NULL,0,'SB12',3420,6,100,0,0,0,NULL,NULL,2,2000),
+	(10690,NULL,NULL,0,'12',30,6,100,0,0,0,NULL,NULL,2,2030),
+	(10700,NULL,'1:12 Packs',0,'12',30,6,810,0,0,0,NULL,NULL,2,2030),
+	(10750,NULL,NULL,0,'12',30,6,100,0,0,0,NULL,NULL,2,2240),
+	(10800,NULL,NULL,0,'76',30,6,100,0,0,0,NULL,NULL,2,2090),
+	(10810,250,NULL,75,'76',30,6,2500,0,0,0,NULL,NULL,2,2090),
+	(10900,NULL,NULL,0,'27',4200,6,100,0,0,0,NULL,NULL,2,2110),
+	(10910,NULL,NULL,0,'27',4210,6,100,0,0,0,NULL,NULL,2,2110),
+	(10920,NULL,NULL,0,'27',4220,6,100,0,0,0,NULL,NULL,2,2110),
+	(10930,NULL,NULL,0,'27',4200,6,2150,0,0,0,NULL,NULL,2,2110),
+	(10940,NULL,NULL,0,'27',4210,6,2150,0,0,0,NULL,NULL,2,2110),
+	(10950,NULL,NULL,0,'27',4220,6,2150,0,0,0,NULL,NULL,2,2110),
+	(10960,100,NULL,16,'27',4200,6,2600,0,0,0,NULL,NULL,2,2110),
+	(10970,50,NULL,34,'27',4210,6,2600,0,0,0,NULL,NULL,2,2110),
+	(10980,25,NULL,20,'27',4220,6,2600,0,0,0,NULL,NULL,2,2110),
+	(11000,NULL,NULL,0,'113',30,6,100,0,0,0,NULL,NULL,3,3480),
+	(11010,NULL,'1:1 Pack',0,'113G',30,6,950,0,0,0,NULL,NULL,3,3480),
+	(11020,50,'1:180 Packs',22,'113P',30,6,1040,0,0,0,NULL,NULL,3,3480),
+	(11030,225,NULL,49,'22',5110,6,100,0,0,1,NULL,NULL,3,3480),
+	(11050,NULL,NULL,0,'60',30,6,100,0,0,0,NULL,NULL,1,1250),
+	(11060,NULL,NULL,0,'R60',30,6,100,0,0,0,NULL,NULL,1,1250),
+	(11100,NULL,NULL,0,'88',30,6,100,0,0,0,NULL,NULL,1,1140),
+	(11110,NULL,NULL,0,'88',30,6,100,0,0,0,NULL,NULL,1,1140),
+	(11150,NULL,NULL,0,'231',30,6,100,0,0,0,NULL,NULL,1,1200),
+	(11200,NULL,NULL,0,'59',30,6,100,0,0,0,NULL,NULL,1,1210),
+	(11210,500,NULL,226,'59',2200,6,2590,0,0,0,NULL,NULL,1,1210),
+	(11220,50,NULL,49,'59',2200,6,480,0,0,0,NULL,NULL,1,1210),
+	(11230,NULL,NULL,0,'P8',2230,6,480,0,0,0,NULL,NULL,1,1210),
+	(11240,NULL,NULL,0,'59',30,6,100,0,0,0,NULL,NULL,1,1220),
+	(11250,NULL,NULL,0,'59',30,6,100,0,0,0,NULL,NULL,1,1220),
+	(11260,NULL,NULL,0,'59',30,6,2130,0,0,0,NULL,NULL,1,1220),
+	(11300,NULL,NULL,0,'173',30,6,100,0,0,0,NULL,NULL,1,1280),
+	(11310,100,NULL,75,'173',30,6,1240,0,0,0,NULL,NULL,1,1280),
+	(11320,NULL,NULL,0,'JT4',2510,6,100,0,0,0,NULL,NULL,1,1280),
+	(11340,NULL,NULL,0,'129',30,6,100,0,0,0,NULL,NULL,1,1450),
+	(11350,NULL,NULL,0,'129',30,6,100,0,0,0,NULL,NULL,1,1450),
+	(11360,NULL,NULL,0,'NS29',3120,6,100,0,0,0,NULL,NULL,1,1450),
+	(11370,100,NULL,52,'NS29',3120,6,1510,0,0,0,NULL,NULL,1,1450),
+	(11380,25,NULL,11,'NS29',3120,6,1520,0,0,0,NULL,NULL,1,1450),
+	(11400,NULL,NULL,0,'59',30,6,100,0,0,0,NULL,NULL,1,1290),
+	(11410,50,NULL,2,'59',30,6,2650,0,0,0,NULL,NULL,1,1290),
+	(11450,NULL,NULL,0,'12',30,6,100,0,0,0,NULL,NULL,1,1340),
+	(11460,250,NULL,181,'12',30,6,380,0,0,0,NULL,NULL,1,1340),
+	(11500,NULL,NULL,0,'88',30,6,100,0,0,0,NULL,NULL,1,1410),
+	(11510,100,NULL,1,'88',30,6,480,0,0,0,NULL,NULL,1,1410),
+	(11530,NULL,NULL,0,'273',2800,6,100,0,0,0,NULL,NULL,1,1420),
+	(11540,NULL,NULL,0,'274',30,6,100,0,0,0,NULL,NULL,1,1420),
+	(11560,NULL,NULL,0,'330',2810,6,100,0,0,0,NULL,NULL,1,1420),
+	(12000,NULL,NULL,0,'90',30,7,100,0,0,0,NULL,NULL,1,1110),
+	(12010,500,NULL,482,'90',30,7,380,0,0,0,NULL,NULL,1,1110),
+	(12050,NULL,NULL,0,'19',30,7,100,0,0,0,NULL,NULL,2,2020),
+	(12100,NULL,NULL,0,'98',30,7,100,0,0,0,NULL,NULL,3,3000),
+	(12110,201,NULL,16,'98',6300,7,1230,0,0,0,NULL,NULL,3,3000),
+	(12200,NULL,NULL,0,'WRS-F 109',30,7,100,0,0,0,NULL,NULL,2,2070),
+	(12210,100,NULL,80,'WRS-F 109',30,7,610,0,0,0,NULL,NULL,2,2070),
+	(12250,NULL,NULL,0,'85',30,7,100,0,0,0,NULL,NULL,3,3070),
+	(12260,125,NULL,73,'85',30,7,2580,0,0,0,NULL,NULL,3,3070),
+	(12270,75,NULL,40,'85',30,7,2580,0,0,0,19,'0000911310',3,3070),
+	(12300,NULL,NULL,0,'118',30,7,100,0,0,0,NULL,NULL,3,3110),
+	(12310,100,NULL,67,'118 DP',30,7,2190,0,0,0,NULL,NULL,3,3110),
+	(12350,NULL,NULL,0,'177',30,7,100,0,0,0,NULL,NULL,3,3130),
+	(12360,750,NULL,230,'177',30,7,360,0,0,0,NULL,NULL,3,3130),
+	(12400,NULL,NULL,0,'8',30,7,100,0,0,0,NULL,NULL,3,3140),
+	(12410,NULL,NULL,0,'8',30,7,2240,0,0,0,NULL,NULL,3,3140),
+	(12420,NULL,NULL,0,'24',30,7,100,0,0,0,NULL,NULL,3,3150),
+	(12500,NULL,NULL,0,'90',30,7,100,0,0,0,NULL,NULL,3,3180),
+	(12510,175,NULL,146,'90',30,7,2730,0,0,0,NULL,NULL,3,3180),
+	(12550,NULL,NULL,0,'28',30,7,100,0,0,0,NULL,NULL,3,3240),
+	(12560,NULL,NULL,0,'28',30,7,100,0,0,0,NULL,NULL,3,3240),
+	(12570,NULL,NULL,0,'28',30,7,380,0,0,0,NULL,NULL,3,3240),
+	(12600,NULL,NULL,0,'75',30,7,100,0,0,0,NULL,NULL,3,3280),
+	(12650,NULL,NULL,0,'7',30,7,100,0,0,0,NULL,NULL,3,3300),
+	(12660,50,NULL,37,'7',30,7,1440,0,0,0,NULL,NULL,3,3300),
+	(12700,NULL,NULL,0,'98',30,7,100,0,0,0,NULL,NULL,3,3310),
+	(12710,NULL,NULL,0,'98',30,7,2310,0,0,0,NULL,NULL,3,3310),
+	(12750,NULL,NULL,0,'173',30,7,100,0,0,0,NULL,NULL,3,3320),
+	(12800,NULL,NULL,0,'3',30,7,100,0,0,0,NULL,NULL,3,3160),
+	(12850,NULL,NULL,0,'90',30,7,100,0,0,0,NULL,NULL,1,1060),
+	(12860,25,NULL,25,'90',30,7,1850,0,0,0,NULL,NULL,1,1060),
+	(12900,NULL,NULL,0,'33',30,7,100,0,0,0,NULL,NULL,2,2210),
+	(12910,NULL,NULL,0,'SC-WW2',70,7,100,0,1,0,NULL,NULL,2,2210),
+	(12950,NULL,NULL,0,'191',30,7,100,0,0,0,NULL,NULL,2,2000),
+	(13000,NULL,NULL,0,'89',30,7,100,0,0,0,NULL,NULL,2,2030),
+	(13010,NULL,NULL,0,'89',30,7,810,0,0,0,NULL,NULL,2,2030),
+	(13050,NULL,NULL,0,'96',30,7,100,0,0,0,NULL,NULL,2,2090),
+	(13100,NULL,NULL,0,'TR7',70,7,100,0,0,0,NULL,NULL,2,2100),
+	(13110,NULL,NULL,0,'TR7',70,7,100,0,0,0,NULL,NULL,2,2100),
+	(13150,NULL,NULL,0,'80',4200,7,100,0,0,0,NULL,NULL,2,2110),
+	(13160,NULL,'1:4 Packs',0,'80',4210,7,100,0,0,0,NULL,NULL,2,2110),
+	(13170,NULL,'1:12 Packs',0,'80',4220,7,100,0,0,0,NULL,NULL,2,2110),
+	(13180,1000,'1:11 Packs',202,'80',4230,7,100,0,0,0,NULL,NULL,2,2110),
+	(13200,NULL,NULL,0,'181',30,7,100,0,0,0,NULL,NULL,2,2120),
+	(13210,NULL,NULL,0,'AAR7',4300,7,100,0,1,0,NULL,NULL,2,2120),
+	(13220,NULL,NULL,0,'DD9',4310,7,100,0,1,0,NULL,NULL,2,2120),
+	(13230,NULL,NULL,0,'98',30,7,100,0,0,0,NULL,NULL,2,2180),
+	(13250,NULL,NULL,0,'26',30,7,100,0,0,0,NULL,NULL,2,2230),
+	(13260,299,NULL,17,'26',30,7,360,0,0,0,NULL,NULL,2,2230),
+	(13300,NULL,NULL,0,'52',30,7,100,0,0,0,NULL,NULL,3,3480),
+	(13310,NULL,NULL,0,'52',30,7,100,0,0,0,NULL,NULL,3,3480),
+	(13320,NULL,NULL,0,'52G',30,7,950,0,0,0,NULL,NULL,3,3480),
+	(13330,NULL,NULL,0,'52G',30,7,950,0,0,0,NULL,NULL,3,3480),
+	(13340,NULL,NULL,0,'52G',30,7,950,0,0,0,NULL,NULL,3,3480),
+	(13350,50,NULL,13,'52P',30,7,1040,0,0,0,NULL,NULL,3,3480),
+	(13400,NULL,NULL,0,'182',30,7,100,0,0,0,NULL,NULL,1,1450),
+	(13410,500,NULL,294,'182',30,7,480,0,0,0,NULL,NULL,1,1450),
+	(13420,100,NULL,6,'182',30,7,380,0,0,0,NULL,NULL,1,1450),
+	(13450,NULL,NULL,0,'187',30,7,100,0,0,0,NULL,NULL,1,1280),
+	(13460,NULL,NULL,0,'187',30,7,1240,0,0,0,NULL,NULL,1,1280),
+	(13470,25,NULL,6,'187',30,7,1250,0,0,0,NULL,NULL,1,1280),
+	(13500,NULL,NULL,0,'90',30,7,100,0,0,0,NULL,NULL,1,1300),
+	(13550,NULL,NULL,0,'90',30,7,100,0,0,0,NULL,NULL,1,1330),
+	(13600,NULL,NULL,0,'59',30,7,100,0,0,0,NULL,NULL,1,1360),
+	(13610,500,NULL,238,'59',2700,7,480,0,0,0,NULL,NULL,1,1360),
+	(13620,25,NULL,7,'59',2700,7,380,0,0,0,NULL,NULL,1,1360),
+	(14000,NULL,NULL,0,'68',30,8,100,0,0,0,NULL,NULL,3,3000),
+	(14010,63,NULL,20,'68',6300,8,1220,0,0,0,NULL,NULL,3,3000),
+	(14050,NULL,NULL,0,'84',30,8,100,0,0,0,NULL,NULL,3,3100),
+	(14060,NULL,NULL,0,'84',30,8,100,0,0,0,NULL,NULL,3,3100),
+	(14100,NULL,NULL,0,'171',30,8,100,0,0,0,NULL,NULL,3,3120),
+	(14110,250,NULL,24,'171',30,8,2630,0,0,0,NULL,NULL,3,3120),
+	(14150,NULL,NULL,0,'35',30,8,100,0,0,0,NULL,NULL,3,3150),
+	(14200,NULL,NULL,0,'49',30,8,100,0,0,0,NULL,NULL,3,3190),
+	(14250,NULL,NULL,0,'169',30,8,100,0,0,0,NULL,NULL,3,3200),
+	(14300,NULL,NULL,0,'102',30,8,100,0,0,0,NULL,NULL,3,3270),
+	(14310,201,NULL,89,'102',30,8,1710,0,0,0,NULL,NULL,3,3270),
+	(14350,NULL,NULL,0,'110',30,8,100,0,0,0,NULL,NULL,3,3280),
+	(14360,100,NULL,71,'110 SR',30,8,1340,0,0,0,NULL,NULL,3,3280),
+	(14400,NULL,NULL,0,'145',30,8,100,0,0,0,NULL,NULL,3,3290),
+	(14410,NULL,NULL,0,'145',30,8,100,0,0,0,NULL,NULL,3,3290),
+	(14420,150,NULL,67,'145',30,8,460,0,0,0,NULL,NULL,3,3290),
+	(14450,NULL,NULL,0,'74',30,8,100,0,0,0,NULL,NULL,3,3180),
+	(14460,50,NULL,22,'74',30,8,1440,0,0,0,NULL,NULL,3,3180),
+	(14500,NULL,NULL,0,'21',30,8,100,0,0,0,NULL,NULL,1,1020),
+	(14550,NULL,NULL,0,'104',30,8,100,0,0,0,NULL,NULL,2,2030),
+	(14560,NULL,NULL,0,'104',30,8,810,0,0,0,NULL,NULL,2,2030),
+	(14570,50,NULL,6,'104',30,8,530,0,0,0,NULL,NULL,2,2030),
+	(14600,NULL,NULL,0,'189',30,8,100,0,0,0,NULL,NULL,2,2120),
+	(14610,NULL,NULL,0,'231',4320,8,100,0,0,0,NULL,NULL,2,2120),
+	(14650,NULL,NULL,0,'DM-JH',4600,8,100,0,1,0,NULL,NULL,2,2170),
+	(14660,NULL,NULL,0,'191',30,8,100,0,0,0,NULL,NULL,2,2000),
+	(14680,NULL,NULL,0,'DM-JH',30,8,100,0,0,0,NULL,NULL,2,2200),
+	(14700,NULL,NULL,0,'142',30,8,100,0,0,0,NULL,NULL,3,3480),
+	(14710,NULL,NULL,0,'142',30,8,950,0,0,0,NULL,NULL,3,3480),
+	(14720,NULL,NULL,0,'34',30,8,100,0,0,0,NULL,NULL,1,1450),
+	(14730,100,NULL,30,'34',30,8,1700,0,0,0,NULL,NULL,1,1440),
+	(14740,100,NULL,75,'34',30,8,1700,0,0,0,NULL,NULL,1,1440),
+	(14800,NULL,NULL,0,'42',30,8,100,0,0,0,NULL,NULL,1,1170),
+	(14810,125,NULL,77,'42',30,8,360,0,0,0,NULL,NULL,1,1170),
+	(14820,50,NULL,36,'42',30,8,380,0,0,0,NULL,NULL,1,1170),
+	(14900,NULL,NULL,0,'18',30,8,100,0,0,0,NULL,NULL,1,1230),
+	(14950,NULL,NULL,0,'22',30,8,100,0,0,0,NULL,NULL,1,1240),
+	(15000,NULL,NULL,0,'35',30,8,100,0,0,0,NULL,NULL,1,1280),
+	(15010,NULL,NULL,0,'35',30,8,100,0,0,0,NULL,NULL,1,1280),
+	(16000,NULL,NULL,0,'53',30,9,100,0,0,0,NULL,NULL,2,2070),
+	(16010,250,NULL,118,'53',30,9,810,0,0,0,NULL,NULL,2,2070),
+	(16020,25,NULL,11,'53',30,9,610,0,0,0,NULL,NULL,2,2070),
+	(16030,25,NULL,23,'53',30,9,610,0,0,0,NULL,NULL,2,2070),
+	(16050,NULL,NULL,0,'11',30,9,100,0,0,0,NULL,NULL,3,3020),
+	(16060,25,NULL,21,'11',30,9,1440,0,0,0,NULL,NULL,3,3020),
+	(16100,NULL,NULL,0,'93',30,9,100,0,0,0,NULL,NULL,3,3060),
+	(16110,250,NULL,233,'93',30,9,1600,0,0,0,NULL,NULL,3,3060),
+	(16140,NULL,NULL,0,'53',30,9,100,0,0,0,NULL,NULL,3,3080),
+	(16150,100,NULL,97,'53',30,9,140,0,0,0,NULL,NULL,3,3080),
+	(16200,NULL,NULL,0,'40',30,9,100,0,0,0,NULL,NULL,3,3150),
+	(16250,NULL,NULL,0,'106',5500,9,100,0,0,0,NULL,NULL,3,3170),
+	(16260,199,NULL,194,'106',5500,9,360,0,0,0,NULL,NULL,3,3170),
+	(16270,50,NULL,35,'106',5500,9,1920,0,1,0,NULL,NULL,3,3170),
+	(16300,NULL,NULL,0,'40',30,9,100,0,0,0,NULL,NULL,3,3270),
+	(16310,100,NULL,61,'40',30,9,420,0,0,0,NULL,NULL,3,3270),
+	(16350,NULL,NULL,0,'110',30,9,100,0,0,0,NULL,NULL,3,3280),
+	(16360,300,NULL,242,'EM 110',30,9,370,0,0,0,NULL,NULL,3,3280),
+	(16380,100,NULL,11,'SR 110',30,9,1340,0,0,0,NULL,NULL,3,3280),
+	(16390,NULL,NULL,0,'6 ROW 3',30,9,100,0,0,0,NULL,NULL,3,3300),
+	(16400,100,NULL,11,'6 ROW 3',30,9,1440,0,0,0,NULL,NULL,3,3300),
+	(16440,NULL,NULL,0,'179',30,9,100,0,0,0,NULL,NULL,3,3310),
+	(16450,199,NULL,146,'179',30,9,2180,0,0,0,NULL,NULL,3,3310),
+	(16460,NULL,NULL,0,'ST8B',6000,9,1920,0,1,0,NULL,NULL,3,3310),
+	(16490,NULL,NULL,0,'32',30,9,100,0,0,0,NULL,NULL,3,3250),
+	(16500,299,NULL,99,'32',30,9,2270,0,0,0,NULL,NULL,3,3250),
+	(16540,NULL,NULL,0,'19',30,9,100,0,0,0,NULL,NULL,1,1020),
+	(16550,NULL,NULL,0,'19',30,9,2720,0,0,0,NULL,NULL,1,1020),
+	(16560,100,NULL,78,'19',30,9,2400,0,0,0,NULL,NULL,1,1020),
+	(16600,NULL,NULL,0,'24',30,9,100,0,0,0,NULL,NULL,1,1040),
+	(16610,100,NULL,86,'JP/JH-J',1400,9,1920,0,1,0,NULL,NULL,1,1040),
+	(16620,25,NULL,8,'MC/JH/JP-J',1400,9,1920,0,1,0,NULL,NULL,1,1040),
+	(16650,NULL,NULL,0,'19',30,9,100,0,0,0,NULL,NULL,1,1060),
+	(16660,25,NULL,7,'19',30,9,1850,0,0,0,NULL,NULL,1,1060),
+	(16670,25,NULL,11,'19',30,9,1850,0,0,0,NULL,NULL,1,1060),
+	(16700,NULL,NULL,0,'36',30,9,100,0,0,0,NULL,NULL,2,2210),
+	(16710,NULL,NULL,0,'36',30,9,1700,0,0,0,NULL,NULL,2,2210),
+	(16720,NULL,NULL,0,'36',30,9,1700,0,0,0,NULL,NULL,2,2210),
+	(16730,NULL,NULL,0,'36',30,9,1700,0,0,0,NULL,NULL,2,2210),
+	(16780,500,NULL,278,'36',30,9,1960,0,0,0,NULL,NULL,2,2210),
+	(16800,NULL,NULL,0,'50',30,9,100,0,0,0,NULL,NULL,2,2030),
+	(16810,NULL,NULL,0,'50',30,9,810,0,0,0,NULL,NULL,2,2030),
+	(16820,249,NULL,152,'50',30,9,870,0,0,0,NULL,NULL,2,2030),
+	(16830,99,NULL,22,'50',30,9,530,0,0,0,NULL,NULL,2,2030),
+	(16900,NULL,NULL,0,'JE JH',30,9,100,0,0,0,NULL,NULL,2,2140),
+	(16910,299,NULL,6,'JE JH',30,9,360,0,0,0,NULL,NULL,2,2140),
+	(16920,99,NULL,99,'JE JH',30,9,330,0,0,0,NULL,NULL,2,2140),
+	(17000,NULL,NULL,0,'24',30,9,100,0,0,0,NULL,NULL,2,2170),
+	(17010,99,NULL,91,'24',30,9,620,0,0,0,NULL,NULL,2,2170),
+	(17020,50,NULL,26,'24',30,9,610,0,0,0,NULL,NULL,2,2170),
+	(17030,50,NULL,5,'24',30,9,610,0,0,0,NULL,NULL,2,2170),
+	(17050,NULL,NULL,0,'34',30,9,100,0,0,0,NULL,NULL,3,3480),
+	(17060,NULL,NULL,0,'34',30,9,950,0,0,0,NULL,NULL,3,3480),
+	(17100,NULL,NULL,0,'19',30,9,100,0,0,0,NULL,NULL,1,1100),
+	(17110,250,NULL,250,'19',30,9,380,0,0,0,NULL,NULL,1,1100),
+	(17120,50,NULL,17,'19',30,9,2590,0,0,0,NULL,NULL,1,1100),
+	(17150,1999,NULL,483,'21',30,9,100,0,0,0,NULL,NULL,1,1160),
+	(17180,NULL,NULL,0,'19',30,9,100,0,0,0,NULL,NULL,1,1190),
+	(17190,NULL,NULL,0,'18',30,9,100,0,0,0,NULL,NULL,1,1210),
+	(17210,NULL,NULL,0,'19',30,9,100,0,0,0,NULL,NULL,1,1240),
+	(17220,1500,NULL,647,'127',2300,9,1920,0,1,0,NULL,NULL,1,1240),
+	(17230,1500,NULL,782,'127',2300,9,1920,0,1,0,NULL,NULL,1,1240),
+	(17240,750,NULL,43,'13',30,9,100,0,0,0,NULL,NULL,1,1400),
+	(17250,25,NULL,19,'13',30,9,1850,0,0,0,NULL,NULL,1,1400),
+	(17290,NULL,NULL,0,'21',30,9,100,0,0,0,NULL,NULL,1,1120),
+	(17300,125,NULL,125,'21',30,9,380,0,0,0,NULL,NULL,1,1120),
+	(17330,NULL,NULL,0,'TN-JH',1900,9,1920,0,1,0,NULL,NULL,1,1120),
+	(17350,NULL,NULL,0,'33',30,9,100,0,0,0,NULL,NULL,1,1450),
+	(17360,100,NULL,29,'33',30,9,2230,0,0,0,NULL,NULL,1,1450),
+	(17370,NULL,NULL,0,'JP/JH-S',3060,9,1920,0,1,0,NULL,NULL,1,1450),
+	(17400,NULL,NULL,0,'19',30,9,100,0,0,0,NULL,NULL,1,1230),
+	(17450,NULL,NULL,0,'41',30,9,100,0,0,0,NULL,NULL,1,1280),
+	(17480,NULL,NULL,0,'41',2500,9,100,0,0,0,NULL,NULL,1,1280),
+	(17490,50,NULL,20,'41',2500,9,330,0,0,0,NULL,NULL,1,1280),
+	(17550,NULL,NULL,0,'18',30,9,100,0,0,0,NULL,NULL,1,1290),
+	(17650,NULL,NULL,0,'19',30,9,100,0,0,0,NULL,NULL,1,1380),
+	(18000,NULL,NULL,0,'19',30,10,100,0,0,0,NULL,NULL,2,2010),
+	(18010,NULL,NULL,0,'19',30,10,380,0,0,0,NULL,NULL,2,2010),
+	(18020,NULL,NULL,0,'19',30,10,170,0,0,0,NULL,NULL,2,2010),
+	(18030,NULL,NULL,0,'13',3500,10,100,0,0,0,NULL,NULL,2,2010),
+	(18050,NULL,NULL,0,'93',30,10,100,0,0,0,NULL,NULL,1,1110),
+	(18060,100,NULL,93,'93',30,10,350,0,0,0,NULL,NULL,1,1110),
+	(18070,10,NULL,4,'93',30,10,2590,0,0,0,NULL,NULL,1,1110),
+	(18100,NULL,NULL,0,'6',30,10,100,0,0,0,NULL,NULL,2,2020),
+	(18120,300,NULL,19,'6',30,10,810,0,0,0,NULL,NULL,2,2020),
+	(18140,150,NULL,137,'6',30,10,2750,0,0,0,NULL,NULL,2,2020),
+	(18160,50,NULL,37,'6',30,10,610,0,0,0,NULL,NULL,2,2020),
+	(18200,NULL,NULL,0,'25',30,10,100,0,0,0,NULL,NULL,3,3000),
+	(18210,78,NULL,49,'25',6300,10,1220,0,0,0,NULL,NULL,3,3000),
+	(18220,25,NULL,18,'25',6300,10,1230,0,0,0,NULL,NULL,3,3000),
+	(18300,NULL,NULL,0,'99',30,10,100,0,0,0,NULL,NULL,2,2070),
+	(18310,NULL,NULL,0,'99',30,10,100,0,0,0,NULL,NULL,2,2070),
+	(18320,250,NULL,120,'99',30,10,810,0,0,0,NULL,NULL,2,2070),
+	(18330,25,NULL,24,'99',30,10,610,0,0,0,NULL,NULL,2,2070),
+	(18360,1,NULL,1,'99',30,10,2050,0,0,0,NULL,NULL,2,2070),
+	(18450,NULL,NULL,0,'5',30,10,100,0,0,0,NULL,NULL,3,3020),
+	(18460,100,NULL,24,'5',30,10,1560,0,0,0,NULL,NULL,3,3020),
+	(18510,NULL,NULL,0,'2',30,10,100,0,0,0,NULL,NULL,3,3030),
+	(18520,100,NULL,73,'2',30,10,1500,0,0,0,NULL,NULL,3,3030),
+	(18600,NULL,NULL,0,'46',30,10,100,0,0,0,NULL,NULL,3,3060),
+	(18620,250,NULL,133,'46',30,10,1600,0,0,0,NULL,NULL,3,3060),
+	(18630,100,NULL,62,'46',30,10,1610,0,0,0,NULL,NULL,3,3060),
+	(18650,NULL,NULL,0,'105',30,10,100,0,0,0,NULL,NULL,3,3110),
+	(18660,NULL,NULL,0,'105',30,10,100,0,0,0,NULL,NULL,3,3110),
+	(18670,NULL,NULL,0,'105',30,10,100,0,0,0,NULL,NULL,3,3110),
+	(18680,100,NULL,97,'105',30,10,1740,0,0,0,NULL,NULL,3,3110),
+	(18690,10,NULL,8,'105',30,10,1760,0,0,0,NULL,NULL,3,3110),
+	(18700,50,NULL,29,'105',30,10,1730,0,0,0,NULL,NULL,3,3110),
+	(18710,25,NULL,25,'105',30,10,1720,0,0,0,NULL,NULL,3,3110),
+	(18740,NULL,NULL,0,'RFT-JR/CW/JH',5900,10,1920,0,1,0,NULL,NULL,3,3240),
+	(18750,150,NULL,73,'RFT-JR/CW/JH',5900,10,1920,0,1,0,NULL,NULL,3,3240),
+	(18800,NULL,NULL,0,'60',30,10,100,0,0,0,NULL,NULL,3,3260),
+	(18810,50,NULL,3,'60',30,10,460,0,0,0,NULL,NULL,3,3260),
+	(18850,NULL,NULL,0,'52',30,10,100,0,0,0,NULL,NULL,3,3270),
+	(18860,100,NULL,27,'52',30,10,420,0,0,0,NULL,NULL,3,3270),
+	(18870,NULL,NULL,0,'74',30,10,100,0,0,0,NULL,NULL,3,3300),
+	(18880,125,NULL,88,'74',30,10,1440,0,0,0,NULL,NULL,3,3300),
+	(18900,NULL,NULL,0,'163',30,10,100,0,0,0,NULL,NULL,3,3310),
+	(18910,175,NULL,82,'163',30,10,2180,0,0,0,NULL,NULL,3,3310),
+	(18940,NULL,NULL,0,'63',30,10,100,0,0,0,NULL,NULL,1,1040),
+	(18950,100,NULL,100,'63',30,10,380,0,0,0,NULL,NULL,1,1040),
+	(18960,100,NULL,38,'JH/MC-J',1400,10,1920,0,1,0,NULL,NULL,1,1040),
+	(19000,NULL,NULL,0,'62',30,10,100,0,0,0,NULL,NULL,1,1060),
+	(19010,NULL,NULL,0,'62',30,10,100,0,0,0,NULL,NULL,1,1060),
+	(19020,25,NULL,5,'62',30,10,1850,0,0,0,NULL,NULL,1,1060),
+	(19040,NULL,NULL,0,'WC18',1520,10,1920,0,1,0,NULL,NULL,1,1060),
+	(19050,NULL,NULL,0,'59',30,10,100,0,0,0,NULL,NULL,2,2030),
+	(19060,NULL,NULL,0,'59',30,10,810,0,0,0,NULL,NULL,2,2030),
+	(19070,220,NULL,59,'59',30,10,2750,0,0,0,NULL,NULL,2,2030),
+	(19100,NULL,NULL,0,'59',30,10,100,0,0,0,NULL,NULL,2,2000),
+	(19110,NULL,NULL,0,'59',30,10,1750,0,0,0,NULL,NULL,2,2000),
+	(19120,500,NULL,152,'59',30,10,330,0,0,0,NULL,NULL,2,2000),
+	(19130,99,NULL,82,'59',30,10,380,0,0,0,NULL,NULL,2,2000),
+	(19140,NULL,NULL,0,'59',30,10,100,0,0,0,NULL,NULL,2,2080),
+	(19150,NULL,NULL,0,'84',30,10,100,0,0,0,NULL,NULL,2,2040),
+	(19170,225,NULL,18,'84',30,10,450,0,0,0,NULL,NULL,2,2040),
+	(19180,25,NULL,25,'84',30,10,380,0,0,0,NULL,NULL,2,2040),
+	(19200,NULL,NULL,0,'JE JH',30,10,100,0,1,0,NULL,NULL,2,2140),
+	(19210,99,NULL,6,'JE JH',30,10,360,0,1,0,NULL,NULL,2,2140),
+	(19220,25,NULL,9,'JE JH',30,10,330,0,1,0,NULL,NULL,2,2140),
+	(19250,NULL,NULL,0,'63',30,10,100,0,0,0,NULL,NULL,2,2170),
+	(19260,149,NULL,43,'63',30,10,810,0,0,0,NULL,NULL,2,2170),
+	(19270,149,NULL,84,'63',30,10,810,0,0,0,NULL,NULL,2,2170),
+	(19280,99,NULL,77,'63',30,10,610,0,0,0,NULL,NULL,2,2170),
+	(19300,NULL,NULL,0,'105',30,10,100,0,0,0,NULL,NULL,2,2190),
+	(19310,NULL,NULL,0,'105',30,10,170,0,0,0,NULL,NULL,2,2190),
+	(19320,NULL,NULL,0,'105',30,10,170,0,0,0,NULL,NULL,2,2190),
+	(19400,NULL,NULL,0,'42',30,10,100,0,0,0,NULL,NULL,1,1190),
+	(19410,100,NULL,14,'42',30,10,380,0,0,0,NULL,NULL,1,1190),
+	(19420,NULL,NULL,0,'42',30,10,2530,0,0,0,NULL,NULL,1,1190),
+	(19430,100,NULL,18,'42',30,10,2100,0,0,0,NULL,NULL,1,1190),
+	(19450,NULL,NULL,0,'55',30,10,100,0,0,0,NULL,NULL,3,3480),
+	(19460,NULL,NULL,0,'55',30,10,950,0,0,0,NULL,NULL,3,3480),
+	(19470,100,NULL,39,'55',30,10,1040,0,0,0,NULL,NULL,3,3480),
+	(19500,NULL,NULL,0,'58',30,10,100,0,0,0,NULL,NULL,1,1370),
+	(19510,NULL,NULL,0,'58',30,10,1770,0,0,0,NULL,NULL,1,1370),
+	(19550,2999,NULL,1860,'137',30,10,100,0,0,0,NULL,NULL,1,1160),
+	(19560,299,NULL,7,'137',30,10,380,0,0,0,NULL,NULL,1,1160),
+	(19570,299,NULL,78,'137',30,10,380,0,0,0,NULL,NULL,1,1160),
+	(19580,299,NULL,222,'137',30,10,380,0,0,0,NULL,NULL,1,1160),
+	(19590,50,NULL,27,'FE38',2100,10,1920,0,1,0,NULL,NULL,1,1160),
+	(19650,NULL,NULL,0,'60',30,10,100,0,0,0,NULL,NULL,1,1270),
+	(19750,NULL,NULL,0,'204',30,10,100,0,0,0,NULL,NULL,1,1450),
+	(19760,25,NULL,13,'204',30,10,2230,0,0,0,NULL,NULL,1,1450),
+	(19800,NULL,NULL,0,'131',30,10,100,0,0,0,NULL,NULL,1,1280),
+	(19810,NULL,NULL,0,'131',30,10,480,0,0,0,NULL,NULL,1,1280),
+	(19820,100,NULL,15,'131',30,10,380,0,0,0,NULL,NULL,1,1280),
+	(19830,NULL,NULL,0,'SN17',2520,10,100,0,0,0,NULL,NULL,1,1280),
+	(19900,750,NULL,98,'79',30,10,100,0,0,0,NULL,NULL,1,1400),
+	(19910,25,NULL,20,'79',30,10,380,0,0,0,NULL,NULL,1,1400),
+	(19920,1,NULL,1,'79',30,10,1850,0,0,0,NULL,NULL,1,1400),
+	(19950,NULL,NULL,0,'21',30,10,100,0,0,0,NULL,NULL,1,1420),
+	(19990,NULL,NULL,0,'96',30,11,100,0,0,0,NULL,NULL,2,2010),
+	(20000,NULL,NULL,0,'96',30,11,380,0,0,0,NULL,NULL,2,2010),
+	(20010,NULL,NULL,0,'96',30,11,170,0,0,0,NULL,NULL,2,2010),
+	(20020,1,NULL,1,'96',30,11,2040,0,0,0,NULL,NULL,2,2010),
+	(20030,NULL,NULL,0,'5',3500,11,100,0,0,0,NULL,NULL,2,2010),
+	(20050,NULL,NULL,0,'29',30,11,100,0,0,0,NULL,NULL,1,1110),
+	(20060,100,NULL,24,'29',30,11,450,0,0,0,NULL,NULL,1,1110),
+	(20070,25,NULL,9,'29',30,11,390,0,0,0,NULL,NULL,1,1110),
+	(20080,5,NULL,5,'29',30,11,330,0,0,0,NULL,NULL,1,1110),
+	(20100,NULL,NULL,0,'56',30,11,100,0,0,0,NULL,NULL,3,3010),
+	(20110,52,NULL,2,'56',30,11,1220,0,0,0,NULL,NULL,3,3010),
+	(20120,56,NULL,39,'56',30,11,1230,0,0,0,NULL,NULL,3,3010),
+	(20150,100,NULL,28,'FEF-JH',4050,11,100,0,1,0,NULL,NULL,2,2070),
+	(20170,50,NULL,44,'FEF-JH',4050,11,810,0,1,0,NULL,NULL,2,2070),
+	(20190,10,NULL,6,'FEF-JH',4050,11,2750,0,1,0,NULL,NULL,2,2070),
+	(20250,NULL,NULL,0,'87',30,11,100,0,0,0,NULL,NULL,3,3060),
+	(20260,100,NULL,64,'87',30,11,1620,0,0,0,NULL,NULL,3,3060),
+	(20270,75,NULL,9,'87',30,11,1600,0,0,0,NULL,NULL,3,3060),
+	(20280,50,NULL,25,'87',30,11,1650,0,0,0,NULL,NULL,3,3060),
+	(20290,25,NULL,8,'87',30,11,1610,0,0,0,NULL,NULL,3,3060),
+	(20300,10,NULL,7,'87',30,11,1660,0,0,0,NULL,NULL,3,3060),
+	(20330,75,NULL,57,'TT-HR',5400,11,100,0,1,0,NULL,NULL,3,3060),
+	(20360,25,NULL,10,'TT-HR',5400,11,1630,0,1,0,NULL,NULL,3,3060),
+	(20400,NULL,NULL,0,'168',30,11,100,0,0,0,NULL,NULL,3,3310),
+	(20410,NULL,NULL,0,'168',30,11,340,0,0,0,NULL,NULL,3,3310),
+	(20420,NULL,NULL,0,'168',30,11,390,0,0,0,NULL,NULL,3,3310),
+	(20500,NULL,NULL,0,'28',30,11,100,0,0,0,NULL,NULL,1,1020),
+	(20510,100,NULL,14,'28',30,11,2400,0,0,0,NULL,NULL,1,1020),
+	(20520,25,NULL,19,'28',30,11,2410,0,0,0,NULL,NULL,1,1020),
+	(20600,NULL,NULL,0,'81',30,11,100,0,1,0,NULL,NULL,1,1040),
+	(20610,100,NULL,58,'81',30,11,380,0,1,0,NULL,NULL,1,1040),
+	(20630,100,NULL,85,'AF2-HG',1400,11,1920,0,1,0,NULL,NULL,1,1040),
+	(20640,10,NULL,2,'AF2P-HG',1400,11,1940,0,1,0,NULL,NULL,1,1040),
+	(20700,NULL,NULL,0,'30',30,11,100,0,0,0,NULL,NULL,1,1380),
+	(20790,NULL,NULL,0,'104',30,11,100,0,0,0,NULL,NULL,2,2000),
+	(20800,500,NULL,439,'104',30,11,330,0,0,0,NULL,NULL,2,2000),
+	(20830,1,NULL,1,'104',30,11,2040,0,0,0,NULL,NULL,2,2000),
+	(20900,NULL,NULL,0,'104',30,11,100,0,0,0,NULL,NULL,2,2080),
+	(20950,NULL,NULL,0,'139',30,11,100,0,0,0,NULL,NULL,2,2030),
+	(20960,NULL,NULL,0,'139',30,11,810,0,0,0,NULL,NULL,2,2030),
+	(20970,500,NULL,481,'139',30,11,530,0,0,0,NULL,NULL,2,2030),
+	(20990,110,NULL,8,'139',30,11,2750,0,0,0,NULL,NULL,2,2030),
+	(30000,99,NULL,7,'139',30,11,610,0,0,0,NULL,NULL,2,2030),
+	(30100,NULL,NULL,0,'44',30,11,100,0,0,0,NULL,NULL,2,2150),
+	(30120,300,NULL,142,'44',30,11,1670,0,0,0,NULL,NULL,2,2150),
+	(30140,100,NULL,8,'44',30,11,1540,0,0,0,NULL,NULL,2,2150),
+	(30160,25,NULL,24,'44',30,11,1640,0,0,0,NULL,NULL,2,2150),
+	(30200,NULL,NULL,0,'27',30,11,100,0,0,0,NULL,NULL,2,2170),
+	(30210,27,NULL,1,'27',30,11,610,0,0,0,NULL,NULL,2,2170),
+	(30220,25,NULL,19,'27',30,11,810,0,0,0,NULL,NULL,2,2170),
+	(30300,NULL,NULL,0,'8',30,11,100,0,0,0,NULL,NULL,2,2250),
+	(30310,NULL,NULL,0,'8',30,11,480,0,0,0,NULL,NULL,2,2250),
+	(30400,NULL,NULL,0,'111',30,11,100,0,0,0,NULL,NULL,3,3480),
+	(30410,NULL,NULL,0,'111',30,11,950,0,0,0,NULL,NULL,3,3480),
+	(30420,100,NULL,66,'111',30,11,1040,0,0,0,NULL,NULL,3,3480),
+	(30500,NULL,NULL,0,'64',30,11,100,0,0,0,NULL,NULL,1,1450),
+	(30510,100,NULL,55,'64',30,11,2230,0,0,0,NULL,NULL,1,1450),
+	(30520,25,NULL,11,'64',30,11,2230,0,0,0,NULL,NULL,1,1450),
+	(30540,NULL,NULL,0,'30',30,11,100,0,0,0,NULL,NULL,1,1080),
+	(30550,NULL,NULL,0,'MA-JH',3110,11,1920,0,1,0,NULL,NULL,1,1450),
+	(30600,NULL,NULL,0,'30',30,11,100,0,0,0,NULL,NULL,1,1310),
+	(30610,150,NULL,150,'30',30,11,380,0,0,0,NULL,NULL,1,1310),
+	(30620,25,NULL,17,'30',30,11,1850,0,0,0,NULL,NULL,1,1310),
+	(30640,NULL,NULL,0,'34',30,11,100,0,0,0,NULL,NULL,1,1390),
+	(30650,100,NULL,35,'34',30,11,380,0,0,0,NULL,NULL,1,1390),
+	(30660,100,NULL,52,'34',30,11,380,0,0,0,NULL,NULL,1,1390),
+	(30670,10,NULL,9,'34',30,11,2590,0,0,0,NULL,NULL,1,1390),
+	(31000,NULL,NULL,0,'133',30,12,100,0,0,0,NULL,NULL,2,2010),
+	(31010,NULL,NULL,0,'133',30,12,380,0,0,0,NULL,NULL,2,2010),
+	(31020,5,NULL,1,'133',30,12,340,0,0,1,NULL,NULL,2,2010),
+	(31030,NULL,NULL,0,'30',3500,12,100,0,0,0,NULL,NULL,2,2010),
+	(31100,NULL,NULL,0,'37',30,12,490,0,0,0,NULL,NULL,1,1320),
+	(31110,NULL,NULL,0,'37',30,12,440,0,0,0,NULL,NULL,1,1320),
+	(31130,100,NULL,79,'37',30,12,450,0,0,0,NULL,NULL,1,1320),
+	(31140,50,NULL,18,'37',30,12,340,0,0,0,NULL,NULL,1,1320),
+	(31150,25,NULL,18,'37',30,12,390,0,0,0,NULL,NULL,1,1320),
+	(31160,5,NULL,3,'37',30,12,380,0,0,0,NULL,NULL,1,1320),
+	(31170,50,NULL,22,'PFHW',2600,12,1920,0,1,0,NULL,NULL,1,1320),
+	(31180,25,NULL,5,'CC4-12',2600,12,1920,0,1,0,NULL,NULL,1,1320),
+	(31240,NULL,NULL,0,'37',30,12,100,0,0,0,NULL,NULL,1,1040),
+	(31250,100,NULL,97,'37',30,12,350,0,0,0,NULL,NULL,1,1040),
+	(31260,50,NULL,38,'37',30,12,2620,0,0,0,NULL,NULL,1,1040),
+	(31270,25,NULL,18,'37',30,12,380,0,0,0,NULL,NULL,1,1040),
+	(31280,10,NULL,7,'37',30,12,1850,0,0,0,NULL,NULL,1,1040),
+	(31290,1,NULL,1,'37',30,12,1810,0,0,0,NULL,NULL,1,1040),
+	(31300,100,NULL,46,'37J',40,12,1920,0,1,0,NULL,NULL,1,1040),
+	(31400,NULL,NULL,0,'62',30,12,100,0,0,0,NULL,NULL,2,2000),
+	(31410,NULL,NULL,0,'HCR-JH',3310,12,1920,0,1,0,NULL,NULL,2,2000),
+	(31500,NULL,NULL,0,'62',30,12,100,0,0,0,NULL,NULL,2,2080),
+	(31550,NULL,NULL,0,'199',30,12,100,0,0,0,NULL,NULL,2,2250),
+	(31560,NULL,NULL,0,'199',30,12,480,0,0,0,NULL,NULL,2,2250),
+	(31580,10,NULL,3,'199',30,12,380,0,0,0,NULL,NULL,2,2250),
+	(31590,1,NULL,1,'199',30,12,2050,0,0,0,NULL,NULL,2,2250),
+	(31600,1,NULL,1,'199',30,12,2030,0,0,0,NULL,NULL,2,2250),
+	(31700,750,NULL,532,'199',30,12,100,0,0,0,NULL,NULL,1,1400),
+	(31710,750,NULL,559,'199',30,12,100,0,0,0,NULL,NULL,1,1400),
+	(31720,125,NULL,105,'199',30,12,340,0,0,0,NULL,NULL,1,1400),
+	(31730,50,NULL,6,'199',30,12,450,0,0,0,NULL,NULL,1,1400),
+	(31740,25,NULL,20,'199',30,12,480,0,0,0,NULL,NULL,1,1400),
+	(31800,NULL,NULL,0,'30',30,12,100,0,0,0,NULL,NULL,1,1150),
+	(32000,NULL,NULL,0,'30',30,12,100,0,0,0,NULL,NULL,1,1210),
+	(32090,NULL,NULL,0,'34',30,12,100,0,0,0,NULL,NULL,1,1350),
+	(32100,100,NULL,38,'34',30,12,480,0,0,0,NULL,NULL,1,1350),
+	(32110,50,NULL,23,'34',30,12,380,0,0,0,NULL,NULL,1,1350),
+	(32120,25,NULL,5,'34',30,12,1850,0,0,0,NULL,NULL,1,1350),
+	(32150,NULL,NULL,0,'34',30,12,100,0,0,0,NULL,NULL,1,1050),
+	(32200,NULL,NULL,0,'34',30,12,100,0,0,0,NULL,NULL,1,1380),
+	(32210,199,NULL,17,'34',30,12,380,0,0,0,NULL,NULL,1,1380),
+	(32220,75,NULL,75,'34',30,12,1850,0,0,0,NULL,NULL,1,1380),
+	(32250,NULL,NULL,0,'30',30,12,100,0,0,0,NULL,NULL,1,1360),
+	(33000,NULL,NULL,0,'66',30,13,100,0,0,0,NULL,NULL,3,3050),
+	(33100,100,NULL,99,'DR-HR',2610,13,360,0,1,0,NULL,NULL,1,1320),
+	(33110,50,NULL,17,'DR-HR',2610,13,380,0,1,0,NULL,NULL,1,1320),
+	(33120,15,NULL,15,'DR-HR',2610,13,340,0,1,0,NULL,NULL,1,1320),
+	(33140,NULL,NULL,0,'33',30,13,100,0,0,0,NULL,NULL,1,1040),
+	(33150,100,NULL,72,'33',30,13,380,0,0,0,NULL,NULL,1,1040),
+	(33160,10,NULL,1,'33',30,13,2590,0,0,0,NULL,NULL,1,1040),
+	(33180,100,NULL,51,'AFD-MH',1400,13,1920,0,1,0,NULL,NULL,1,1040),
+	(33190,100,NULL,5,'AFD-MH',1400,13,1920,0,1,0,NULL,NULL,1,1040),
+	(33200,25,NULL,1,'AFD-MH',1400,13,1940,0,1,0,NULL,NULL,1,1040),
+	(33210,25,NULL,14,'AFD-MH',1400,13,1940,0,1,0,NULL,NULL,1,1040),
+	(33220,25,NULL,18,'AFD-MH',1400,13,1940,0,1,0,NULL,NULL,1,1040),
+	(33300,NULL,NULL,0,'111',30,13,100,0,0,0,NULL,NULL,2,2000),
+	(33310,500,NULL,476,'111',30,13,380,0,0,0,NULL,NULL,2,2000),
+	(33320,99,NULL,34,'111',30,13,330,0,0,0,NULL,NULL,2,2000),
+	(33400,36,NULL,14,'TTRC-55',4800,13,100,0,1,0,NULL,NULL,2,2260),
+	(33410,27,NULL,4,'TTRC-55',4800,13,840,0,1,0,NULL,NULL,2,2260),
+	(33420,18,NULL,5,'TTRC-55',4800,13,370,0,1,0,NULL,NULL,2,2260),
+	(33430,9,NULL,2,'TTRC-55',4800,13,380,0,1,0,NULL,NULL,2,2260),
+	(33440,3,NULL,2,'TTRC-55',4800,13,470,0,1,0,NULL,NULL,2,2260),
+	(33500,NULL,NULL,0,'121',30,13,100,0,0,0,NULL,NULL,2,2270),
+	(33510,NULL,NULL,0,'121',30,13,490,0,0,0,NULL,NULL,2,2270),
+	(33520,NULL,NULL,0,'121',30,13,450,0,0,0,NULL,NULL,2,2270),
+	(33530,NULL,NULL,0,'121',30,13,330,0,0,0,NULL,NULL,2,2270),
+	(33540,1,NULL,1,'121',30,13,2050,0,0,0,NULL,NULL,2,2270),
+	(33600,NULL,NULL,0,'53',30,13,100,0,0,0,NULL,NULL,3,3480),
+	(33610,NULL,NULL,0,'53',30,13,950,0,0,0,NULL,NULL,3,3480),
+	(33620,100,NULL,49,'53',30,13,1040,0,0,0,NULL,NULL,3,3480),
+	(33630,1,NULL,1,'53',30,13,2040,0,0,0,NULL,NULL,3,3480),
+	(33640,1,NULL,1,'53',30,13,2050,0,0,0,NULL,NULL,3,3480),
+	(33700,NULL,NULL,0,'65',30,13,100,0,0,0,NULL,NULL,1,1450),
+	(33750,NULL,NULL,0,'65',30,13,100,0,0,0,NULL,NULL,1,1330),
+	(33760,NULL,NULL,0,'65',30,13,380,0,0,0,NULL,NULL,1,1330),
+	(34000,NULL,NULL,0,'129',30,14,100,0,0,0,NULL,NULL,3,3050),
+	(34010,NULL,NULL,0,'129',30,14,100,0,0,0,NULL,NULL,3,3050),
+	(34100,150,NULL,124,'CP-HR',1700,14,100,0,1,0,NULL,NULL,1,1090),
+	(34110,150,NULL,100,'CP-FH',1700,14,100,0,1,0,NULL,NULL,1,1090),
+	(34120,250,NULL,231,'DA-JH',1710,14,100,0,1,0,NULL,NULL,1,1090),
+	(34130,100,NULL,14,'DA-JH',1710,14,450,0,1,0,NULL,NULL,1,1090),
+	(34140,50,NULL,36,'DA-JH',1710,14,340,0,1,0,NULL,NULL,1,1090),
+	(34150,25,NULL,21,'DA-JH',1710,14,360,0,1,0,NULL,NULL,1,1090),
+	(34160,10,NULL,6,'DA-JH',1710,14,480,0,1,0,NULL,NULL,1,1090),
+	(34180,1,NULL,1,'DA-JH',1710,14,380,0,1,0,NULL,NULL,1,1090),
+	(34200,6,NULL,5,'BL-JU',1410,14,1940,0,1,0,20,'0005843820',1,1040),
+	(34210,50,NULL,41,'DA-JH',1440,14,1940,0,1,0,NULL,NULL,1,1040),
+	(34250,NULL,NULL,0,'WMT-WHR',1530,14,1920,0,1,0,NULL,NULL,1,1060),
+	(34260,NULL,NULL,0,'66',30,14,100,0,0,0,NULL,NULL,3,3480),
+	(34270,NULL,NULL,0,'66',30,14,950,0,0,0,NULL,NULL,3,3480),
+	(34280,25,NULL,23,'66',30,14,1040,0,0,0,NULL,NULL,3,3480),
+	(34290,10,NULL,1,'OO-HW',7290,14,1940,0,1,0,NULL,NULL,3,3480),
+	(34300,NULL,NULL,0,'10',30,14,100,0,0,0,NULL,NULL,1,1450),
+	(34310,NULL,NULL,0,'10',30,14,2200,0,0,0,NULL,NULL,1,1450),
+	(34320,NULL,NULL,0,'10',30,14,140,0,0,0,NULL,NULL,1,1450),
+	(34330,NULL,NULL,0,'10',30,14,2170,0,0,0,NULL,NULL,1,1450),
+	(34340,1,NULL,1,'10',30,14,2050,0,0,0,NULL,NULL,1,1450),
+	(34350,NULL,NULL,0,'GJ-JU',40,14,1920,0,1,0,NULL,NULL,1,1450),
+	(34360,NULL,NULL,0,'GJ-JU',60,14,1940,0,1,0,NULL,NULL,1,1450),
+	(35000,NULL,NULL,0,'119',30,16,100,0,0,0,NULL,NULL,5,5000),
+	(35100,NULL,NULL,0,'100',30,16,100,0,0,0,NULL,NULL,5,5010),
+	(35120,100,NULL,8,'100',30,16,1850,0,0,0,NULL,NULL,5,5010),
+	(35190,99,NULL,74,'13',30,16,480,0,0,0,NULL,NULL,5,5050),
+	(35200,149,NULL,149,'13',8100,16,1920,0,1,0,NULL,NULL,5,5050),
+	(35250,NULL,NULL,0,'117',30,16,100,0,0,0,NULL,NULL,5,5300),
+	(35260,24,NULL,4,'117',30,16,380,0,0,0,NULL,NULL,5,5300),
+	(35270,1,NULL,1,'117',30,16,1810,0,0,0,NULL,NULL,5,5300),
+	(35350,400,NULL,288,'GJ-HO',50,16,100,0,1,0,NULL,NULL,1,1450),
+	(35360,150,NULL,123,'GJ-HO',50,16,380,0,1,0,NULL,NULL,1,1450),
+	(35400,199,NULL,60,'F4HOBA',1430,16,100,0,1,0,NULL,NULL,1,1040),
+	(35420,125,NULL,35,'F4HOBA',1430,16,100,0,1,0,NULL,NULL,1,1040),
+	(35430,50,NULL,25,'F4HOBA',1430,16,480,0,1,0,NULL,NULL,1,1040),
+	(35440,35,NULL,2,'F4HOBA',1430,16,380,0,1,0,NULL,NULL,1,1040),
+	(35500,99,NULL,75,'FFCHAMIA',1420,16,480,0,1,0,NULL,NULL,1,1040),
+	(35510,65,NULL,39,'FFCHAMIA',1420,16,380,0,1,0,NULL,NULL,1,1040),
+	(35550,10,NULL,9,'TQ-CHAR',1450,16,100,0,1,0,NULL,NULL,1,1040),
+	(36000,NULL,NULL,0,'82',30,17,100,0,0,0,NULL,NULL,5,5010),
+	(36010,100,NULL,38,'82',130,17,380,0,0,0,NULL,NULL,5,5010),
+	(36020,25,NULL,19,'82',130,17,420,0,0,0,NULL,NULL,5,5010),
+	(36100,NULL,NULL,0,'171',30,17,100,0,0,0,NULL,NULL,5,5080),
+	(36110,100,NULL,18,'171',8430,17,100,0,0,0,NULL,NULL,5,5080),
+	(36120,NULL,NULL,0,'171',8400,17,370,0,0,0,NULL,NULL,5,5080),
+	(36130,49,NULL,41,'171',8400,17,470,0,0,0,NULL,NULL,5,5080),
+	(36200,99,NULL,61,'66',8710,17,100,0,0,0,NULL,NULL,5,5120),
+	(36210,99,NULL,30,'66',120,17,100,0,0,1,NULL,NULL,5,5120),
+	(36220,5,NULL,5,'66',8700,17,100,0,0,0,NULL,NULL,5,5120),
+	(36290,299,NULL,110,'94',30,17,100,0,0,0,NULL,NULL,5,5170),
+	(36300,25,NULL,2,'94',30,17,420,0,0,0,NULL,NULL,5,5170),
+	(36310,1,NULL,1,'94',30,17,330,0,0,0,NULL,NULL,5,5170),
+	(36320,299,NULL,205,'94',30,17,1900,0,0,1,NULL,NULL,5,5170),
+	(36330,199,NULL,74,'33',9230,17,1900,0,0,1,NULL,NULL,5,5170),
+	(36340,50,NULL,32,'33',9210,17,1900,0,0,1,NULL,NULL,5,5170),
+	(36350,799,NULL,648,'15',10400,17,100,0,0,0,NULL,NULL,5,5300),
+	(36360,49,NULL,19,'15',10400,17,1950,0,1,0,NULL,NULL,5,5300),
+	(36370,49,NULL,47,'15',10400,17,1950,0,1,0,NULL,NULL,5,5300),
+	(37000,149,NULL,78,'52',9200,18,100,0,0,1,NULL,NULL,5,5170),
+	(37010,149,NULL,33,'SG-53',9220,18,100,0,0,1,NULL,NULL,5,5170),
+	(38000,25,NULL,12,'271',9800,19,100,0,0,1,NULL,NULL,5,5230),
+	(38010,10,NULL,7,'271',9800,19,340,0,0,1,NULL,NULL,5,5230),
+	(38020,5,NULL,5,'271',9800,19,450,0,0,1,NULL,NULL,5,5230),
+	(38050,NULL,NULL,0,'PS-JHW',11000,19,1900,0,0,1,NULL,NULL,5,5360),
+	(38100,99,NULL,23,'31',10900,19,1900,0,0,1,NULL,NULL,5,5350),
+	(38150,1,NULL,1,'15',10000,19,2030,0,0,0,NULL,NULL,5,5250),
+	(39000,NULL,NULL,0,'11',8600,20,1920,0,1,0,NULL,NULL,5,5110),
+	(39001,5,NULL,4,'11',8600,20,2560,0,1,0,NULL,NULL,5,5110),
+	(39100,10,NULL,5,'113',120,20,340,0,0,1,NULL,NULL,5,5180),
+	(39200,7,NULL,4,'93',9530,20,1940,0,1,0,NULL,NULL,5,5200),
+	(39210,7,NULL,7,'93',9530,20,1940,0,1,0,NULL,NULL,5,5200),
+	(39220,1,NULL,1,'93',9530,20,2030,0,0,0,NULL,NULL,5,5200),
+	(39230,1,NULL,1,'93',9530,20,2060,0,0,0,NULL,NULL,5,5200),
+	(39240,1,NULL,1,'93',9530,20,2050,0,0,0,NULL,NULL,5,5200),
+	(39300,75,NULL,43,'43',9700,20,1920,0,1,1,NULL,NULL,5,5220),
+	(39310,10,NULL,9,'43',9700,20,2560,0,1,1,NULL,NULL,5,5220),
+	(39320,10,NULL,10,'43',9700,20,2560,0,1,1,NULL,NULL,5,5220),
+	(39400,10,NULL,7,'10',10600,20,450,0,0,1,NULL,NULL,5,5320),
+	(39410,5,NULL,5,'10',10600,20,390,0,0,1,NULL,NULL,5,5320),
+	(39450,25,NULL,17,'40',10900,20,480,0,0,1,NULL,NULL,5,5350),
+	(39460,10,NULL,4,'40',10900,20,450,0,0,1,NULL,NULL,5,5350),
+	(40000,5,NULL,2,'99',8420,23,390,0,0,1,NULL,NULL,5,5080),
+	(40010,1,NULL,1,'99',8420,23,330,0,0,1,NULL,NULL,5,5080),
+	(40100,10,NULL,4,'P-JHW',80,23,380,0,1,0,NULL,NULL,5,5150),
+	(40120,10,NULL,8,'P-JHW',80,23,380,0,1,0,NULL,NULL,5,5150),
+	(40150,5,NULL,4,'P-JHW',80,23,370,0,1,0,NULL,NULL,5,5150),
+	(40160,1,NULL,1,'P-JHW',80,23,2050,0,0,0,NULL,NULL,5,5150),
+	(40170,1,NULL,1,'P-JHW',80,23,2030,0,0,0,NULL,NULL,5,5150),
+	(40200,10,NULL,8,'DPT-JH',80,23,380,0,1,0,NULL,NULL,5,5150),
+	(40220,5,NULL,3,'DPT-JH',80,23,370,0,1,0,NULL,NULL,5,5150),
+	(40250,19,NULL,10,'SA-JH',9610,23,100,0,0,1,NULL,NULL,5,5210),
+	(40300,99,NULL,48,'22',10800,23,100,0,0,1,NULL,NULL,5,5340),
+	(40310,1,NULL,1,'22',10800,23,1910,0,0,1,NULL,NULL,5,5340),
+	(41000,25,NULL,18,'D-JH',7700,24,340,0,0,1,NULL,NULL,5,5010),
+	(41010,5,NULL,1,'D-JH',7700,24,400,0,0,1,NULL,NULL,5,5010),
+	(41100,99,NULL,76,'RM-4',10040,24,100,0,1,0,NULL,NULL,5,5250),
+	(41110,25,NULL,5,'RM-4',10040,24,350,0,1,0,NULL,NULL,5,5250),
+	(41120,1,NULL,1,'RM-4',10040,24,2050,0,1,0,NULL,NULL,5,5250),
+	(41200,25,NULL,19,'ML-JHW',8300,24,350,0,0,1,NULL,NULL,5,5070),
+	(41210,10,NULL,10,'ML-JHW',8300,24,380,0,0,1,NULL,NULL,5,5070),
+	(41300,99,NULL,53,'SS-JHW',8800,24,100,0,0,1,NULL,NULL,5,5130),
+	(41310,25,NULL,22,'SS-JHW',8800,24,450,0,0,1,NULL,NULL,5,5130),
+	(41320,10,NULL,1,'SS-JHW',8800,24,380,0,0,1,NULL,NULL,5,5130),
+	(41330,99,NULL,46,'II-JHW',9630,24,480,0,0,1,NULL,NULL,5,5210),
+	(41340,49,NULL,46,'II-JHW',9630,24,1100,0,0,1,NULL,NULL,5,5210),
+	(41350,10,NULL,10,'II-JHW',9630,24,940,0,0,1,NULL,NULL,5,5210),
+	(41400,49,NULL,7,'CE-JHW',8900,24,100,0,0,1,NULL,NULL,5,5140),
+	(41410,25,NULL,11,'CE-JHW',8900,24,480,0,0,1,NULL,NULL,5,5140),
+	(41420,10,NULL,4,'CE-JHW',8900,24,420,0,0,1,NULL,NULL,5,5140),
+	(41500,40,NULL,40,'DS-JHW',8410,24,100,0,0,1,NULL,NULL,5,5080),
+	(41510,NULL,NULL,0,'SS-JH',8440,24,100,0,0,1,NULL,NULL,5,5080),
+	(41550,49,NULL,35,'18',8410,24,100,0,0,1,NULL,NULL,5,5100),
+	(41560,10,NULL,3,'18',8410,24,380,0,0,1,NULL,NULL,5,5100),
+	(41570,1,NULL,1,'18',8410,24,2320,0,0,1,NULL,NULL,5,5100),
+	(41600,25,NULL,21,'CA-JHW',8200,24,340,0,0,1,NULL,NULL,5,5060),
+	(41610,10,NULL,1,'CA-JHW',8200,24,380,0,0,1,NULL,NULL,5,5060),
+	(41700,15,NULL,1,'PI-JH',9030,24,460,0,0,1,NULL,NULL,5,5150),
+	(41710,1,NULL,1,'PI-JH',9030,24,420,0,0,1,NULL,NULL,5,5150),
+	(41720,15,NULL,10,'FA-JH',9010,24,460,0,0,1,NULL,NULL,5,5150),
+	(41730,5,NULL,5,'FA-JH',9010,24,370,0,0,1,NULL,NULL,5,5150),
+	(42000,20,NULL,5,'LS-JWH',9020,25,410,0,0,1,NULL,NULL,5,5150),
+	(42010,5,NULL,4,'LS-JWH',9020,25,370,0,0,1,NULL,NULL,5,5150),
+	(42030,1,NULL,1,'LS-JWH',9020,25,420,0,0,1,NULL,NULL,5,5150),
+	(42040,1,NULL,1,'LS-JWH',9020,25,2030,0,0,0,NULL,NULL,5,5150),
+	(42050,1,NULL,1,'LS-JWH',9020,25,2040,0,0,0,NULL,NULL,5,5150),
+	(42060,1,NULL,1,'LS-JWH',9020,25,2060,0,0,0,NULL,NULL,5,5150),
+	(42100,25,NULL,4,'FA-JWH',9010,25,480,0,0,1,NULL,NULL,5,5150),
+	(42110,10,NULL,4,'FA-JWH',9010,25,380,0,0,1,NULL,NULL,5,5150),
+	(42120,1,NULL,1,'FA-JWH',9010,25,2050,0,0,0,NULL,NULL,5,5150),
+	(42130,1,NULL,1,'FA-JWH',9010,25,2030,0,0,0,NULL,NULL,5,5150),
+	(42200,10,NULL,5,'DA-JWH',9000,25,380,0,0,1,NULL,NULL,5,5150),
+	(42210,1,NULL,1,'DA-JWH',9000,25,2040,0,0,0,NULL,NULL,5,5150),
+	(42220,1,NULL,1,'DA-JWH',9000,25,2050,0,0,0,NULL,NULL,5,5150),
+	(42300,15,NULL,7,'PI-JWH',9030,25,460,0,0,1,NULL,NULL,5,5150),
+	(42310,1,NULL,1,'PI-JWH',9030,25,2040,0,0,0,NULL,NULL,5,5150),
+	(42400,25,NULL,15,'SG-JWH',120,25,350,0,0,1,NULL,NULL,5,5250),
+	(42410,1,NULL,1,'SG-JWH',120,25,2040,0,0,0,NULL,NULL,5,5250),
+	(42420,1,NULL,1,'SG-JWH',120,25,2050,0,0,0,NULL,NULL,5,5250),
+	(42440,10,NULL,1,'HH-JWH',10020,25,380,0,0,1,NULL,NULL,5,5250),
+	(42450,5,NULL,2,'HH-JWH',10020,25,370,0,0,1,NULL,NULL,5,5250),
+	(42460,1,NULL,1,'HH-JWH',10020,25,2040,0,0,0,NULL,NULL,5,5250),
+	(42470,1,NULL,1,'HH-JWH',10020,25,2050,0,0,0,NULL,NULL,5,5250),
+	(42500,99,NULL,25,'SS-JWH',9520,25,100,0,0,1,NULL,NULL,5,5200),
+	(42600,1,NULL,1,'LC-JWH',7900,25,2320,0,0,1,NULL,NULL,5,5040),
+	(43000,10,NULL,5,'EA-JH',7800,26,2160,0,0,1,NULL,NULL,5,5020),
+	(43010,5,NULL,1,'EA-JH',7800,26,380,0,0,1,NULL,NULL,5,5020),
+	(43020,1,NULL,1,'EA-JH',7800,26,330,0,0,1,NULL,NULL,5,5020),
+	(43100,NULL,NULL,0,'SS-JWH',10210,26,340,0,0,1,NULL,NULL,5,5270),
+	(43110,NULL,NULL,0,'SS-JWH',10210,26,1420,0,0,1,NULL,NULL,5,5270),
+	(43120,25,NULL,20,'SS-JWH',10210,26,390,0,0,1,NULL,NULL,5,5270),
+	(43130,25,NULL,23,'SS-JWH',10210,26,980,0,0,1,NULL,NULL,5,5270),
+	(43140,10,NULL,4,'SS-JWH',10210,26,380,0,0,1,NULL,NULL,5,5270),
+	(43150,8,NULL,3,'SS-JWH',10210,26,1410,0,0,1,NULL,NULL,5,5270),
+	(43200,99,NULL,41,'SG-JWH',10500,26,390,0,0,1,NULL,NULL,5,5310),
+	(43210,25,NULL,6,'SG-JWH',10500,26,1120,0,0,1,NULL,NULL,5,5310),
+	(43250,5,NULL,2,'DP-JKG',9500,26,1940,0,1,0,NULL,NULL,5,5200),
+	(43290,99,NULL,96,'CC-JWH',9600,26,480,0,0,1,NULL,NULL,5,5210),
+	(43292,25,NULL,14,'CC-JWH',9600,26,1100,0,0,1,NULL,NULL,5,5210),
+	(43300,10,NULL,9,'IST-JWH',9620,26,1100,0,0,1,NULL,NULL,5,5210),
+	(43340,99,NULL,82,'II-JWH',9630,26,100,0,0,1,NULL,NULL,5,5210),
+	(43350,10,NULL,9,'II-JWH',9630,26,940,0,0,1,NULL,NULL,5,5210),
+	(43390,25,NULL,5,'PS-JWH',10030,26,350,0,0,1,NULL,NULL,5,5250),
+	(43400,10,NULL,3,'PS-JWH',10030,26,380,0,0,1,NULL,NULL,5,5250),
+	(43410,5,NULL,5,'PS-JWH',10030,26,370,0,0,1,NULL,NULL,5,5250),
+	(43480,1,NULL,1,'PS-JWH',10030,26,2040,0,0,0,NULL,NULL,5,5250),
+	(44000,25,NULL,10,'RA-JHW',7710,27,1520,0,0,1,NULL,NULL,5,5010),
+	(44090,10,NULL,1,'PCO-JUW',8010,27,380,0,0,1,NULL,NULL,5,5040),
+	(44100,25,NULL,2,'LCA-JUW',7900,27,400,0,0,1,NULL,NULL,5,5040),
+	(44105,1,NULL,1,'LCA-JUW',7900,27,2320,0,0,1,NULL,NULL,5,5040),
+	(44200,49,NULL,10,'CA-JWH',8200,27,450,0,0,1,NULL,NULL,5,5060),
+	(44210,32,NULL,26,'CA-JWH',8200,27,320,0,0,1,NULL,NULL,5,5060),
+	(44220,25,NULL,16,'CA-JWH',8200,27,440,0,0,1,NULL,NULL,5,5060),
+	(44300,NULL,NULL,0,'FLS-JUW',9100,27,100,0,0,1,NULL,NULL,5,5160),
+	(44310,10,NULL,9,'FLS-JUW',9100,27,380,0,0,1,NULL,NULL,5,5160),
+	(44400,NULL,NULL,0,'TC-JUW',9400,27,100,0,0,1,NULL,NULL,5,5190),
+	(44410,25,NULL,2,'TC-JUW',9400,27,370,0,0,1,NULL,NULL,5,5190),
+	(44420,5,NULL,3,'TC-JUW',9400,27,320,0,0,1,NULL,NULL,5,5190),
+	(44500,75,NULL,28,'HS-JHW',9510,27,100,0,0,1,NULL,NULL,5,5200),
+	(44510,25,NULL,12,'HS-JHW',9510,27,450,0,0,1,NULL,NULL,5,5200),
+	(44550,10,NULL,5,'FBA-JHW',10200,27,380,0,0,1,NULL,NULL,5,5270),
+	(45000,NULL,NULL,0,'37',30,28,100,0,0,0,NULL,NULL,2,2070),
+	(45010,NULL,NULL,0,'37',30,28,810,0,0,0,NULL,NULL,2,2070),
+	(45020,299,NULL,130,'37',30,28,510,0,0,0,NULL,NULL,2,2070),
+	(45040,250,NULL,24,'37',30,28,750,0,0,0,NULL,NULL,2,2070),
+	(45050,199,NULL,100,'37',30,28,850,0,0,0,NULL,NULL,2,2070),
+	(45060,150,NULL,103,'37',30,28,550,0,0,0,NULL,NULL,2,2070),
+	(45070,99,NULL,50,'37',30,28,640,0,0,0,NULL,NULL,2,2070),
+	(45080,75,NULL,54,'37',30,28,730,0,0,0,NULL,NULL,2,2070),
+	(45090,50,NULL,33,'37',30,28,610,0,0,0,NULL,NULL,2,2070),
+	(45100,30,NULL,2,'37',30,28,860,0,0,0,NULL,NULL,2,2070),
+	(45110,25,NULL,20,'37',30,28,700,0,0,0,NULL,NULL,2,2070),
+	(45120,15,NULL,2,'37',30,28,530,0,0,0,NULL,NULL,2,2070),
+	(45130,10,NULL,4,'37',30,28,870,0,0,0,34,'9077153197',2,2070),
+	(45140,5,NULL,1,'37',30,28,800,0,0,0,NULL,NULL,2,2070),
+	(45200,NULL,NULL,0,'FA-JHW',30,28,100,0,0,1,NULL,NULL,2,2070),
+	(45300,50,NULL,13,'FA-JHW',30,28,610,0,0,1,NULL,NULL,2,2070),
+	(45350,15,NULL,12,'FA-JHW',30,28,530,0,0,1,NULL,NULL,2,2070),
+	(45360,5,NULL,2,'FA-JHW',30,28,800,0,0,1,8,'134182801',2,2070),
+	(45400,25,NULL,10,'LC-JWH',7900,28,350,0,0,1,NULL,NULL,5,5030),
+	(45500,10,NULL,3,'FB-JWH',10200,28,380,0,0,1,NULL,NULL,5,5100),
+	(45550,10,NULL,10,'RS-JWH',8510,28,380,0,0,1,NULL,NULL,5,5100),
+	(45560,NULL,NULL,0,'HS-JHW',9300,28,100,0,0,1,NULL,NULL,5,5180),
+	(45570,25,NULL,22,'HS-JHW',9300,28,450,0,0,1,NULL,NULL,5,5180),
+	(45590,1,NULL,1,'II-JWH',8610,28,330,0,0,1,NULL,NULL,5,5110),
+	(45600,20,NULL,6,'OG-JWH',8500,28,1050,0,0,1,NULL,NULL,5,5100),
+	(45610,10,NULL,6,'OG-JWH',8500,28,380,0,0,1,NULL,NULL,5,5100),
+	(45620,10,NULL,4,'OG-JWH',8500,28,380,0,0,1,NULL,NULL,5,5100),
+	(45630,8,NULL,5,'OG-JWH',8500,28,1400,0,0,1,NULL,NULL,5,5100),
+	(46000,35,NULL,16,'CA-JHW',8200,29,450,0,0,1,NULL,NULL,5,5060),
+	(46050,25,NULL,5,'CA-JHW',8200,29,440,0,0,1,NULL,NULL,5,5060),
+	(46060,18,NULL,13,'CA-JHW',8200,29,320,0,0,1,NULL,NULL,5,5060),
+	(46100,NULL,NULL,0,'RSS-JHW',8510,29,970,0,0,1,NULL,NULL,5,5100),
+	(46140,8,NULL,4,'RSS-JHW',8510,29,2140,0,0,1,NULL,NULL,5,5100),
+	(46150,8,NULL,7,'RSS-JHW',8510,29,2140,0,0,1,NULL,NULL,5,5100),
+	(46200,10,NULL,10,'II-JHW',8610,29,380,0,0,1,NULL,NULL,5,5110),
+	(46210,10,NULL,2,'II-JHW',8610,29,380,0,0,1,NULL,NULL,5,5110),
+	(46250,25,NULL,16,'LC-JWH',7900,29,350,0,0,1,NULL,NULL,5,5030),
+	(46251,10,NULL,7,'LC-JWH',7900,29,380,0,0,1,NULL,NULL,5,5030),
+	(46300,99,NULL,80,'SBS-JWH',9520,29,100,0,0,1,NULL,NULL,5,5200),
+	(46310,10,NULL,3,'SBS-JWH',9520,29,380,0,0,1,NULL,NULL,5,5200),
+	(46320,25,NULL,3,'TA-JMR',9540,29,100,0,0,1,NULL,NULL,5,5200),
+	(46350,49,NULL,4,'FB-HOW',9900,29,450,0,0,1,NULL,NULL,5,5240),
+	(46500,99,NULL,22,'FRF-JHO',10100,29,100,0,0,1,NULL,NULL,5,5260),
+	(46510,25,NULL,10,'FRF-JHO',10100,29,380,0,0,1,NULL,NULL,5,5260),
+	(46520,10,NULL,5,'FRF-JHO',10100,29,940,0,0,1,NULL,NULL,5,5260),
+	(46548,25,NULL,11,'SHS-JWH',10110,29,380,0,0,1,NULL,NULL,5,5260),
+	(46550,10,NULL,6,'SHS-JWH',10110,29,940,0,0,1,NULL,NULL,5,5260),
+	(46700,1,NULL,1,'FB-JHW',10200,29,330,0,0,1,NULL,NULL,5,5270),
+	(46790,99,NULL,51,'IA-JUW',10700,29,100,0,0,1,NULL,NULL,5,5330),
+	(46800,49,NULL,20,'IA-JUW',10700,29,2120,0,0,1,NULL,NULL,5,5330),
+	(46810,25,NULL,1,'IA-JUW',10700,29,2450,0,0,1,NULL,NULL,5,5330),
+	(46820,10,NULL,9,'IA-JUW',10700,29,380,0,0,1,NULL,NULL,5,5330),
+	(46830,5,NULL,4,'IA-JUW',10700,29,2430,0,0,1,NULL,NULL,5,5330),
+	(46840,3,NULL,1,'IA-JUW',10700,29,310,0,0,1,NULL,NULL,5,5330),
+	(46880,1,NULL,1,'IA-JUW',10700,29,2480,0,0,1,NULL,NULL,5,5330),
+	(46950,99,NULL,48,'GGA-JWH',10010,29,1920,0,1,0,NULL,NULL,5,5250),
+	(46960,25,NULL,10,'GGA-JWH',10010,29,1940,0,1,0,NULL,NULL,5,5250),
+	(47010,25,NULL,9,'II-HOW',8610,30,340,0,0,1,8,'93031361',5,5090),
+	(47020,10,NULL,5,'II-HOW',8610,30,380,0,0,1,NULL,NULL,5,5090),
+	(47100,99,NULL,27,'TM-HOW',10050,30,1920,0,1,0,NULL,NULL,5,5250),
+	(47120,99,NULL,22,'TM-HOW',10050,30,1920,0,1,0,NULL,NULL,5,5250),
+	(47130,25,NULL,2,'TM-HOW',10050,30,2560,0,1,0,NULL,NULL,5,5250),
+	(47140,24,NULL,4,'TM-HOW',10050,30,2370,0,1,0,NULL,NULL,5,5250),
+	(47150,8,NULL,7,'TM-HOW',10050,30,2380,0,1,0,NULL,NULL,5,5250),
+	(47160,8,NULL,8,'TM-HOW',10050,30,2380,0,1,0,NULL,NULL,5,5250),
+	(47200,149,NULL,5,'LS-JHW',10300,30,450,0,0,1,NULL,NULL,5,5280),
+	(47220,49,NULL,39,'LS-JHW',10300,30,1070,0,0,1,NULL,NULL,5,5280),
+	(47230,40,NULL,5,'LS-JHW',10300,30,1420,0,0,1,NULL,NULL,5,5280),
+	(47240,25,NULL,14,'LS-JHW',10300,30,1060,0,0,1,NULL,NULL,5,5280),
+	(47250,25,NULL,3,'LS-JHW',10300,30,1060,0,0,1,NULL,NULL,5,5280),
+	(47260,10,NULL,8,'LS-JHW',10300,30,380,0,0,1,NULL,NULL,5,5280),
+	(47280,8,NULL,1,'LS-JHW',10300,30,1410,0,0,1,NULL,NULL,5,5280),
+	(47400,75,NULL,37,'A-JHW',20,30,2300,0,0,1,NULL,NULL,5,5290),
+	(47410,25,NULL,10,'A-JHW',20,30,2360,0,0,1,NULL,NULL,5,5290),
+	(47450,NULL,NULL,0,'101',30,30,830,0,0,0,NULL,NULL,2,2030),
+	(47460,NULL,NULL,0,'101',30,30,740,0,0,0,NULL,NULL,2,2030),
+	(47470,NULL,NULL,0,'101',30,30,630,0,0,0,NULL,NULL,2,2030),
+	(47480,NULL,NULL,0,'101',30,30,540,0,0,0,NULL,NULL,2,2030),
+	(47490,NULL,NULL,0,'101',30,30,680,0,0,0,NULL,NULL,2,2030),
+	(47500,NULL,NULL,0,'101',30,30,670,0,0,0,NULL,NULL,2,2030),
+	(47510,NULL,NULL,0,'101',30,30,730,0,0,0,NULL,NULL,2,2030),
+	(47520,349,NULL,85,'101',30,30,750,0,0,0,NULL,NULL,2,2030),
+	(47530,299,NULL,239,'101',30,30,850,0,0,0,NULL,NULL,2,2030),
+	(47540,199,NULL,63,'101',30,30,500,0,0,0,NULL,NULL,2,2030),
+	(47550,119,NULL,97,'101',30,30,760,0,0,0,NULL,NULL,2,2030),
+	(47570,75,NULL,63,'101',30,30,550,0,0,0,NULL,NULL,2,2030),
+	(47580,65,NULL,19,'101',30,30,650,0,0,0,NULL,NULL,2,2030),
+	(47590,50,NULL,30,'101',30,30,600,0,0,0,NULL,NULL,2,2030),
+	(47600,50,NULL,20,'101',30,30,610,0,0,0,NULL,NULL,2,2030),
+	(47610,25,NULL,16,'101',30,30,700,0,0,0,NULL,NULL,2,2030),
+	(47620,25,NULL,16,'101',30,30,710,0,0,0,NULL,NULL,2,2030),
+	(47650,10,NULL,10,'101',30,30,530,0,0,0,NULL,NULL,2,2030),
+	(47660,10,NULL,1,'101',30,30,760,0,0,0,8,'117538976',2,2030),
+	(47670,5,NULL,-4,'101',30,30,590,0,0,0,8,'97840205',2,2030),
+	(47680,1,NULL,1,'101',30,30,2690,0,0,0,10,'105013673',2,2030),
+	(47700,NULL,NULL,0,'DNA-3',3730,30,100,0,0,0,NULL,NULL,2,2030),
+	(47710,NULL,NULL,0,'DNA-3',3730,30,540,0,0,0,NULL,NULL,2,2030),
+	(47720,NULL,NULL,0,'DNA-3',3730,30,630,0,0,0,NULL,NULL,2,2030),
+	(47750,NULL,NULL,0,'CA-JH',3710,30,810,0,0,1,NULL,NULL,2,2030),
+	(47760,55,NULL,18,'CA-JH',3710,30,720,0,0,1,NULL,NULL,2,2030),
+	(47770,25,NULL,11,'CA-JH',3710,30,680,0,0,1,NULL,NULL,2,2030),
+	(47800,50,NULL,8,'TA-JHO',3700,30,610,0,0,1,NULL,NULL,2,2030),
+	(47810,25,NULL,23,'TA-JHO',3700,30,690,0,0,1,NULL,NULL,2,2030),
+	(47820,10,NULL,8,'TA-JHO',3700,30,750,0,0,1,10,'102697283',2,2030),
+	(47830,5,NULL,5,'TA-JHO',3700,30,790,0,0,1,NULL,NULL,2,2030),
+	(47840,5,NULL,2,'TA-JHO',3700,30,800,0,0,1,NULL,NULL,2,2030),
+	(47900,5,NULL,4,'CCAV-JH',3800,30,780,0,0,1,NULL,NULL,2,2050),
+	(47990,3,NULL,2,'HI-JH2',7600,31,2570,0,0,1,NULL,NULL,4,4020),
+	(48000,1,NULL,1,'HI-JH2',7600,31,2670,0,0,1,NULL,NULL,4,4020),
+	(48010,1,NULL,1,'HI-JH2',7600,31,2040,0,0,0,NULL,NULL,4,4020),
+	(48020,1,NULL,1,'HI-JH2',7600,31,2050,0,0,0,NULL,NULL,4,4020),
+	(48030,1,NULL,1,'HI-JH2',7600,31,2060,0,0,0,NULL,NULL,4,4020),
+	(48040,1,NULL,1,'HI-JH2',7600,31,2030,0,0,0,NULL,NULL,4,4020),
+	(48050,1,NULL,1,'HI-JH2',7600,31,1970,0,0,0,NULL,NULL,4,4020),
+	(48200,45,NULL,19,'IG2-3',7500,31,2590,0,1,0,NULL,NULL,4,4010),
+	(48210,45,NULL,30,'IG2-3',7500,31,2590,0,1,0,NULL,NULL,4,4010),
+	(48220,3,NULL,1,'IG2-3',7500,31,370,0,1,0,NULL,NULL,4,4010),
+	(48400,20,NULL,16,'IGA-JH2',7510,31,1000,0,1,1,NULL,NULL,4,4010),
+	(48410,8,NULL,7,'IGA-JH2',7510,31,1080,0,1,1,NULL,NULL,4,4010),
+	(48420,5,NULL,3,'IGA-JH2',7510,31,900,0,1,1,NULL,NULL,4,4010),
+	(48430,4,NULL,3,'IGA-JH2',7510,31,960,0,1,1,NULL,NULL,4,4010),
+	(48440,3,NULL,2,'IGA-JH2',7510,31,1090,0,1,1,NULL,NULL,4,4010),
+	(48450,2,NULL,1,'IGA-JH2',7510,31,1030,0,1,1,NULL,NULL,4,4010),
+	(48470,2,NULL,1,'TBL-3',7520,31,1100,0,1,1,NULL,NULL,4,4010),
+	(48500,1,NULL,1,'S-JH1',7610,31,410,0,0,1,NULL,NULL,4,4020),
+	(48510,1,NULL,1,'S-JH1',7610,31,2000,0,0,0,NULL,NULL,4,4020),
+	(48520,1,NULL,1,'S-JH1',7610,31,1990,0,0,0,NULL,NULL,4,4020),
+	(48530,1,NULL,1,'S-JH1',7610,31,1980,0,0,0,NULL,NULL,4,4020),
+	(48540,1,NULL,1,'SS-JH1',7620,31,2010,0,0,0,NULL,NULL,4,4020),
+	(48600,NULL,NULL,0,'C-JHO',3720,31,100,0,0,1,NULL,NULL,2,2030),
+	(48620,10,NULL,5,'C-JHO',3720,31,540,0,0,1,NULL,NULL,2,2030),
+	(48900,99,NULL,14,'TNS-JH',3360,32,960,0,0,1,NULL,NULL,2,2000),
+	(49000,25,NULL,7,'TNS-JH',3360,32,990,0,0,1,NULL,NULL,2,2000),
+	(49002,10,NULL,10,'TNS-JH',3360,32,331,0,0,1,NULL,NULL,2,2000),
+	(49010,1,NULL,1,'TNS-JH',3360,32,1030,0,0,1,NULL,NULL,2,2000),
+	(49200,75,NULL,39,'DM-JH',4500,32,930,0,0,1,NULL,NULL,2,2160),
+	(49210,50,NULL,1,'DM-JH',4500,32,2660,0,0,1,NULL,NULL,2,2160),
+	(49220,35,NULL,16,'DM-JH',4500,32,2740,0,0,1,NULL,NULL,2,2160),
+	(49230,25,NULL,9,'DM-JH',4500,32,2470,0,0,1,NULL,NULL,2,2160),
+	(49250,12,NULL,10,'DM-JH',4500,32,2460,0,0,1,NULL,NULL,2,2160),
+	(49500,NULL,NULL,0,'83',3740,32,100,0,0,0,NULL,NULL,2,2030),
+	(49510,NULL,NULL,0,'83',3740,32,770,0,0,0,NULL,NULL,2,2030),
+	(49530,150,NULL,93,'83',3740,32,750,0,0,0,NULL,NULL,2,2030),
+	(49550,50,NULL,7,'83',3740,32,380,0,0,0,NULL,NULL,2,2030),
+	(49570,15,NULL,8,'83',3740,32,700,0,0,0,NULL,NULL,2,2030),
+	(49590,10,NULL,1,'LA-JH',3750,32,520,0,0,1,NULL,NULL,2,2030),
+	(49600,5,NULL,5,'LA-JH',3750,32,800,0,0,1,NULL,NULL,2,2030),
+	(49800,35,NULL,31,'TL-JH1',7400,32,1100,0,0,1,NULL,NULL,4,4000),
+	(49820,15,NULL,14,'TL-JH1',7400,32,410,0,0,1,NULL,NULL,4,4000),
+	(49840,6,NULL,4,'TL-JH1',7400,32,1110,0,0,1,NULL,NULL,4,4000),
+	(50000,50,NULL,33,'HS-JH',4400,32,1020,0,0,1,NULL,NULL,2,2130),
+	(50005,5,NULL,1,'HS-JH',4400,32,1021,0,0,1,NULL,NULL,2,2130),
+	(200000,NULL,NULL,0,'5',30,300,100,0,0,0,NULL,NULL,6,6020),
+	(200050,NULL,NULL,0,'5',30,300,380,0,0,0,NULL,NULL,6,6020),
+	(200080,24900,NULL,0,'5',11120,300,100,0,0,0,NULL,NULL,6,6020),
+	(200100,NULL,NULL,0,'1',11150,300,100,0,0,1,NULL,NULL,6,6020),
+	(200110,NULL,NULL,0,'1',11150,300,100,0,0,1,NULL,NULL,6,6020),
+	(200150,NULL,NULL,0,'BC5',11100,300,100,0,0,0,NULL,NULL,6,6020),
+	(200180,NULL,NULL,0,'GC3',11110,300,100,0,0,0,NULL,NULL,6,6020),
+	(200200,NULL,NULL,0,'5',30,300,100,0,0,0,NULL,NULL,6,6030),
+	(200210,1000,NULL,0,'5',30,300,2020,0,0,0,NULL,NULL,6,6030),
+	(200220,955,NULL,710,'5',10,300,100,0,0,1,NULL,NULL,6,6030),
+	(200230,2995,NULL,909,'HV18',11200,300,100,0,0,0,NULL,NULL,6,6030),
+	(200250,NULL,NULL,0,'BC11',11100,300,100,0,0,0,NULL,NULL,6,6030),
+	(200300,NULL,NULL,0,'103',11130,300,100,0,0,0,NULL,NULL,6,6020),
+	(200310,NULL,NULL,0,'103',11130,300,380,0,0,0,NULL,NULL,6,6020),
+	(200320,NULL,NULL,975,'103',11130,300,2020,0,0,0,NULL,NULL,6,6020),
+	(200350,NULL,NULL,0,'PTP5',11140,300,100,0,0,0,NULL,NULL,6,6020),
+	(200400,NULL,NULL,0,'C5',11400,300,100,0,0,0,NULL,NULL,6,6060),
+	(200430,6225,NULL,0,'5',11160,300,100,0,0,0,NULL,NULL,6,6020),
+	(200450,45000,NULL,0,'56',11660,300,100,0,0,0,NULL,NULL,8,8000),
+	(200460,45000,NULL,0,'56',11660,300,1900,0,0,1,NULL,NULL,8,8000),
+	(200470,7750,NULL,157,'56',11670,300,100,0,0,1,NULL,NULL,8,8000),
+	(200480,7750,NULL,2801,'56',11670,300,100,0,0,1,NULL,NULL,8,8000),
+	(200580,7500,NULL,41,'4',11660,300,150,0,0,0,NULL,NULL,8,8000),
+	(200700,NULL,NULL,0,'7',11610,300,100,0,0,0,NULL,NULL,8,8000),
+	(200750,NULL,NULL,0,'GS9',11610,300,380,0,0,0,NULL,NULL,8,8000),
+	(200780,5000,NULL,1089,'NNO',11610,300,300,0,0,0,NULL,NULL,8,8000),
+	(200800,9900,NULL,0,'NC4',11510,300,100,0,0,0,NULL,NULL,7,7000),
+	(200900,19500,NULL,0,'DD11',11500,300,100,0,0,0,NULL,NULL,7,7000),
+	(200910,19500,NULL,0,'DD12',11500,300,100,0,0,0,NULL,NULL,7,7000),
+	(200920,19500,NULL,0,'DD12',11500,300,100,0,0,0,NULL,NULL,7,7000),
+	(200930,NULL,NULL,0,'DD13',11500,300,100,0,0,0,NULL,NULL,7,7000),
+	(200950,NULL,NULL,0,'3',11700,300,100,0,0,0,NULL,NULL,9,9000),
+	(201000,NULL,NULL,0,'56',30,301,100,0,0,0,NULL,NULL,6,6000),
+	(201010,NULL,NULL,0,'81',30,301,100,0,0,0,NULL,NULL,6,6000),
+	(201100,NULL,NULL,0,'41',30,301,100,0,0,0,NULL,NULL,6,6010),
+	(201200,NULL,NULL,0,'5',30,301,100,0,0,0,NULL,NULL,6,6040),
+	(201210,4495,NULL,3826,'CP4',30,301,100,0,0,0,NULL,NULL,6,6040),
+	(201500,NULL,NULL,0,'102',30,301,100,0,0,0,NULL,NULL,6,6020),
+	(201510,NULL,NULL,0,'102',30,301,480,0,0,0,NULL,NULL,6,6020),
+	(201520,NULL,NULL,0,'102',30,301,2020,0,0,0,NULL,NULL,6,6020),
+	(201530,285,NULL,276,'102',20,301,100,0,0,1,NULL,NULL,6,6020),
+	(201540,200,NULL,92,'102',3710,301,100,0,0,1,NULL,NULL,6,6020),
+	(201600,NULL,NULL,0,'5',30,301,100,0,0,0,NULL,NULL,6,6050),
+	(201620,NULL,NULL,0,'5',30,301,380,0,0,0,NULL,NULL,6,6050),
+	(201650,NULL,NULL,0,'8',11310,301,100,0,0,0,NULL,NULL,6,6050),
+	(201680,NULL,NULL,0,'5',11320,301,100,0,0,0,NULL,NULL,6,6050),
+	(201700,1250,NULL,923,'NNO',11300,301,100,0,0,1,NULL,NULL,6,6050),
+	(201800,NULL,NULL,0,'60',30,301,100,0,0,0,NULL,NULL,6,6070),
+	(201900,NULL,NULL,0,'78',11680,301,120,0,0,0,NULL,NULL,8,8000),
+	(201920,NULL,NULL,0,'2',11620,301,100,0,0,0,NULL,NULL,8,8000),
+	(201950,3500,NULL,0,'J1',11600,301,2390,0,0,0,NULL,NULL,8,8000),
+	(201960,2500,NULL,0,'FR2',11600,301,100,0,0,0,NULL,NULL,8,8000),
+	(201970,10000,NULL,0,'5',11650,301,100,0,0,0,NULL,NULL,8,8000),
+	(202000,NULL,NULL,0,'25',11640,302,100,0,0,0,NULL,NULL,8,8000),
+	(202010,NULL,NULL,0,'PT7',11630,302,100,0,0,0,NULL,NULL,8,8000),
+	(202020,NULL,NULL,0,'15',30,302,100,0,0,0,NULL,NULL,6,6000),
+	(202030,NULL,NULL,0,'15',30,302,160,0,0,0,NULL,NULL,6,6000),
+	(202100,NULL,NULL,0,'5',30,302,100,0,0,0,NULL,NULL,6,6070);
+
+/*!40000 ALTER TABLE `card` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Temporary view structure for view `user_summary`
---
-
-DROP TABLE IF EXISTS `user_summary`;
-/*!50001 DROP VIEW IF EXISTS `user_summary`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `user_summary` AS SELECT 
- 1 AS `user`,
- 1 AS `statements`,
- 1 AS `statement_latency`,
- 1 AS `statement_avg_latency`,
- 1 AS `table_scans`,
- 1 AS `file_ios`,
- 1 AS `file_io_latency`,
- 1 AS `current_connections`,
- 1 AS `total_connections`,
- 1 AS `unique_hosts`,
- 1 AS `current_memory`,
- 1 AS `total_memory_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `user_summary_by_file_io`
---
-
-DROP TABLE IF EXISTS `user_summary_by_file_io`;
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_file_io`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `user_summary_by_file_io` AS SELECT 
- 1 AS `user`,
- 1 AS `ios`,
- 1 AS `io_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `user_summary_by_file_io_type`
---
-
-DROP TABLE IF EXISTS `user_summary_by_file_io_type`;
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_file_io_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `user_summary_by_file_io_type` AS SELECT 
- 1 AS `user`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `user_summary_by_stages`
---
-
-DROP TABLE IF EXISTS `user_summary_by_stages`;
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_stages`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `user_summary_by_stages` AS SELECT 
- 1 AS `user`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `user_summary_by_statement_latency`
---
-
-DROP TABLE IF EXISTS `user_summary_by_statement_latency`;
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_statement_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `user_summary_by_statement_latency` AS SELECT 
- 1 AS `user`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `user_summary_by_statement_type`
---
-
-DROP TABLE IF EXISTS `user_summary_by_statement_type`;
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_statement_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `user_summary_by_statement_type` AS SELECT 
- 1 AS `user`,
- 1 AS `statement`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `version`
---
-
-DROP TABLE IF EXISTS `version`;
-/*!50001 DROP VIEW IF EXISTS `version`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `version` AS SELECT 
- 1 AS `sys_version`,
- 1 AS `mysql_version`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `wait_classes_global_by_avg_latency`
---
-
-DROP TABLE IF EXISTS `wait_classes_global_by_avg_latency`;
-/*!50001 DROP VIEW IF EXISTS `wait_classes_global_by_avg_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `wait_classes_global_by_avg_latency` AS SELECT 
- 1 AS `event_class`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `wait_classes_global_by_latency`
---
-
-DROP TABLE IF EXISTS `wait_classes_global_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `wait_classes_global_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `wait_classes_global_by_latency` AS SELECT 
- 1 AS `event_class`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `waits_by_host_by_latency`
---
-
-DROP TABLE IF EXISTS `waits_by_host_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `waits_by_host_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `waits_by_host_by_latency` AS SELECT 
- 1 AS `host`,
- 1 AS `event`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `waits_by_user_by_latency`
---
-
-DROP TABLE IF EXISTS `waits_by_user_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `waits_by_user_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `waits_by_user_by_latency` AS SELECT 
- 1 AS `user`,
- 1 AS `event`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `waits_global_by_latency`
---
-
-DROP TABLE IF EXISTS `waits_global_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `waits_global_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `waits_global_by_latency` AS SELECT 
- 1 AS `events`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$host_summary`
---
-
-DROP TABLE IF EXISTS `x$host_summary`;
-/*!50001 DROP VIEW IF EXISTS `x$host_summary`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$host_summary` AS SELECT 
- 1 AS `host`,
- 1 AS `statements`,
- 1 AS `statement_latency`,
- 1 AS `statement_avg_latency`,
- 1 AS `table_scans`,
- 1 AS `file_ios`,
- 1 AS `file_io_latency`,
- 1 AS `current_connections`,
- 1 AS `total_connections`,
- 1 AS `unique_users`,
- 1 AS `current_memory`,
- 1 AS `total_memory_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$host_summary_by_file_io`
---
-
-DROP TABLE IF EXISTS `x$host_summary_by_file_io`;
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_file_io`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$host_summary_by_file_io` AS SELECT 
- 1 AS `host`,
- 1 AS `ios`,
- 1 AS `io_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$host_summary_by_file_io_type`
---
-
-DROP TABLE IF EXISTS `x$host_summary_by_file_io_type`;
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_file_io_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$host_summary_by_file_io_type` AS SELECT 
- 1 AS `host`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$host_summary_by_stages`
---
-
-DROP TABLE IF EXISTS `x$host_summary_by_stages`;
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_stages`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$host_summary_by_stages` AS SELECT 
- 1 AS `host`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$host_summary_by_statement_latency`
---
-
-DROP TABLE IF EXISTS `x$host_summary_by_statement_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_statement_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$host_summary_by_statement_latency` AS SELECT 
- 1 AS `host`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$host_summary_by_statement_type`
---
-
-DROP TABLE IF EXISTS `x$host_summary_by_statement_type`;
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_statement_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$host_summary_by_statement_type` AS SELECT 
- 1 AS `host`,
- 1 AS `statement`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$innodb_buffer_stats_by_schema`
---
-
-DROP TABLE IF EXISTS `x$innodb_buffer_stats_by_schema`;
-/*!50001 DROP VIEW IF EXISTS `x$innodb_buffer_stats_by_schema`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$innodb_buffer_stats_by_schema` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `allocated`,
- 1 AS `data`,
- 1 AS `pages`,
- 1 AS `pages_hashed`,
- 1 AS `pages_old`,
- 1 AS `rows_cached`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$innodb_buffer_stats_by_table`
---
-
-DROP TABLE IF EXISTS `x$innodb_buffer_stats_by_table`;
-/*!50001 DROP VIEW IF EXISTS `x$innodb_buffer_stats_by_table`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$innodb_buffer_stats_by_table` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `object_name`,
- 1 AS `allocated`,
- 1 AS `data`,
- 1 AS `pages`,
- 1 AS `pages_hashed`,
- 1 AS `pages_old`,
- 1 AS `rows_cached`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$innodb_lock_waits`
---
-
-DROP TABLE IF EXISTS `x$innodb_lock_waits`;
-/*!50001 DROP VIEW IF EXISTS `x$innodb_lock_waits`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$innodb_lock_waits` AS SELECT 
- 1 AS `wait_started`,
- 1 AS `wait_age`,
- 1 AS `wait_age_secs`,
- 1 AS `locked_table`,
- 1 AS `locked_table_schema`,
- 1 AS `locked_table_name`,
- 1 AS `locked_table_partition`,
- 1 AS `locked_table_subpartition`,
- 1 AS `locked_index`,
- 1 AS `locked_type`,
- 1 AS `waiting_trx_id`,
- 1 AS `waiting_trx_started`,
- 1 AS `waiting_trx_age`,
- 1 AS `waiting_trx_rows_locked`,
- 1 AS `waiting_trx_rows_modified`,
- 1 AS `waiting_pid`,
- 1 AS `waiting_query`,
- 1 AS `waiting_lock_id`,
- 1 AS `waiting_lock_mode`,
- 1 AS `blocking_trx_id`,
- 1 AS `blocking_pid`,
- 1 AS `blocking_query`,
- 1 AS `blocking_lock_id`,
- 1 AS `blocking_lock_mode`,
- 1 AS `blocking_trx_started`,
- 1 AS `blocking_trx_age`,
- 1 AS `blocking_trx_rows_locked`,
- 1 AS `blocking_trx_rows_modified`,
- 1 AS `sql_kill_blocking_query`,
- 1 AS `sql_kill_blocking_connection`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$io_by_thread_by_latency`
---
-
-DROP TABLE IF EXISTS `x$io_by_thread_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$io_by_thread_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$io_by_thread_by_latency` AS SELECT 
- 1 AS `user`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`,
- 1 AS `thread_id`,
- 1 AS `processlist_id`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$io_global_by_file_by_bytes`
---
-
-DROP TABLE IF EXISTS `x$io_global_by_file_by_bytes`;
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_file_by_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$io_global_by_file_by_bytes` AS SELECT 
- 1 AS `file`,
- 1 AS `count_read`,
- 1 AS `total_read`,
- 1 AS `avg_read`,
- 1 AS `count_write`,
- 1 AS `total_written`,
- 1 AS `avg_write`,
- 1 AS `total`,
- 1 AS `write_pct`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$io_global_by_file_by_latency`
---
-
-DROP TABLE IF EXISTS `x$io_global_by_file_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_file_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$io_global_by_file_by_latency` AS SELECT 
- 1 AS `file`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `count_read`,
- 1 AS `read_latency`,
- 1 AS `count_write`,
- 1 AS `write_latency`,
- 1 AS `count_misc`,
- 1 AS `misc_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$io_global_by_wait_by_bytes`
---
-
-DROP TABLE IF EXISTS `x$io_global_by_wait_by_bytes`;
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_wait_by_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$io_global_by_wait_by_bytes` AS SELECT 
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`,
- 1 AS `count_read`,
- 1 AS `total_read`,
- 1 AS `avg_read`,
- 1 AS `count_write`,
- 1 AS `total_written`,
- 1 AS `avg_written`,
- 1 AS `total_requested`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$io_global_by_wait_by_latency`
---
-
-DROP TABLE IF EXISTS `x$io_global_by_wait_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_wait_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$io_global_by_wait_by_latency` AS SELECT 
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`,
- 1 AS `read_latency`,
- 1 AS `write_latency`,
- 1 AS `misc_latency`,
- 1 AS `count_read`,
- 1 AS `total_read`,
- 1 AS `avg_read`,
- 1 AS `count_write`,
- 1 AS `total_written`,
- 1 AS `avg_written`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$latest_file_io`
---
-
-DROP TABLE IF EXISTS `x$latest_file_io`;
-/*!50001 DROP VIEW IF EXISTS `x$latest_file_io`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$latest_file_io` AS SELECT 
- 1 AS `thread`,
- 1 AS `file`,
- 1 AS `latency`,
- 1 AS `operation`,
- 1 AS `requested`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$memory_by_host_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `x$memory_by_host_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `x$memory_by_host_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$memory_by_host_by_current_bytes` AS SELECT 
- 1 AS `host`,
- 1 AS `current_count_used`,
- 1 AS `current_allocated`,
- 1 AS `current_avg_alloc`,
- 1 AS `current_max_alloc`,
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$memory_by_thread_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `x$memory_by_thread_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `x$memory_by_thread_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$memory_by_thread_by_current_bytes` AS SELECT 
- 1 AS `thread_id`,
- 1 AS `user`,
- 1 AS `current_count_used`,
- 1 AS `current_allocated`,
- 1 AS `current_avg_alloc`,
- 1 AS `current_max_alloc`,
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$memory_by_user_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `x$memory_by_user_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `x$memory_by_user_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$memory_by_user_by_current_bytes` AS SELECT 
- 1 AS `user`,
- 1 AS `current_count_used`,
- 1 AS `current_allocated`,
- 1 AS `current_avg_alloc`,
- 1 AS `current_max_alloc`,
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$memory_global_by_current_bytes`
---
-
-DROP TABLE IF EXISTS `x$memory_global_by_current_bytes`;
-/*!50001 DROP VIEW IF EXISTS `x$memory_global_by_current_bytes`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$memory_global_by_current_bytes` AS SELECT 
- 1 AS `event_name`,
- 1 AS `current_count`,
- 1 AS `current_alloc`,
- 1 AS `current_avg_alloc`,
- 1 AS `high_count`,
- 1 AS `high_alloc`,
- 1 AS `high_avg_alloc`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$memory_global_total`
---
-
-DROP TABLE IF EXISTS `x$memory_global_total`;
-/*!50001 DROP VIEW IF EXISTS `x$memory_global_total`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$memory_global_total` AS SELECT 
- 1 AS `total_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$processlist`
---
-
-DROP TABLE IF EXISTS `x$processlist`;
-/*!50001 DROP VIEW IF EXISTS `x$processlist`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$processlist` AS SELECT 
- 1 AS `thd_id`,
- 1 AS `conn_id`,
- 1 AS `user`,
- 1 AS `db`,
- 1 AS `command`,
- 1 AS `state`,
- 1 AS `time`,
- 1 AS `current_statement`,
- 1 AS `execution_engine`,
- 1 AS `statement_latency`,
- 1 AS `progress`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_examined`,
- 1 AS `rows_sent`,
- 1 AS `rows_affected`,
- 1 AS `tmp_tables`,
- 1 AS `tmp_disk_tables`,
- 1 AS `full_scan`,
- 1 AS `last_statement`,
- 1 AS `last_statement_latency`,
- 1 AS `current_memory`,
- 1 AS `last_wait`,
- 1 AS `last_wait_latency`,
- 1 AS `source`,
- 1 AS `trx_latency`,
- 1 AS `trx_state`,
- 1 AS `trx_autocommit`,
- 1 AS `pid`,
- 1 AS `program_name`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$ps_digest_95th_percentile_by_avg_us`
---
-
-DROP TABLE IF EXISTS `x$ps_digest_95th_percentile_by_avg_us`;
-/*!50001 DROP VIEW IF EXISTS `x$ps_digest_95th_percentile_by_avg_us`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$ps_digest_95th_percentile_by_avg_us` AS SELECT 
- 1 AS `avg_us`,
- 1 AS `percentile`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$ps_digest_avg_latency_distribution`
---
-
-DROP TABLE IF EXISTS `x$ps_digest_avg_latency_distribution`;
-/*!50001 DROP VIEW IF EXISTS `x$ps_digest_avg_latency_distribution`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$ps_digest_avg_latency_distribution` AS SELECT 
- 1 AS `cnt`,
- 1 AS `avg_us`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$ps_schema_table_statistics_io`
---
-
-DROP TABLE IF EXISTS `x$ps_schema_table_statistics_io`;
-/*!50001 DROP VIEW IF EXISTS `x$ps_schema_table_statistics_io`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$ps_schema_table_statistics_io` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `count_read`,
- 1 AS `sum_number_of_bytes_read`,
- 1 AS `sum_timer_read`,
- 1 AS `count_write`,
- 1 AS `sum_number_of_bytes_write`,
- 1 AS `sum_timer_write`,
- 1 AS `count_misc`,
- 1 AS `sum_timer_misc`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$schema_flattened_keys`
---
-
-DROP TABLE IF EXISTS `x$schema_flattened_keys`;
-/*!50001 DROP VIEW IF EXISTS `x$schema_flattened_keys`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$schema_flattened_keys` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `index_name`,
- 1 AS `non_unique`,
- 1 AS `subpart_exists`,
- 1 AS `index_columns`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$schema_index_statistics`
---
-
-DROP TABLE IF EXISTS `x$schema_index_statistics`;
-/*!50001 DROP VIEW IF EXISTS `x$schema_index_statistics`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$schema_index_statistics` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `index_name`,
- 1 AS `rows_selected`,
- 1 AS `select_latency`,
- 1 AS `rows_inserted`,
- 1 AS `insert_latency`,
- 1 AS `rows_updated`,
- 1 AS `update_latency`,
- 1 AS `rows_deleted`,
- 1 AS `delete_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$schema_table_lock_waits`
---
-
-DROP TABLE IF EXISTS `x$schema_table_lock_waits`;
-/*!50001 DROP VIEW IF EXISTS `x$schema_table_lock_waits`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$schema_table_lock_waits` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `object_name`,
- 1 AS `waiting_thread_id`,
- 1 AS `waiting_pid`,
- 1 AS `waiting_account`,
- 1 AS `waiting_lock_type`,
- 1 AS `waiting_lock_duration`,
- 1 AS `waiting_query`,
- 1 AS `waiting_query_secs`,
- 1 AS `waiting_query_rows_affected`,
- 1 AS `waiting_query_rows_examined`,
- 1 AS `blocking_thread_id`,
- 1 AS `blocking_pid`,
- 1 AS `blocking_account`,
- 1 AS `blocking_lock_type`,
- 1 AS `blocking_lock_duration`,
- 1 AS `sql_kill_blocking_query`,
- 1 AS `sql_kill_blocking_connection`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$schema_table_statistics`
---
-
-DROP TABLE IF EXISTS `x$schema_table_statistics`;
-/*!50001 DROP VIEW IF EXISTS `x$schema_table_statistics`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$schema_table_statistics` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `total_latency`,
- 1 AS `rows_fetched`,
- 1 AS `fetch_latency`,
- 1 AS `rows_inserted`,
- 1 AS `insert_latency`,
- 1 AS `rows_updated`,
- 1 AS `update_latency`,
- 1 AS `rows_deleted`,
- 1 AS `delete_latency`,
- 1 AS `io_read_requests`,
- 1 AS `io_read`,
- 1 AS `io_read_latency`,
- 1 AS `io_write_requests`,
- 1 AS `io_write`,
- 1 AS `io_write_latency`,
- 1 AS `io_misc_requests`,
- 1 AS `io_misc_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$schema_table_statistics_with_buffer`
---
-
-DROP TABLE IF EXISTS `x$schema_table_statistics_with_buffer`;
-/*!50001 DROP VIEW IF EXISTS `x$schema_table_statistics_with_buffer`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$schema_table_statistics_with_buffer` AS SELECT 
- 1 AS `table_schema`,
- 1 AS `table_name`,
- 1 AS `rows_fetched`,
- 1 AS `fetch_latency`,
- 1 AS `rows_inserted`,
- 1 AS `insert_latency`,
- 1 AS `rows_updated`,
- 1 AS `update_latency`,
- 1 AS `rows_deleted`,
- 1 AS `delete_latency`,
- 1 AS `io_read_requests`,
- 1 AS `io_read`,
- 1 AS `io_read_latency`,
- 1 AS `io_write_requests`,
- 1 AS `io_write`,
- 1 AS `io_write_latency`,
- 1 AS `io_misc_requests`,
- 1 AS `io_misc_latency`,
- 1 AS `innodb_buffer_allocated`,
- 1 AS `innodb_buffer_data`,
- 1 AS `innodb_buffer_free`,
- 1 AS `innodb_buffer_pages`,
- 1 AS `innodb_buffer_pages_hashed`,
- 1 AS `innodb_buffer_pages_old`,
- 1 AS `innodb_buffer_rows_cached`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$schema_tables_with_full_table_scans`
---
-
-DROP TABLE IF EXISTS `x$schema_tables_with_full_table_scans`;
-/*!50001 DROP VIEW IF EXISTS `x$schema_tables_with_full_table_scans`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$schema_tables_with_full_table_scans` AS SELECT 
- 1 AS `object_schema`,
- 1 AS `object_name`,
- 1 AS `rows_full_scanned`,
- 1 AS `latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$session`
---
-
-DROP TABLE IF EXISTS `x$session`;
-/*!50001 DROP VIEW IF EXISTS `x$session`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$session` AS SELECT 
- 1 AS `thd_id`,
- 1 AS `conn_id`,
- 1 AS `user`,
- 1 AS `db`,
- 1 AS `command`,
- 1 AS `state`,
- 1 AS `time`,
- 1 AS `current_statement`,
- 1 AS `execution_engine`,
- 1 AS `statement_latency`,
- 1 AS `progress`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_examined`,
- 1 AS `rows_sent`,
- 1 AS `rows_affected`,
- 1 AS `tmp_tables`,
- 1 AS `tmp_disk_tables`,
- 1 AS `full_scan`,
- 1 AS `last_statement`,
- 1 AS `last_statement_latency`,
- 1 AS `current_memory`,
- 1 AS `last_wait`,
- 1 AS `last_wait_latency`,
- 1 AS `source`,
- 1 AS `trx_latency`,
- 1 AS `trx_state`,
- 1 AS `trx_autocommit`,
- 1 AS `pid`,
- 1 AS `program_name`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$statement_analysis`
---
-
-DROP TABLE IF EXISTS `x$statement_analysis`;
-/*!50001 DROP VIEW IF EXISTS `x$statement_analysis`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$statement_analysis` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `full_scan`,
- 1 AS `exec_count`,
- 1 AS `exec_secondary_count`,
- 1 AS `err_count`,
- 1 AS `warn_count`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `avg_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_sent_avg`,
- 1 AS `rows_examined`,
- 1 AS `rows_examined_avg`,
- 1 AS `rows_affected`,
- 1 AS `rows_affected_avg`,
- 1 AS `tmp_tables`,
- 1 AS `tmp_disk_tables`,
- 1 AS `rows_sorted`,
- 1 AS `sort_merge_passes`,
- 1 AS `max_controlled_memory`,
- 1 AS `max_total_memory`,
- 1 AS `digest`,
- 1 AS `first_seen`,
- 1 AS `last_seen`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$statements_with_errors_or_warnings`
---
-
-DROP TABLE IF EXISTS `x$statements_with_errors_or_warnings`;
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_errors_or_warnings`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$statements_with_errors_or_warnings` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `errors`,
- 1 AS `error_pct`,
- 1 AS `warnings`,
- 1 AS `warning_pct`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$statements_with_full_table_scans`
---
-
-DROP TABLE IF EXISTS `x$statements_with_full_table_scans`;
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_full_table_scans`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$statements_with_full_table_scans` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `total_latency`,
- 1 AS `no_index_used_count`,
- 1 AS `no_good_index_used_count`,
- 1 AS `no_index_used_pct`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_sent_avg`,
- 1 AS `rows_examined_avg`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$statements_with_runtimes_in_95th_percentile`
---
-
-DROP TABLE IF EXISTS `x$statements_with_runtimes_in_95th_percentile`;
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_runtimes_in_95th_percentile`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$statements_with_runtimes_in_95th_percentile` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `full_scan`,
- 1 AS `exec_count`,
- 1 AS `err_count`,
- 1 AS `warn_count`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `avg_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_sent_avg`,
- 1 AS `rows_examined`,
- 1 AS `rows_examined_avg`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$statements_with_sorting`
---
-
-DROP TABLE IF EXISTS `x$statements_with_sorting`;
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_sorting`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$statements_with_sorting` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `total_latency`,
- 1 AS `sort_merge_passes`,
- 1 AS `avg_sort_merges`,
- 1 AS `sorts_using_scans`,
- 1 AS `sort_using_range`,
- 1 AS `rows_sorted`,
- 1 AS `avg_rows_sorted`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$statements_with_temp_tables`
---
-
-DROP TABLE IF EXISTS `x$statements_with_temp_tables`;
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_temp_tables`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$statements_with_temp_tables` AS SELECT 
- 1 AS `query`,
- 1 AS `db`,
- 1 AS `exec_count`,
- 1 AS `total_latency`,
- 1 AS `memory_tmp_tables`,
- 1 AS `disk_tmp_tables`,
- 1 AS `avg_tmp_tables_per_query`,
- 1 AS `tmp_tables_to_disk_pct`,
- 1 AS `first_seen`,
- 1 AS `last_seen`,
- 1 AS `digest`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$user_summary`
---
-
-DROP TABLE IF EXISTS `x$user_summary`;
-/*!50001 DROP VIEW IF EXISTS `x$user_summary`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$user_summary` AS SELECT 
- 1 AS `user`,
- 1 AS `statements`,
- 1 AS `statement_latency`,
- 1 AS `statement_avg_latency`,
- 1 AS `table_scans`,
- 1 AS `file_ios`,
- 1 AS `file_io_latency`,
- 1 AS `current_connections`,
- 1 AS `total_connections`,
- 1 AS `unique_hosts`,
- 1 AS `current_memory`,
- 1 AS `total_memory_allocated`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$user_summary_by_file_io`
---
-
-DROP TABLE IF EXISTS `x$user_summary_by_file_io`;
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_file_io`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$user_summary_by_file_io` AS SELECT 
- 1 AS `user`,
- 1 AS `ios`,
- 1 AS `io_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$user_summary_by_file_io_type`
---
-
-DROP TABLE IF EXISTS `x$user_summary_by_file_io_type`;
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_file_io_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$user_summary_by_file_io_type` AS SELECT 
- 1 AS `user`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$user_summary_by_stages`
---
-
-DROP TABLE IF EXISTS `x$user_summary_by_stages`;
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_stages`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$user_summary_by_stages` AS SELECT 
- 1 AS `user`,
- 1 AS `event_name`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$user_summary_by_statement_latency`
---
-
-DROP TABLE IF EXISTS `x$user_summary_by_statement_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_statement_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$user_summary_by_statement_latency` AS SELECT 
- 1 AS `user`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$user_summary_by_statement_type`
---
-
-DROP TABLE IF EXISTS `x$user_summary_by_statement_type`;
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_statement_type`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$user_summary_by_statement_type` AS SELECT 
- 1 AS `user`,
- 1 AS `statement`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `max_latency`,
- 1 AS `lock_latency`,
- 1 AS `cpu_latency`,
- 1 AS `rows_sent`,
- 1 AS `rows_examined`,
- 1 AS `rows_affected`,
- 1 AS `full_scans`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$wait_classes_global_by_avg_latency`
---
-
-DROP TABLE IF EXISTS `x$wait_classes_global_by_avg_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$wait_classes_global_by_avg_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$wait_classes_global_by_avg_latency` AS SELECT 
- 1 AS `event_class`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$wait_classes_global_by_latency`
---
-
-DROP TABLE IF EXISTS `x$wait_classes_global_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$wait_classes_global_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$wait_classes_global_by_latency` AS SELECT 
- 1 AS `event_class`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `min_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$waits_by_host_by_latency`
---
-
-DROP TABLE IF EXISTS `x$waits_by_host_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$waits_by_host_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$waits_by_host_by_latency` AS SELECT 
- 1 AS `host`,
- 1 AS `event`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$waits_by_user_by_latency`
---
-
-DROP TABLE IF EXISTS `x$waits_by_user_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$waits_by_user_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$waits_by_user_by_latency` AS SELECT 
- 1 AS `user`,
- 1 AS `event`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Temporary view structure for view `x$waits_global_by_latency`
---
-
-DROP TABLE IF EXISTS `x$waits_global_by_latency`;
-/*!50001 DROP VIEW IF EXISTS `x$waits_global_by_latency`*/;
-SET @saved_cs_client     = @@character_set_client;
-/*!50503 SET character_set_client = utf8mb4 */;
-/*!50001 CREATE VIEW `x$waits_global_by_latency` AS SELECT 
- 1 AS `events`,
- 1 AS `total`,
- 1 AS `total_latency`,
- 1 AS `avg_latency`,
- 1 AS `max_latency`*/;
-SET character_set_client = @saved_cs_client;
-
---
--- Final view structure for view `host_summary`
---
-
-/*!50001 DROP VIEW IF EXISTS `host_summary`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `host_summary` (`host`,`statements`,`statement_latency`,`statement_avg_latency`,`table_scans`,`file_ios`,`file_io_latency`,`current_connections`,`total_connections`,`unique_users`,`current_memory`,`total_memory_allocated`) AS select if((`performance_schema`.`accounts`.`HOST` is null),'background',`performance_schema`.`accounts`.`HOST`) AS `host`,sum(`stmt`.`total`) AS `statements`,format_pico_time(sum(`stmt`.`total_latency`)) AS `statement_latency`,format_pico_time(ifnull((sum(`stmt`.`total_latency`) / nullif(sum(`stmt`.`total`),0)),0)) AS `statement_avg_latency`,sum(`stmt`.`full_scans`) AS `table_scans`,sum(`io`.`ios`) AS `file_ios`,format_pico_time(sum(`io`.`io_latency`)) AS `file_io_latency`,sum(`performance_schema`.`accounts`.`CURRENT_CONNECTIONS`) AS `current_connections`,sum(`performance_schema`.`accounts`.`TOTAL_CONNECTIONS`) AS `total_connections`,count(distinct `performance_schema`.`accounts`.`USER`) AS `unique_users`,format_bytes(sum(`mem`.`current_allocated`)) AS `current_memory`,format_bytes(sum(`mem`.`total_allocated`)) AS `total_memory_allocated` from (((`performance_schema`.`accounts` join `x$host_summary_by_statement_latency` `stmt` on((`performance_schema`.`accounts`.`HOST` = `stmt`.`host`))) join `x$host_summary_by_file_io` `io` on((`performance_schema`.`accounts`.`HOST` = `io`.`host`))) join `x$memory_by_host_by_current_bytes` `mem` on((`performance_schema`.`accounts`.`HOST` = `mem`.`host`))) group by if((`performance_schema`.`accounts`.`HOST` is null),'background',`performance_schema`.`accounts`.`HOST`) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `host_summary_by_file_io`
---
-
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_file_io`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `host_summary_by_file_io` (`host`,`ios`,`io_latency`) AS select if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) AS `host`,sum(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR`) AS `ios`,format_pico_time(sum(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`)) AS `io_latency` from `performance_schema`.`events_waits_summary_by_host_by_event_name` where (`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') group by if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) order by sum(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `host_summary_by_file_io_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_file_io_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `host_summary_by_file_io_type` (`host`,`event_name`,`total`,`total_latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) AS `host`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency` from `performance_schema`.`events_waits_summary_by_host_by_event_name` where ((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` like 'wait/io/file%') and (`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR` > 0)) order by if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `host_summary_by_stages`
---
-
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_stages`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `host_summary_by_stages` (`host`,`event_name`,`total`,`total_latency`,`avg_latency`) AS select if((`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST`) AS `host`,`performance_schema`.`events_stages_summary_by_host_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_stages_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_stages_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_stages_summary_by_host_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency` from `performance_schema`.`events_stages_summary_by_host_by_event_name` where (`performance_schema`.`events_stages_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_stages_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `host_summary_by_statement_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_statement_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `host_summary_by_statement_latency` (`host`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`) AS `host`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`COUNT_STAR`) AS `total`,format_pico_time(sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`)) AS `total_latency`,format_pico_time(max(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`MAX_TIMER_WAIT`)) AS `max_latency`,format_pico_time(sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_LOCK_TIME`)) AS `lock_latency`,format_pico_time(sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_CPU_TIME`)) AS `cpu_latency`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_SENT`) AS `rows_sent`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_EXAMINED`) AS `rows_examined`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_AFFECTED`) AS `rows_affected`,(sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_INDEX_USED`) + sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_GOOD_INDEX_USED`)) AS `full_scans` from `performance_schema`.`events_statements_summary_by_host_by_event_name` group by if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`) order by sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `host_summary_by_statement_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `host_summary_by_statement_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `host_summary_by_statement_type` (`host`,`statement`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`) AS `host`,substring_index(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`EVENT_NAME`,'/',-(1)) AS `statement`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_LOCK_TIME`) AS `lock_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_CPU_TIME`) AS `cpu_latency`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_SENT` AS `rows_sent`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_EXAMINED` AS `rows_examined`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_AFFECTED` AS `rows_affected`,(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_INDEX_USED` + `performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_GOOD_INDEX_USED`) AS `full_scans` from `performance_schema`.`events_statements_summary_by_host_by_event_name` where (`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `innodb_buffer_stats_by_schema`
---
-
-/*!50001 DROP VIEW IF EXISTS `innodb_buffer_stats_by_schema`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `innodb_buffer_stats_by_schema` (`object_schema`,`allocated`,`data`,`pages`,`pages_hashed`,`pages_old`,`rows_cached`) AS select if((locate('.',`ibp`.`TABLE_NAME`) = 0),'InnoDB System',replace(substring_index(`ibp`.`TABLE_NAME`,'.',1),'`','')) AS `object_schema`,format_bytes(sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`))) AS `allocated`,format_bytes(sum(`ibp`.`DATA_SIZE`)) AS `data`,count(`ibp`.`PAGE_NUMBER`) AS `pages`,count(if((`ibp`.`IS_HASHED` = 'YES'),1,NULL)) AS `pages_hashed`,count(if((`ibp`.`IS_OLD` = 'YES'),1,NULL)) AS `pages_old`,round((sum(`ibp`.`NUMBER_RECORDS`) / count(distinct `ibp`.`INDEX_NAME`)),0) AS `rows_cached` from `information_schema`.`INNODB_BUFFER_PAGE` `ibp` where (`ibp`.`TABLE_NAME` is not null) group by `object_schema` order by sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`)) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `innodb_buffer_stats_by_table`
---
-
-/*!50001 DROP VIEW IF EXISTS `innodb_buffer_stats_by_table`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `innodb_buffer_stats_by_table` (`object_schema`,`object_name`,`allocated`,`data`,`pages`,`pages_hashed`,`pages_old`,`rows_cached`) AS select if((locate('.',`ibp`.`TABLE_NAME`) = 0),'InnoDB System',replace(substring_index(`ibp`.`TABLE_NAME`,'.',1),'`','')) AS `object_schema`,replace(substring_index(`ibp`.`TABLE_NAME`,'.',-(1)),'`','') AS `object_name`,format_bytes(sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`))) AS `allocated`,format_bytes(sum(`ibp`.`DATA_SIZE`)) AS `data`,count(`ibp`.`PAGE_NUMBER`) AS `pages`,count(if((`ibp`.`IS_HASHED` = 'YES'),1,NULL)) AS `pages_hashed`,count(if((`ibp`.`IS_OLD` = 'YES'),1,NULL)) AS `pages_old`,round((sum(`ibp`.`NUMBER_RECORDS`) / count(distinct `ibp`.`INDEX_NAME`)),0) AS `rows_cached` from `information_schema`.`INNODB_BUFFER_PAGE` `ibp` where (`ibp`.`TABLE_NAME` is not null) group by `object_schema`,`object_name` order by sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`)) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `innodb_lock_waits`
---
-
-/*!50001 DROP VIEW IF EXISTS `innodb_lock_waits`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `innodb_lock_waits` (`wait_started`,`wait_age`,`wait_age_secs`,`locked_table`,`locked_table_schema`,`locked_table_name`,`locked_table_partition`,`locked_table_subpartition`,`locked_index`,`locked_type`,`waiting_trx_id`,`waiting_trx_started`,`waiting_trx_age`,`waiting_trx_rows_locked`,`waiting_trx_rows_modified`,`waiting_pid`,`waiting_query`,`waiting_lock_id`,`waiting_lock_mode`,`blocking_trx_id`,`blocking_pid`,`blocking_query`,`blocking_lock_id`,`blocking_lock_mode`,`blocking_trx_started`,`blocking_trx_age`,`blocking_trx_rows_locked`,`blocking_trx_rows_modified`,`sql_kill_blocking_query`,`sql_kill_blocking_connection`) AS select `r`.`trx_wait_started` AS `wait_started`,timediff(now(),`r`.`trx_wait_started`) AS `wait_age`,timestampdiff(SECOND,`r`.`trx_wait_started`,now()) AS `wait_age_secs`,concat(`sys`.`quote_identifier`(`rl`.`OBJECT_SCHEMA`),'.',`sys`.`quote_identifier`(`rl`.`OBJECT_NAME`)) AS `locked_table`,`rl`.`OBJECT_SCHEMA` AS `locked_table_schema`,`rl`.`OBJECT_NAME` AS `locked_table_name`,`rl`.`PARTITION_NAME` AS `locked_table_partition`,`rl`.`SUBPARTITION_NAME` AS `locked_table_subpartition`,`rl`.`INDEX_NAME` AS `locked_index`,`rl`.`LOCK_TYPE` AS `locked_type`,`r`.`trx_id` AS `waiting_trx_id`,`r`.`trx_started` AS `waiting_trx_started`,timediff(now(),`r`.`trx_started`) AS `waiting_trx_age`,`r`.`trx_rows_locked` AS `waiting_trx_rows_locked`,`r`.`trx_rows_modified` AS `waiting_trx_rows_modified`,`r`.`trx_mysql_thread_id` AS `waiting_pid`,`sys`.`format_statement`(`r`.`trx_query`) AS `waiting_query`,`rl`.`ENGINE_LOCK_ID` AS `waiting_lock_id`,`rl`.`LOCK_MODE` AS `waiting_lock_mode`,`b`.`trx_id` AS `blocking_trx_id`,`b`.`trx_mysql_thread_id` AS `blocking_pid`,`sys`.`format_statement`(`b`.`trx_query`) AS `blocking_query`,`bl`.`ENGINE_LOCK_ID` AS `blocking_lock_id`,`bl`.`LOCK_MODE` AS `blocking_lock_mode`,`b`.`trx_started` AS `blocking_trx_started`,timediff(now(),`b`.`trx_started`) AS `blocking_trx_age`,`b`.`trx_rows_locked` AS `blocking_trx_rows_locked`,`b`.`trx_rows_modified` AS `blocking_trx_rows_modified`,concat('KILL QUERY ',`b`.`trx_mysql_thread_id`) AS `sql_kill_blocking_query`,concat('KILL ',`b`.`trx_mysql_thread_id`) AS `sql_kill_blocking_connection` from ((((`performance_schema`.`data_lock_waits` `w` join `information_schema`.`INNODB_TRX` `b` on((`b`.`trx_id` = cast(`w`.`BLOCKING_ENGINE_TRANSACTION_ID` as char charset utf8mb4)))) join `information_schema`.`INNODB_TRX` `r` on((`r`.`trx_id` = cast(`w`.`REQUESTING_ENGINE_TRANSACTION_ID` as char charset utf8mb4)))) join `performance_schema`.`data_locks` `bl` on(((`bl`.`ENGINE_LOCK_ID` = `w`.`BLOCKING_ENGINE_LOCK_ID`) and (`bl`.`ENGINE` = `w`.`ENGINE`)))) join `performance_schema`.`data_locks` `rl` on(((`rl`.`ENGINE_LOCK_ID` = `w`.`REQUESTING_ENGINE_LOCK_ID`) and (`rl`.`ENGINE` = `w`.`ENGINE`)))) order by `r`.`trx_wait_started` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `io_by_thread_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `io_by_thread_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `io_by_thread_by_latency` (`user`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`,`thread_id`,`processlist_id`) AS select if((`performance_schema`.`threads`.`PROCESSLIST_ID` is null),substring_index(`performance_schema`.`threads`.`NAME`,'/',-(1)),concat(`performance_schema`.`threads`.`PROCESSLIST_USER`,'@',`performance_schema`.`threads`.`PROCESSLIST_HOST`)) AS `user`,sum(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`COUNT_STAR`) AS `total`,format_pico_time(sum(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`SUM_TIMER_WAIT`)) AS `total_latency`,format_pico_time(min(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`MIN_TIMER_WAIT`)) AS `min_latency`,format_pico_time(avg(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`AVG_TIMER_WAIT`)) AS `avg_latency`,format_pico_time(max(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`MAX_TIMER_WAIT`)) AS `max_latency`,`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`THREAD_ID` AS `thread_id`,`performance_schema`.`threads`.`PROCESSLIST_ID` AS `processlist_id` from (`performance_schema`.`events_waits_summary_by_thread_by_event_name` left join `performance_schema`.`threads` on((`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`THREAD_ID` = `performance_schema`.`threads`.`THREAD_ID`))) where ((`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') and (`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`SUM_TIMER_WAIT` > 0)) group by `performance_schema`.`events_waits_summary_by_thread_by_event_name`.`THREAD_ID`,`performance_schema`.`threads`.`PROCESSLIST_ID`,`user` order by sum(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `io_global_by_file_by_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `io_global_by_file_by_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `io_global_by_file_by_bytes` (`file`,`count_read`,`total_read`,`avg_read`,`count_write`,`total_written`,`avg_write`,`total`,`write_pct`) AS select `sys`.`format_path`(`performance_schema`.`file_summary_by_instance`.`FILE_NAME`) AS `file`,`performance_schema`.`file_summary_by_instance`.`COUNT_READ` AS `count_read`,format_bytes(`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ`) AS `total_read`,format_bytes(ifnull((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` / nullif(`performance_schema`.`file_summary_by_instance`.`COUNT_READ`,0)),0)) AS `avg_read`,`performance_schema`.`file_summary_by_instance`.`COUNT_WRITE` AS `count_write`,format_bytes(`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`) AS `total_written`,format_bytes(ifnull((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE` / nullif(`performance_schema`.`file_summary_by_instance`.`COUNT_WRITE`,0)),0.00)) AS `avg_write`,format_bytes((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` + `performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`)) AS `total`,ifnull(round((100 - ((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` / nullif((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` + `performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`),0)) * 100)),2),0.00) AS `write_pct` from `performance_schema`.`file_summary_by_instance` order by (`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` + `performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `io_global_by_file_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `io_global_by_file_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `io_global_by_file_by_latency` (`file`,`total`,`total_latency`,`count_read`,`read_latency`,`count_write`,`write_latency`,`count_misc`,`misc_latency`) AS select `sys`.`format_path`(`performance_schema`.`file_summary_by_instance`.`FILE_NAME`) AS `file`,`performance_schema`.`file_summary_by_instance`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_WAIT`) AS `total_latency`,`performance_schema`.`file_summary_by_instance`.`COUNT_READ` AS `count_read`,format_pico_time(`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_READ`) AS `read_latency`,`performance_schema`.`file_summary_by_instance`.`COUNT_WRITE` AS `count_write`,format_pico_time(`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_WRITE`) AS `write_latency`,`performance_schema`.`file_summary_by_instance`.`COUNT_MISC` AS `count_misc`,format_pico_time(`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_MISC`) AS `misc_latency` from `performance_schema`.`file_summary_by_instance` order by `performance_schema`.`file_summary_by_instance`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `io_global_by_wait_by_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `io_global_by_wait_by_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `io_global_by_wait_by_bytes` (`event_name`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`,`count_read`,`total_read`,`avg_read`,`count_write`,`total_written`,`avg_written`,`total_requested`) AS select substring_index(`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME`,'/',-(2)) AS `event_name`,`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`MIN_TIMER_WAIT`) AS `min_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency`,`performance_schema`.`file_summary_by_event_name`.`COUNT_READ` AS `count_read`,format_bytes(`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ`) AS `total_read`,format_bytes(ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_READ`,0)),0)) AS `avg_read`,`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE` AS `count_write`,format_bytes(`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE`) AS `total_written`,format_bytes(ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE`,0)),0)) AS `avg_written`,format_bytes((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` + `performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ`)) AS `total_requested` from `performance_schema`.`file_summary_by_event_name` where ((`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') and (`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` > 0)) order by (`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` + `performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `io_global_by_wait_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `io_global_by_wait_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `io_global_by_wait_by_latency` (`event_name`,`total`,`total_latency`,`avg_latency`,`max_latency`,`read_latency`,`write_latency`,`misc_latency`,`count_read`,`total_read`,`avg_read`,`count_write`,`total_written`,`avg_written`) AS select substring_index(`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME`,'/',-(2)) AS `event_name`,`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_READ`) AS `read_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WRITE`) AS `write_latency`,format_pico_time(`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_MISC`) AS `misc_latency`,`performance_schema`.`file_summary_by_event_name`.`COUNT_READ` AS `count_read`,format_bytes(`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ`) AS `total_read`,format_bytes(ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_READ`,0)),0)) AS `avg_read`,`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE` AS `count_write`,format_bytes(`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE`) AS `total_written`,format_bytes(ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE`,0)),0)) AS `avg_written` from `performance_schema`.`file_summary_by_event_name` where ((`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') and (`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` > 0)) order by `performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `latest_file_io`
---
-
-/*!50001 DROP VIEW IF EXISTS `latest_file_io`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `latest_file_io` (`thread`,`file`,`latency`,`operation`,`requested`) AS select if((`information_schema`.`processlist`.`ID` is null),concat(substring_index(`performance_schema`.`threads`.`NAME`,'/',-(1)),':',`performance_schema`.`events_waits_history_long`.`THREAD_ID`),concat(`information_schema`.`processlist`.`USER`,'@',`information_schema`.`processlist`.`HOST`,':',`information_schema`.`processlist`.`ID`)) AS `thread`,`sys`.`format_path`(`performance_schema`.`events_waits_history_long`.`OBJECT_NAME`) AS `file`,format_pico_time(`performance_schema`.`events_waits_history_long`.`TIMER_WAIT`) AS `latency`,`performance_schema`.`events_waits_history_long`.`OPERATION` AS `operation`,format_bytes(`performance_schema`.`events_waits_history_long`.`NUMBER_OF_BYTES`) AS `requested` from ((`performance_schema`.`events_waits_history_long` join `performance_schema`.`threads` on((`performance_schema`.`events_waits_history_long`.`THREAD_ID` = `performance_schema`.`threads`.`THREAD_ID`))) left join `information_schema`.`PROCESSLIST` on((`performance_schema`.`threads`.`PROCESSLIST_ID` = `information_schema`.`processlist`.`ID`))) where ((`performance_schema`.`events_waits_history_long`.`OBJECT_NAME` is not null) and (`performance_schema`.`events_waits_history_long`.`EVENT_NAME` like 'wait/io/file/%')) order by `performance_schema`.`events_waits_history_long`.`TIMER_START` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `memory_by_host_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `memory_by_host_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `memory_by_host_by_current_bytes` (`host`,`current_count_used`,`current_allocated`,`current_avg_alloc`,`current_max_alloc`,`total_allocated`) AS select if((`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST`) AS `host`,sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_COUNT_USED`) AS `current_count_used`,format_bytes(sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`)) AS `current_allocated`,format_bytes(ifnull((sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) / nullif(sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_COUNT_USED`),0)),0)) AS `current_avg_alloc`,format_bytes(max(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`)) AS `current_max_alloc`,format_bytes(sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`SUM_NUMBER_OF_BYTES_ALLOC`)) AS `total_allocated` from `performance_schema`.`memory_summary_by_host_by_event_name` group by if((`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST`) order by sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `memory_by_thread_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `memory_by_thread_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `memory_by_thread_by_current_bytes` (`thread_id`,`user`,`current_count_used`,`current_allocated`,`current_avg_alloc`,`current_max_alloc`,`total_allocated`) AS select `mt`.`THREAD_ID` AS `thread_id`,if((`t`.`NAME` = 'thread/sql/one_connection'),concat(`t`.`PROCESSLIST_USER`,'@',`t`.`PROCESSLIST_HOST`),replace(`t`.`NAME`,'thread/','')) AS `user`,sum(`mt`.`CURRENT_COUNT_USED`) AS `current_count_used`,format_bytes(sum(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`)) AS `current_allocated`,format_bytes(ifnull((sum(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`) / nullif(sum(`mt`.`CURRENT_COUNT_USED`),0)),0)) AS `current_avg_alloc`,format_bytes(max(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`)) AS `current_max_alloc`,format_bytes(sum(`mt`.`SUM_NUMBER_OF_BYTES_ALLOC`)) AS `total_allocated` from (`performance_schema`.`memory_summary_by_thread_by_event_name` `mt` join `performance_schema`.`threads` `t` on((`mt`.`THREAD_ID` = `t`.`THREAD_ID`))) group by `mt`.`THREAD_ID`,if((`t`.`NAME` = 'thread/sql/one_connection'),concat(`t`.`PROCESSLIST_USER`,'@',`t`.`PROCESSLIST_HOST`),replace(`t`.`NAME`,'thread/','')) order by sum(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `memory_by_user_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `memory_by_user_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `memory_by_user_by_current_bytes` (`user`,`current_count_used`,`current_allocated`,`current_avg_alloc`,`current_max_alloc`,`total_allocated`) AS select if((`performance_schema`.`memory_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`memory_summary_by_user_by_event_name`.`USER`) AS `user`,sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_COUNT_USED`) AS `current_count_used`,format_bytes(sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`)) AS `current_allocated`,format_bytes(ifnull((sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) / nullif(sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_COUNT_USED`),0)),0)) AS `current_avg_alloc`,format_bytes(max(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`)) AS `current_max_alloc`,format_bytes(sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`SUM_NUMBER_OF_BYTES_ALLOC`)) AS `total_allocated` from `performance_schema`.`memory_summary_by_user_by_event_name` group by if((`performance_schema`.`memory_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`memory_summary_by_user_by_event_name`.`USER`) order by sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `memory_global_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `memory_global_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `memory_global_by_current_bytes` (`event_name`,`current_count`,`current_alloc`,`current_avg_alloc`,`high_count`,`high_alloc`,`high_avg_alloc`) AS select `performance_schema`.`memory_summary_global_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_COUNT_USED` AS `current_count`,format_bytes(`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `current_alloc`,format_bytes(ifnull((`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED` / nullif(`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_COUNT_USED`,0)),0)) AS `current_avg_alloc`,`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_COUNT_USED` AS `high_count`,format_bytes(`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_NUMBER_OF_BYTES_USED`) AS `high_alloc`,format_bytes(ifnull((`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_NUMBER_OF_BYTES_USED` / nullif(`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_COUNT_USED`,0)),0)) AS `high_avg_alloc` from `performance_schema`.`memory_summary_global_by_event_name` where (`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED` > 0) order by `performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `memory_global_total`
---
-
-/*!50001 DROP VIEW IF EXISTS `memory_global_total`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `memory_global_total` (`total_allocated`) AS select format_bytes(sum(`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`)) AS `total_allocated` from `performance_schema`.`memory_summary_global_by_event_name` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `metrics`
---
-
-/*!50001 DROP VIEW IF EXISTS `metrics`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `metrics` (`Variable_name`,`Variable_value`,`Type`,`Enabled`) AS select lower(`performance_schema`.`global_status`.`VARIABLE_NAME`) AS `Variable_name`,`performance_schema`.`global_status`.`VARIABLE_VALUE` AS `Variable_value`,'Global Status' AS `Type`,'YES' AS `Enabled` from `performance_schema`.`global_status` union all select `information_schema`.`innodb_metrics`.`NAME` AS `Variable_name`,`information_schema`.`innodb_metrics`.`COUNT` AS `Variable_value`,concat('InnoDB Metrics - ',`information_schema`.`innodb_metrics`.`SUBSYSTEM`) AS `Type`,if((`information_schema`.`innodb_metrics`.`STATUS` = 'enabled'),'YES','NO') AS `Enabled` from `information_schema`.`INNODB_METRICS` where (`information_schema`.`innodb_metrics`.`NAME` not in ('lock_row_lock_time','lock_row_lock_time_avg','lock_row_lock_time_max','lock_row_lock_waits','buffer_pool_reads','buffer_pool_read_requests','buffer_pool_write_requests','buffer_pool_wait_free','buffer_pool_read_ahead','buffer_pool_read_ahead_evicted','buffer_pool_pages_total','buffer_pool_pages_misc','buffer_pool_pages_data','buffer_pool_bytes_data','buffer_pool_pages_dirty','buffer_pool_bytes_dirty','buffer_pool_pages_free','buffer_pages_created','buffer_pages_written','buffer_pages_read','buffer_data_reads','buffer_data_written','file_num_open_files','os_log_bytes_written','os_log_fsyncs','os_log_pending_fsyncs','os_log_pending_writes','log_waits','log_write_requests','log_writes','innodb_dblwr_writes','innodb_dblwr_pages_written','innodb_page_size')) union all select 'memory_current_allocated' AS `Variable_name`,sum(`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `Variable_value`,'Performance Schema' AS `Type`,if(((select count(0) from `performance_schema`.`setup_instruments` where ((`performance_schema`.`setup_instruments`.`NAME` like 'memory/%') and (`performance_schema`.`setup_instruments`.`ENABLED` = 'YES'))) = 0),'NO',if(((select count(0) from `performance_schema`.`setup_instruments` where ((`performance_schema`.`setup_instruments`.`NAME` like 'memory/%') and (`performance_schema`.`setup_instruments`.`ENABLED` = 'NO'))) = 0),'YES','PARTIAL')) AS `Enabled` from `performance_schema`.`memory_summary_global_by_event_name` union all select 'memory_total_allocated' AS `Variable_name`,sum(`performance_schema`.`memory_summary_global_by_event_name`.`SUM_NUMBER_OF_BYTES_ALLOC`) AS `Variable_value`,'Performance Schema' AS `Type`,if(((select count(0) from `performance_schema`.`setup_instruments` where ((`performance_schema`.`setup_instruments`.`NAME` like 'memory/%') and (`performance_schema`.`setup_instruments`.`ENABLED` = 'YES'))) = 0),'NO',if(((select count(0) from `performance_schema`.`setup_instruments` where ((`performance_schema`.`setup_instruments`.`NAME` like 'memory/%') and (`performance_schema`.`setup_instruments`.`ENABLED` = 'NO'))) = 0),'YES','PARTIAL')) AS `Enabled` from `performance_schema`.`memory_summary_global_by_event_name` union all select 'NOW()' AS `Variable_name`,now(3) AS `Variable_value`,'System Time' AS `Type`,'YES' AS `Enabled` union all select 'UNIX_TIMESTAMP()' AS `Variable_name`,round(unix_timestamp(now(3)),3) AS `Variable_value`,'System Time' AS `Type`,'YES' AS `Enabled` order by `Type`,`Variable_name` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `processlist`
---
-
-/*!50001 DROP VIEW IF EXISTS `processlist`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `processlist` (`thd_id`,`conn_id`,`user`,`db`,`command`,`state`,`time`,`current_statement`,`execution_engine`,`statement_latency`,`progress`,`lock_latency`,`cpu_latency`,`rows_examined`,`rows_sent`,`rows_affected`,`tmp_tables`,`tmp_disk_tables`,`full_scan`,`last_statement`,`last_statement_latency`,`current_memory`,`last_wait`,`last_wait_latency`,`source`,`trx_latency`,`trx_state`,`trx_autocommit`,`pid`,`program_name`) AS select `pps`.`THREAD_ID` AS `thd_id`,`pps`.`PROCESSLIST_ID` AS `conn_id`,if((`pps`.`NAME` in ('thread/sql/one_connection','thread/thread_pool/tp_one_connection')),concat(`pps`.`PROCESSLIST_USER`,'@',`pps`.`PROCESSLIST_HOST`),replace(`pps`.`NAME`,'thread/','')) AS `user`,`pps`.`PROCESSLIST_DB` AS `db`,`pps`.`PROCESSLIST_COMMAND` AS `command`,`pps`.`PROCESSLIST_STATE` AS `state`,`pps`.`PROCESSLIST_TIME` AS `time`,`sys`.`format_statement`(`pps`.`PROCESSLIST_INFO`) AS `current_statement`,`pps`.`EXECUTION_ENGINE` AS `execution_engine`,if((`esc`.`END_EVENT_ID` is null),format_pico_time(`esc`.`TIMER_WAIT`),NULL) AS `statement_latency`,if((`esc`.`END_EVENT_ID` is null),round((100 * (`estc`.`WORK_COMPLETED` / `estc`.`WORK_ESTIMATED`)),2),NULL) AS `progress`,format_pico_time(`esc`.`LOCK_TIME`) AS `lock_latency`,format_pico_time(`esc`.`CPU_TIME`) AS `cpu_latency`,`esc`.`ROWS_EXAMINED` AS `rows_examined`,`esc`.`ROWS_SENT` AS `rows_sent`,`esc`.`ROWS_AFFECTED` AS `rows_affected`,`esc`.`CREATED_TMP_TABLES` AS `tmp_tables`,`esc`.`CREATED_TMP_DISK_TABLES` AS `tmp_disk_tables`,if(((`esc`.`NO_GOOD_INDEX_USED` > 0) or (`esc`.`NO_INDEX_USED` > 0)),'YES','NO') AS `full_scan`,if((`esc`.`END_EVENT_ID` is not null),`sys`.`format_statement`(`esc`.`SQL_TEXT`),NULL) AS `last_statement`,if((`esc`.`END_EVENT_ID` is not null),format_pico_time(`esc`.`TIMER_WAIT`),NULL) AS `last_statement_latency`,format_bytes(`mem`.`current_allocated`) AS `current_memory`,`ewc`.`EVENT_NAME` AS `last_wait`,if(((`ewc`.`END_EVENT_ID` is null) and (`ewc`.`EVENT_NAME` is not null)),'Still Waiting',format_pico_time(`ewc`.`TIMER_WAIT`)) AS `last_wait_latency`,`ewc`.`SOURCE` AS `source`,format_pico_time(`etc`.`TIMER_WAIT`) AS `trx_latency`,`etc`.`STATE` AS `trx_state`,`etc`.`AUTOCOMMIT` AS `trx_autocommit`,`conattr_pid`.`ATTR_VALUE` AS `pid`,`conattr_progname`.`ATTR_VALUE` AS `program_name` from (((((((`performance_schema`.`threads` `pps` left join `performance_schema`.`events_waits_current` `ewc` on((`pps`.`THREAD_ID` = `ewc`.`THREAD_ID`))) left join `performance_schema`.`events_stages_current` `estc` on((`pps`.`THREAD_ID` = `estc`.`THREAD_ID`))) left join `performance_schema`.`events_statements_current` `esc` on((`pps`.`THREAD_ID` = `esc`.`THREAD_ID`))) left join `performance_schema`.`events_transactions_current` `etc` on((`pps`.`THREAD_ID` = `etc`.`THREAD_ID`))) left join `x$memory_by_thread_by_current_bytes` `mem` on((`pps`.`THREAD_ID` = `mem`.`thread_id`))) left join `performance_schema`.`session_connect_attrs` `conattr_pid` on(((`conattr_pid`.`PROCESSLIST_ID` = `pps`.`PROCESSLIST_ID`) and (`conattr_pid`.`ATTR_NAME` = '_pid')))) left join `performance_schema`.`session_connect_attrs` `conattr_progname` on(((`conattr_progname`.`PROCESSLIST_ID` = `pps`.`PROCESSLIST_ID`) and (`conattr_progname`.`ATTR_NAME` = 'program_name')))) order by `pps`.`PROCESSLIST_TIME` desc,`last_wait_latency` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `ps_check_lost_instrumentation`
---
-
-/*!50001 DROP VIEW IF EXISTS `ps_check_lost_instrumentation`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `ps_check_lost_instrumentation` (`variable_name`,`variable_value`) AS select `performance_schema`.`global_status`.`VARIABLE_NAME` AS `variable_name`,`performance_schema`.`global_status`.`VARIABLE_VALUE` AS `variable_value` from `performance_schema`.`global_status` where ((`performance_schema`.`global_status`.`VARIABLE_NAME` like 'perf%lost') and (`performance_schema`.`global_status`.`VARIABLE_VALUE` > 0)) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_auto_increment_columns`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_auto_increment_columns`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_auto_increment_columns` (`table_schema`,`table_name`,`column_name`,`data_type`,`column_type`,`is_signed`,`is_unsigned`,`max_value`,`auto_increment`,`auto_increment_ratio`) AS select `information_schema`.`columns`.`TABLE_SCHEMA` AS `TABLE_SCHEMA`,`information_schema`.`columns`.`TABLE_NAME` AS `TABLE_NAME`,`information_schema`.`columns`.`COLUMN_NAME` AS `COLUMN_NAME`,`information_schema`.`columns`.`DATA_TYPE` AS `DATA_TYPE`,`information_schema`.`columns`.`COLUMN_TYPE` AS `COLUMN_TYPE`,(locate('unsigned',`information_schema`.`columns`.`COLUMN_TYPE`) = 0) AS `is_signed`,(locate('unsigned',`information_schema`.`columns`.`COLUMN_TYPE`) > 0) AS `is_unsigned`,((case `information_schema`.`columns`.`DATA_TYPE` when 'tinyint' then 255 when 'smallint' then 65535 when 'mediumint' then 16777215 when 'int' then 4294967295 when 'bigint' then 18446744073709551615 end) >> if((locate('unsigned',`information_schema`.`columns`.`COLUMN_TYPE`) > 0),0,1)) AS `max_value`,`information_schema`.`tables`.`AUTO_INCREMENT` AS `AUTO_INCREMENT`,(`information_schema`.`tables`.`AUTO_INCREMENT` / ((case `information_schema`.`columns`.`DATA_TYPE` when 'tinyint' then 255 when 'smallint' then 65535 when 'mediumint' then 16777215 when 'int' then 4294967295 when 'bigint' then 18446744073709551615 end) >> if((locate('unsigned',`information_schema`.`columns`.`COLUMN_TYPE`) > 0),0,1))) AS `auto_increment_ratio` from (`information_schema`.`COLUMNS` join `information_schema`.`TABLES` on(((`information_schema`.`columns`.`TABLE_SCHEMA` = `information_schema`.`tables`.`TABLE_SCHEMA`) and (`information_schema`.`columns`.`TABLE_NAME` = `information_schema`.`tables`.`TABLE_NAME`)))) where ((`information_schema`.`columns`.`TABLE_SCHEMA` not in ('mysql','sys','INFORMATION_SCHEMA','performance_schema')) and (`information_schema`.`tables`.`TABLE_TYPE` = 'BASE TABLE') and (`information_schema`.`columns`.`EXTRA` = 'auto_increment')) order by (`information_schema`.`tables`.`AUTO_INCREMENT` / ((case `information_schema`.`columns`.`DATA_TYPE` when 'tinyint' then 255 when 'smallint' then 65535 when 'mediumint' then 16777215 when 'int' then 4294967295 when 'bigint' then 18446744073709551615 end) >> if((locate('unsigned',`information_schema`.`columns`.`COLUMN_TYPE`) > 0),0,1))) desc,((case `information_schema`.`columns`.`DATA_TYPE` when 'tinyint' then 255 when 'smallint' then 65535 when 'mediumint' then 16777215 when 'int' then 4294967295 when 'bigint' then 18446744073709551615 end) >> if((locate('unsigned',`information_schema`.`columns`.`COLUMN_TYPE`) > 0),0,1)) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_index_statistics`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_index_statistics`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_index_statistics` (`table_schema`,`table_name`,`index_name`,`rows_selected`,`select_latency`,`rows_inserted`,`insert_latency`,`rows_updated`,`update_latency`,`rows_deleted`,`delete_latency`) AS select `performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_SCHEMA` AS `table_schema`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_NAME` AS `table_name`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`INDEX_NAME` AS `index_name`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_FETCH` AS `rows_selected`,format_pico_time(`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_FETCH`) AS `select_latency`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_INSERT` AS `rows_inserted`,format_pico_time(`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_INSERT`) AS `insert_latency`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_UPDATE` AS `rows_updated`,format_pico_time(`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_UPDATE`) AS `update_latency`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_DELETE` AS `rows_deleted`,format_pico_time(`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_DELETE`) AS `delete_latency` from `performance_schema`.`table_io_waits_summary_by_index_usage` where (`performance_schema`.`table_io_waits_summary_by_index_usage`.`INDEX_NAME` is not null) order by `performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_object_overview`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_object_overview`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_object_overview` (`db`,`object_type`,`count`) AS select `information_schema`.`routines`.`ROUTINE_SCHEMA` AS `db`,`information_schema`.`routines`.`ROUTINE_TYPE` AS `object_type`,count(0) AS `count` from `information_schema`.`ROUTINES` group by `information_schema`.`routines`.`ROUTINE_SCHEMA`,`information_schema`.`routines`.`ROUTINE_TYPE` union select `information_schema`.`tables`.`TABLE_SCHEMA` AS `TABLE_SCHEMA`,`information_schema`.`tables`.`TABLE_TYPE` AS `TABLE_TYPE`,count(0) AS `COUNT(*)` from `information_schema`.`TABLES` group by `information_schema`.`tables`.`TABLE_SCHEMA`,`information_schema`.`tables`.`TABLE_TYPE` union select `information_schema`.`statistics`.`TABLE_SCHEMA` AS `TABLE_SCHEMA`,concat('INDEX (',`information_schema`.`statistics`.`INDEX_TYPE`,')') AS `CONCAT('INDEX (', INDEX_TYPE, ')')`,count(0) AS `COUNT(*)` from `information_schema`.`STATISTICS` group by `information_schema`.`statistics`.`TABLE_SCHEMA`,`information_schema`.`statistics`.`INDEX_TYPE` union select `information_schema`.`triggers`.`TRIGGER_SCHEMA` AS `TRIGGER_SCHEMA`,'TRIGGER' AS `TRIGGER`,count(0) AS `COUNT(*)` from `information_schema`.`TRIGGERS` group by `information_schema`.`triggers`.`TRIGGER_SCHEMA` union select `information_schema`.`events`.`EVENT_SCHEMA` AS `EVENT_SCHEMA`,'EVENT' AS `EVENT`,count(0) AS `COUNT(*)` from `information_schema`.`EVENTS` group by `information_schema`.`events`.`EVENT_SCHEMA` order by `db`,`object_type` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_redundant_indexes`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_redundant_indexes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_redundant_indexes` (`table_schema`,`table_name`,`redundant_index_name`,`redundant_index_columns`,`redundant_index_non_unique`,`dominant_index_name`,`dominant_index_columns`,`dominant_index_non_unique`,`subpart_exists`,`sql_drop_index`) AS select `redundant_keys`.`table_schema` AS `table_schema`,`redundant_keys`.`table_name` AS `table_name`,`redundant_keys`.`index_name` AS `redundant_index_name`,`redundant_keys`.`index_columns` AS `redundant_index_columns`,`redundant_keys`.`non_unique` AS `redundant_index_non_unique`,`dominant_keys`.`index_name` AS `dominant_index_name`,`dominant_keys`.`index_columns` AS `dominant_index_columns`,`dominant_keys`.`non_unique` AS `dominant_index_non_unique`,if(((0 <> `redundant_keys`.`subpart_exists`) or (0 <> `dominant_keys`.`subpart_exists`)),1,0) AS `subpart_exists`,concat('ALTER TABLE `',`redundant_keys`.`table_schema`,'`.`',`redundant_keys`.`table_name`,'` DROP INDEX `',`redundant_keys`.`index_name`,'`') AS `sql_drop_index` from (`x$schema_flattened_keys` `redundant_keys` join `x$schema_flattened_keys` `dominant_keys` on(((`redundant_keys`.`table_schema` = `dominant_keys`.`table_schema`) and (`redundant_keys`.`table_name` = `dominant_keys`.`table_name`)))) where ((`redundant_keys`.`index_name` <> `dominant_keys`.`index_name`) and (((`redundant_keys`.`index_columns` = `dominant_keys`.`index_columns`) and ((`redundant_keys`.`non_unique` > `dominant_keys`.`non_unique`) or ((`redundant_keys`.`non_unique` = `dominant_keys`.`non_unique`) and (if((`redundant_keys`.`index_name` = 'PRIMARY'),'',`redundant_keys`.`index_name`) > if((`dominant_keys`.`index_name` = 'PRIMARY'),'',`dominant_keys`.`index_name`))))) or ((locate(concat(`redundant_keys`.`index_columns`,','),`dominant_keys`.`index_columns`) = 1) and (`redundant_keys`.`non_unique` = 1)) or ((locate(concat(`dominant_keys`.`index_columns`,','),`redundant_keys`.`index_columns`) = 1) and (`dominant_keys`.`non_unique` = 0)))) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_table_lock_waits`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_table_lock_waits`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_table_lock_waits` (`object_schema`,`object_name`,`waiting_thread_id`,`waiting_pid`,`waiting_account`,`waiting_lock_type`,`waiting_lock_duration`,`waiting_query`,`waiting_query_secs`,`waiting_query_rows_affected`,`waiting_query_rows_examined`,`blocking_thread_id`,`blocking_pid`,`blocking_account`,`blocking_lock_type`,`blocking_lock_duration`,`sql_kill_blocking_query`,`sql_kill_blocking_connection`) AS select `g`.`OBJECT_SCHEMA` AS `object_schema`,`g`.`OBJECT_NAME` AS `object_name`,`pt`.`THREAD_ID` AS `waiting_thread_id`,`pt`.`PROCESSLIST_ID` AS `waiting_pid`,`sys`.`ps_thread_account`(`p`.`OWNER_THREAD_ID`) AS `waiting_account`,`p`.`LOCK_TYPE` AS `waiting_lock_type`,`p`.`LOCK_DURATION` AS `waiting_lock_duration`,`sys`.`format_statement`(`pt`.`PROCESSLIST_INFO`) AS `waiting_query`,`pt`.`PROCESSLIST_TIME` AS `waiting_query_secs`,`ps`.`ROWS_AFFECTED` AS `waiting_query_rows_affected`,`ps`.`ROWS_EXAMINED` AS `waiting_query_rows_examined`,`gt`.`THREAD_ID` AS `blocking_thread_id`,`gt`.`PROCESSLIST_ID` AS `blocking_pid`,`sys`.`ps_thread_account`(`g`.`OWNER_THREAD_ID`) AS `blocking_account`,`g`.`LOCK_TYPE` AS `blocking_lock_type`,`g`.`LOCK_DURATION` AS `blocking_lock_duration`,concat('KILL QUERY ',`gt`.`PROCESSLIST_ID`) AS `sql_kill_blocking_query`,concat('KILL ',`gt`.`PROCESSLIST_ID`) AS `sql_kill_blocking_connection` from (((((`performance_schema`.`metadata_locks` `g` join `performance_schema`.`metadata_locks` `p` on(((`g`.`OBJECT_TYPE` = `p`.`OBJECT_TYPE`) and (`g`.`OBJECT_SCHEMA` = `p`.`OBJECT_SCHEMA`) and (`g`.`OBJECT_NAME` = `p`.`OBJECT_NAME`) and (`g`.`LOCK_STATUS` = 'GRANTED') and (`p`.`LOCK_STATUS` = 'PENDING')))) join `performance_schema`.`threads` `gt` on((`g`.`OWNER_THREAD_ID` = `gt`.`THREAD_ID`))) join `performance_schema`.`threads` `pt` on((`p`.`OWNER_THREAD_ID` = `pt`.`THREAD_ID`))) left join `performance_schema`.`events_statements_current` `gs` on((`g`.`OWNER_THREAD_ID` = `gs`.`THREAD_ID`))) left join `performance_schema`.`events_statements_current` `ps` on((`p`.`OWNER_THREAD_ID` = `ps`.`THREAD_ID`))) where (`g`.`OBJECT_TYPE` = 'TABLE') */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_table_statistics`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_table_statistics`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_table_statistics` (`table_schema`,`table_name`,`total_latency`,`rows_fetched`,`fetch_latency`,`rows_inserted`,`insert_latency`,`rows_updated`,`update_latency`,`rows_deleted`,`delete_latency`,`io_read_requests`,`io_read`,`io_read_latency`,`io_write_requests`,`io_write`,`io_write_latency`,`io_misc_requests`,`io_misc_latency`) AS select `pst`.`OBJECT_SCHEMA` AS `table_schema`,`pst`.`OBJECT_NAME` AS `table_name`,format_pico_time(`pst`.`SUM_TIMER_WAIT`) AS `total_latency`,`pst`.`COUNT_FETCH` AS `rows_fetched`,format_pico_time(`pst`.`SUM_TIMER_FETCH`) AS `fetch_latency`,`pst`.`COUNT_INSERT` AS `rows_inserted`,format_pico_time(`pst`.`SUM_TIMER_INSERT`) AS `insert_latency`,`pst`.`COUNT_UPDATE` AS `rows_updated`,format_pico_time(`pst`.`SUM_TIMER_UPDATE`) AS `update_latency`,`pst`.`COUNT_DELETE` AS `rows_deleted`,format_pico_time(`pst`.`SUM_TIMER_DELETE`) AS `delete_latency`,`fsbi`.`count_read` AS `io_read_requests`,format_bytes(`fsbi`.`sum_number_of_bytes_read`) AS `io_read`,format_pico_time(`fsbi`.`sum_timer_read`) AS `io_read_latency`,`fsbi`.`count_write` AS `io_write_requests`,format_bytes(`fsbi`.`sum_number_of_bytes_write`) AS `io_write`,format_pico_time(`fsbi`.`sum_timer_write`) AS `io_write_latency`,`fsbi`.`count_misc` AS `io_misc_requests`,format_pico_time(`fsbi`.`sum_timer_misc`) AS `io_misc_latency` from (`performance_schema`.`table_io_waits_summary_by_table` `pst` left join `x$ps_schema_table_statistics_io` `fsbi` on(((`pst`.`OBJECT_SCHEMA` = `fsbi`.`table_schema`) and (`pst`.`OBJECT_NAME` = `fsbi`.`table_name`)))) order by `pst`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_table_statistics_with_buffer`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_table_statistics_with_buffer`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_table_statistics_with_buffer` (`table_schema`,`table_name`,`rows_fetched`,`fetch_latency`,`rows_inserted`,`insert_latency`,`rows_updated`,`update_latency`,`rows_deleted`,`delete_latency`,`io_read_requests`,`io_read`,`io_read_latency`,`io_write_requests`,`io_write`,`io_write_latency`,`io_misc_requests`,`io_misc_latency`,`innodb_buffer_allocated`,`innodb_buffer_data`,`innodb_buffer_free`,`innodb_buffer_pages`,`innodb_buffer_pages_hashed`,`innodb_buffer_pages_old`,`innodb_buffer_rows_cached`) AS select `pst`.`OBJECT_SCHEMA` AS `table_schema`,`pst`.`OBJECT_NAME` AS `table_name`,`pst`.`COUNT_FETCH` AS `rows_fetched`,format_pico_time(`pst`.`SUM_TIMER_FETCH`) AS `fetch_latency`,`pst`.`COUNT_INSERT` AS `rows_inserted`,format_pico_time(`pst`.`SUM_TIMER_INSERT`) AS `insert_latency`,`pst`.`COUNT_UPDATE` AS `rows_updated`,format_pico_time(`pst`.`SUM_TIMER_UPDATE`) AS `update_latency`,`pst`.`COUNT_DELETE` AS `rows_deleted`,format_pico_time(`pst`.`SUM_TIMER_DELETE`) AS `delete_latency`,`fsbi`.`count_read` AS `io_read_requests`,format_bytes(`fsbi`.`sum_number_of_bytes_read`) AS `io_read`,format_pico_time(`fsbi`.`sum_timer_read`) AS `io_read_latency`,`fsbi`.`count_write` AS `io_write_requests`,format_bytes(`fsbi`.`sum_number_of_bytes_write`) AS `io_write`,format_pico_time(`fsbi`.`sum_timer_write`) AS `io_write_latency`,`fsbi`.`count_misc` AS `io_misc_requests`,format_pico_time(`fsbi`.`sum_timer_misc`) AS `io_misc_latency`,format_bytes(`ibp`.`allocated`) AS `innodb_buffer_allocated`,format_bytes(`ibp`.`data`) AS `innodb_buffer_data`,format_bytes((`ibp`.`allocated` - `ibp`.`data`)) AS `innodb_buffer_free`,`ibp`.`pages` AS `innodb_buffer_pages`,`ibp`.`pages_hashed` AS `innodb_buffer_pages_hashed`,`ibp`.`pages_old` AS `innodb_buffer_pages_old`,`ibp`.`rows_cached` AS `innodb_buffer_rows_cached` from ((`performance_schema`.`table_io_waits_summary_by_table` `pst` left join `x$ps_schema_table_statistics_io` `fsbi` on(((`pst`.`OBJECT_SCHEMA` = `fsbi`.`table_schema`) and (`pst`.`OBJECT_NAME` = `fsbi`.`table_name`)))) left join `x$innodb_buffer_stats_by_table` `ibp` on(((`pst`.`OBJECT_SCHEMA` = `ibp`.`object_schema`) and (`pst`.`OBJECT_NAME` = `ibp`.`object_name`)))) order by `pst`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_tables_with_full_table_scans`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_tables_with_full_table_scans`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_tables_with_full_table_scans` (`object_schema`,`object_name`,`rows_full_scanned`,`latency`) AS select `performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_SCHEMA` AS `object_schema`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_NAME` AS `object_name`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_READ` AS `rows_full_scanned`,format_pico_time(`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_WAIT`) AS `latency` from `performance_schema`.`table_io_waits_summary_by_index_usage` where ((`performance_schema`.`table_io_waits_summary_by_index_usage`.`INDEX_NAME` is null) and (`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_READ` > 0)) order by `performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_READ` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `schema_unused_indexes`
---
-
-/*!50001 DROP VIEW IF EXISTS `schema_unused_indexes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `schema_unused_indexes` (`object_schema`,`object_name`,`index_name`) AS select `t`.`OBJECT_SCHEMA` AS `object_schema`,`t`.`OBJECT_NAME` AS `object_name`,`t`.`INDEX_NAME` AS `index_name` from (`performance_schema`.`table_io_waits_summary_by_index_usage` `t` join `information_schema`.`STATISTICS` `s` on(((`t`.`OBJECT_SCHEMA` = `information_schema`.`s`.`TABLE_SCHEMA`) and (`t`.`OBJECT_NAME` = `information_schema`.`s`.`TABLE_NAME`) and (`t`.`INDEX_NAME` = `information_schema`.`s`.`INDEX_NAME`)))) where ((`t`.`INDEX_NAME` is not null) and (`t`.`COUNT_STAR` = 0) and (`t`.`OBJECT_SCHEMA` <> 'mysql') and (`t`.`INDEX_NAME` <> 'PRIMARY') and (`information_schema`.`s`.`NON_UNIQUE` = 1) and (`information_schema`.`s`.`SEQ_IN_INDEX` = 1)) order by `t`.`OBJECT_SCHEMA`,`t`.`OBJECT_NAME` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `session`
---
-
-/*!50001 DROP VIEW IF EXISTS `session`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `session` AS select `processlist`.`thd_id` AS `thd_id`,`processlist`.`conn_id` AS `conn_id`,`processlist`.`user` AS `user`,`processlist`.`db` AS `db`,`processlist`.`command` AS `command`,`processlist`.`state` AS `state`,`processlist`.`time` AS `time`,`processlist`.`current_statement` AS `current_statement`,`processlist`.`execution_engine` AS `execution_engine`,`processlist`.`statement_latency` AS `statement_latency`,`processlist`.`progress` AS `progress`,`processlist`.`lock_latency` AS `lock_latency`,`processlist`.`cpu_latency` AS `cpu_latency`,`processlist`.`rows_examined` AS `rows_examined`,`processlist`.`rows_sent` AS `rows_sent`,`processlist`.`rows_affected` AS `rows_affected`,`processlist`.`tmp_tables` AS `tmp_tables`,`processlist`.`tmp_disk_tables` AS `tmp_disk_tables`,`processlist`.`full_scan` AS `full_scan`,`processlist`.`last_statement` AS `last_statement`,`processlist`.`last_statement_latency` AS `last_statement_latency`,`processlist`.`current_memory` AS `current_memory`,`processlist`.`last_wait` AS `last_wait`,`processlist`.`last_wait_latency` AS `last_wait_latency`,`processlist`.`source` AS `source`,`processlist`.`trx_latency` AS `trx_latency`,`processlist`.`trx_state` AS `trx_state`,`processlist`.`trx_autocommit` AS `trx_autocommit`,`processlist`.`pid` AS `pid`,`processlist`.`program_name` AS `program_name` from `processlist` where ((`processlist`.`conn_id` is not null) and (`processlist`.`command` <> 'Daemon')) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `session_ssl_status`
---
-
-/*!50001 DROP VIEW IF EXISTS `session_ssl_status`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `session_ssl_status` (`thread_id`,`ssl_version`,`ssl_cipher`,`ssl_sessions_reused`) AS select `sslver`.`THREAD_ID` AS `thread_id`,`sslver`.`VARIABLE_VALUE` AS `ssl_version`,`sslcip`.`VARIABLE_VALUE` AS `ssl_cipher`,`sslreuse`.`VARIABLE_VALUE` AS `ssl_sessions_reused` from ((`performance_schema`.`status_by_thread` `sslver` left join `performance_schema`.`status_by_thread` `sslcip` on(((`sslcip`.`THREAD_ID` = `sslver`.`THREAD_ID`) and (`sslcip`.`VARIABLE_NAME` = 'Ssl_cipher')))) left join `performance_schema`.`status_by_thread` `sslreuse` on(((`sslreuse`.`THREAD_ID` = `sslver`.`THREAD_ID`) and (`sslreuse`.`VARIABLE_NAME` = 'Ssl_sessions_reused')))) where (`sslver`.`VARIABLE_NAME` = 'Ssl_version') */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `statement_analysis`
---
-
-/*!50001 DROP VIEW IF EXISTS `statement_analysis`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `statement_analysis` (`query`,`db`,`full_scan`,`exec_count`,`err_count`,`warn_count`,`total_latency`,`max_latency`,`avg_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_sent_avg`,`rows_examined`,`rows_examined_avg`,`rows_affected`,`rows_affected_avg`,`tmp_tables`,`tmp_disk_tables`,`rows_sorted`,`sort_merge_passes`,`max_controlled_memory`,`max_total_memory`,`digest`,`first_seen`,`last_seen`) AS select `sys`.`format_statement`(`performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT`) AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,if(((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_GOOD_INDEX_USED` > 0) or (`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` > 0)),'*','') AS `full_scan`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` AS `err_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` AS `warn_count`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`MAX_TIMER_WAIT`) AS `max_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`AVG_TIMER_WAIT`) AS `avg_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`SUM_LOCK_TIME`) AS `lock_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`SUM_CPU_TIME`) AS `cpu_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` AS `rows_sent`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `rows_sent_avg`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` AS `rows_examined`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `rows_examined_avg`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_AFFECTED` AS `rows_affected`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_AFFECTED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `rows_affected_avg`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` AS `tmp_tables`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` AS `tmp_disk_tables`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` AS `rows_sorted`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_MERGE_PASSES` AS `sort_merge_passes`,format_bytes(`performance_schema`.`events_statements_summary_by_digest`.`MAX_CONTROLLED_MEMORY`) AS `max_controlled_memory`,format_bytes(`performance_schema`.`events_statements_summary_by_digest`.`MAX_TOTAL_MEMORY`) AS `max_total_memory`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen` from `performance_schema`.`events_statements_summary_by_digest` order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `statements_with_errors_or_warnings`
---
-
-/*!50001 DROP VIEW IF EXISTS `statements_with_errors_or_warnings`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `statements_with_errors_or_warnings` (`query`,`db`,`exec_count`,`errors`,`error_pct`,`warnings`,`warning_pct`,`first_seen`,`last_seen`,`digest`) AS select `sys`.`format_statement`(`performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT`) AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` AS `errors`,(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100) AS `error_pct`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` AS `warnings`,(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100) AS `warning_pct`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where ((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` > 0) or (`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` > 0)) order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` desc,`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `statements_with_full_table_scans`
---
-
-/*!50001 DROP VIEW IF EXISTS `statements_with_full_table_scans`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `statements_with_full_table_scans` (`query`,`db`,`exec_count`,`total_latency`,`no_index_used_count`,`no_good_index_used_count`,`no_index_used_pct`,`rows_sent`,`rows_examined`,`rows_sent_avg`,`rows_examined_avg`,`first_seen`,`last_seen`,`digest`) AS select `sys`.`format_statement`(`performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT`) AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT`) AS `total_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` AS `no_index_used_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_GOOD_INDEX_USED` AS `no_good_index_used_count`,round((ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100),0) AS `no_index_used_pct`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` AS `rows_sent`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` AS `rows_examined`,round((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` / `performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`),0) AS `rows_sent_avg`,round((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` / `performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`),0) AS `rows_examined_avg`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where (((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` > 0) or (`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_GOOD_INDEX_USED` > 0)) and (not((`performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT` like 'SHOW%')))) order by round((ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100),0) desc,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `statements_with_runtimes_in_95th_percentile`
---
-
-/*!50001 DROP VIEW IF EXISTS `statements_with_runtimes_in_95th_percentile`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `statements_with_runtimes_in_95th_percentile` (`query`,`db`,`full_scan`,`exec_count`,`err_count`,`warn_count`,`total_latency`,`max_latency`,`avg_latency`,`rows_sent`,`rows_sent_avg`,`rows_examined`,`rows_examined_avg`,`first_seen`,`last_seen`,`digest`) AS select `sys`.`format_statement`(`stmts`.`DIGEST_TEXT`) AS `query`,`stmts`.`SCHEMA_NAME` AS `db`,if(((`stmts`.`SUM_NO_GOOD_INDEX_USED` > 0) or (`stmts`.`SUM_NO_INDEX_USED` > 0)),'*','') AS `full_scan`,`stmts`.`COUNT_STAR` AS `exec_count`,`stmts`.`SUM_ERRORS` AS `err_count`,`stmts`.`SUM_WARNINGS` AS `warn_count`,format_pico_time(`stmts`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`stmts`.`MAX_TIMER_WAIT`) AS `max_latency`,format_pico_time(`stmts`.`AVG_TIMER_WAIT`) AS `avg_latency`,`stmts`.`SUM_ROWS_SENT` AS `rows_sent`,round(ifnull((`stmts`.`SUM_ROWS_SENT` / nullif(`stmts`.`COUNT_STAR`,0)),0),0) AS `rows_sent_avg`,`stmts`.`SUM_ROWS_EXAMINED` AS `rows_examined`,round(ifnull((`stmts`.`SUM_ROWS_EXAMINED` / nullif(`stmts`.`COUNT_STAR`,0)),0),0) AS `rows_examined_avg`,`stmts`.`FIRST_SEEN` AS `first_seen`,`stmts`.`LAST_SEEN` AS `last_seen`,`stmts`.`DIGEST` AS `digest` from (`performance_schema`.`events_statements_summary_by_digest` `stmts` join `x$ps_digest_95th_percentile_by_avg_us` `top_percentile` on((round((`stmts`.`AVG_TIMER_WAIT` / 1000000),0) >= `top_percentile`.`avg_us`))) order by `stmts`.`AVG_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `statements_with_sorting`
---
-
-/*!50001 DROP VIEW IF EXISTS `statements_with_sorting`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `statements_with_sorting` (`query`,`db`,`exec_count`,`total_latency`,`sort_merge_passes`,`avg_sort_merges`,`sorts_using_scans`,`sort_using_range`,`rows_sorted`,`avg_rows_sorted`,`first_seen`,`last_seen`,`digest`) AS select `sys`.`format_statement`(`performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT`) AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT`) AS `total_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_MERGE_PASSES` AS `sort_merge_passes`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_MERGE_PASSES` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `avg_sort_merges`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_SCAN` AS `sorts_using_scans`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_RANGE` AS `sort_using_range`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` AS `rows_sorted`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `avg_rows_sorted`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where (`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` > 0) order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `statements_with_temp_tables`
---
-
-/*!50001 DROP VIEW IF EXISTS `statements_with_temp_tables`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `statements_with_temp_tables` (`query`,`db`,`exec_count`,`total_latency`,`memory_tmp_tables`,`disk_tmp_tables`,`avg_tmp_tables_per_query`,`tmp_tables_to_disk_pct`,`first_seen`,`last_seen`,`digest`) AS select `sys`.`format_statement`(`performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT`) AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,format_pico_time(`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT`) AS `total_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` AS `memory_tmp_tables`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` AS `disk_tmp_tables`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `avg_tmp_tables_per_query`,round((ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES`,0)),0) * 100),0) AS `tmp_tables_to_disk_pct`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where (`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` > 0) order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` desc,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `user_summary`
---
-
-/*!50001 DROP VIEW IF EXISTS `user_summary`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `user_summary` (`user`,`statements`,`statement_latency`,`statement_avg_latency`,`table_scans`,`file_ios`,`file_io_latency`,`current_connections`,`total_connections`,`unique_hosts`,`current_memory`,`total_memory_allocated`) AS select if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) AS `user`,sum(`stmt`.`total`) AS `statements`,format_pico_time(sum(`stmt`.`total_latency`)) AS `statement_latency`,format_pico_time(ifnull((sum(`stmt`.`total_latency`) / nullif(sum(`stmt`.`total`),0)),0)) AS `statement_avg_latency`,sum(`stmt`.`full_scans`) AS `table_scans`,sum(`io`.`ios`) AS `file_ios`,format_pico_time(sum(`io`.`io_latency`)) AS `file_io_latency`,sum(`performance_schema`.`accounts`.`CURRENT_CONNECTIONS`) AS `current_connections`,sum(`performance_schema`.`accounts`.`TOTAL_CONNECTIONS`) AS `total_connections`,count(distinct `performance_schema`.`accounts`.`HOST`) AS `unique_hosts`,format_bytes(sum(`mem`.`current_allocated`)) AS `current_memory`,format_bytes(sum(`mem`.`total_allocated`)) AS `total_memory_allocated` from (((`performance_schema`.`accounts` left join `x$user_summary_by_statement_latency` `stmt` on((if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) = `stmt`.`user`))) left join `x$user_summary_by_file_io` `io` on((if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) = `io`.`user`))) left join `x$memory_by_user_by_current_bytes` `mem` on((if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) = `mem`.`user`))) group by if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) order by sum(`stmt`.`total_latency`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `user_summary_by_file_io`
---
-
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_file_io`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `user_summary_by_file_io` (`user`,`ios`,`io_latency`) AS select if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) AS `user`,sum(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR`) AS `ios`,format_pico_time(sum(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`)) AS `io_latency` from `performance_schema`.`events_waits_summary_by_user_by_event_name` where (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') group by if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) order by sum(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `user_summary_by_file_io_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_file_io_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `user_summary_by_file_io_type` (`user`,`event_name`,`total`,`latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) AS `user`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) AS `latency`,format_pico_time(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency` from `performance_schema`.`events_waits_summary_by_user_by_event_name` where ((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` like 'wait/io/file%') and (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR` > 0)) order by if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `user_summary_by_stages`
---
-
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_stages`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `user_summary_by_stages` (`user`,`event_name`,`total`,`total_latency`,`avg_latency`) AS select if((`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER`) AS `user`,`performance_schema`.`events_stages_summary_by_user_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_stages_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_stages_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_stages_summary_by_user_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency` from `performance_schema`.`events_stages_summary_by_user_by_event_name` where (`performance_schema`.`events_stages_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_stages_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `user_summary_by_statement_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_statement_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `user_summary_by_statement_latency` (`user`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`) AS `user`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`COUNT_STAR`) AS `total`,format_pico_time(sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`)) AS `total_latency`,format_pico_time(sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`MAX_TIMER_WAIT`)) AS `max_latency`,format_pico_time(sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_LOCK_TIME`)) AS `lock_latency`,format_pico_time(sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_CPU_TIME`)) AS `cpu_latency`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_SENT`) AS `rows_sent`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_EXAMINED`) AS `rows_examined`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_AFFECTED`) AS `rows_affected`,(sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_INDEX_USED`) + sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_GOOD_INDEX_USED`)) AS `full_scans` from `performance_schema`.`events_statements_summary_by_user_by_event_name` group by if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`) order by sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `user_summary_by_statement_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `user_summary_by_statement_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `user_summary_by_statement_type` (`user`,`statement`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`) AS `user`,substring_index(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`EVENT_NAME`,'/',-(1)) AS `statement`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_LOCK_TIME`) AS `lock_latency`,format_pico_time(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_CPU_TIME`) AS `cpu_latency`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_SENT` AS `rows_sent`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_EXAMINED` AS `rows_examined`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_AFFECTED` AS `rows_affected`,(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_INDEX_USED` + `performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_GOOD_INDEX_USED`) AS `full_scans` from `performance_schema`.`events_statements_summary_by_user_by_event_name` where (`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `version`
---
-
-/*!50001 DROP VIEW IF EXISTS `version`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `version` (`sys_version`,`mysql_version`) AS select '2.1.3' AS `sys_version`,version() AS `mysql_version` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `wait_classes_global_by_avg_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `wait_classes_global_by_avg_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `wait_classes_global_by_avg_latency` (`event_class`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`) AS select substring_index(`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME`,'/',3) AS `event_class`,sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`) AS `total`,format_pico_time(cast(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) as unsigned)) AS `total_latency`,format_pico_time(min(`performance_schema`.`events_waits_summary_global_by_event_name`.`MIN_TIMER_WAIT`)) AS `min_latency`,format_pico_time(ifnull((sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) / nullif(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`),0)),0)) AS `avg_latency`,format_pico_time(cast(max(`performance_schema`.`events_waits_summary_global_by_event_name`.`MAX_TIMER_WAIT`) as unsigned)) AS `max_latency` from `performance_schema`.`events_waits_summary_global_by_event_name` where ((`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` > 0) and (`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` <> 'idle')) group by `event_class` order by ifnull((sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) / nullif(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`),0)),0) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `wait_classes_global_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `wait_classes_global_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `wait_classes_global_by_latency` (`event_class`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`) AS select substring_index(`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME`,'/',3) AS `event_class`,sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`) AS `total`,format_pico_time(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`)) AS `total_latency`,format_pico_time(min(`performance_schema`.`events_waits_summary_global_by_event_name`.`MIN_TIMER_WAIT`)) AS `min_latency`,format_pico_time(ifnull((sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) / nullif(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`),0)),0)) AS `avg_latency`,format_pico_time(max(`performance_schema`.`events_waits_summary_global_by_event_name`.`MAX_TIMER_WAIT`)) AS `max_latency` from `performance_schema`.`events_waits_summary_global_by_event_name` where ((`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` > 0) and (`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` <> 'idle')) group by substring_index(`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME`,'/',3) order by sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `waits_by_host_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `waits_by_host_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `waits_by_host_by_latency` (`host`,`event`,`total`,`total_latency`,`avg_latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) AS `host`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` AS `event`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency`,format_pico_time(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency` from `performance_schema`.`events_waits_summary_by_host_by_event_name` where ((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` <> 'idle') and (`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` > 0)) order by if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `waits_by_user_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `waits_by_user_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `waits_by_user_by_latency` (`user`,`event`,`total`,`total_latency`,`avg_latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) AS `user`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` AS `event`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency`,format_pico_time(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency` from `performance_schema`.`events_waits_summary_by_user_by_event_name` where ((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` <> 'idle') and (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is not null) and (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` > 0)) order by if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `waits_global_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `waits_global_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `waits_global_by_latency` (`events`,`total`,`total_latency`,`avg_latency`,`max_latency`) AS select `performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` AS `event`,`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR` AS `total`,format_pico_time(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,format_pico_time(`performance_schema`.`events_waits_summary_global_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency`,format_pico_time(`performance_schema`.`events_waits_summary_global_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency` from `performance_schema`.`events_waits_summary_global_by_event_name` where ((`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` <> 'idle') and (`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` > 0)) order by `performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$host_summary`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$host_summary`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$host_summary` (`host`,`statements`,`statement_latency`,`statement_avg_latency`,`table_scans`,`file_ios`,`file_io_latency`,`current_connections`,`total_connections`,`unique_users`,`current_memory`,`total_memory_allocated`) AS select if((`performance_schema`.`accounts`.`HOST` is null),'background',`performance_schema`.`accounts`.`HOST`) AS `host`,sum(`stmt`.`total`) AS `statements`,sum(`stmt`.`total_latency`) AS `statement_latency`,(sum(`stmt`.`total_latency`) / sum(`stmt`.`total`)) AS `statement_avg_latency`,sum(`stmt`.`full_scans`) AS `table_scans`,sum(`io`.`ios`) AS `file_ios`,sum(`io`.`io_latency`) AS `file_io_latency`,sum(`performance_schema`.`accounts`.`CURRENT_CONNECTIONS`) AS `current_connections`,sum(`performance_schema`.`accounts`.`TOTAL_CONNECTIONS`) AS `total_connections`,count(distinct `performance_schema`.`accounts`.`USER`) AS `unique_users`,sum(`mem`.`current_allocated`) AS `current_memory`,sum(`mem`.`total_allocated`) AS `total_memory_allocated` from (((`performance_schema`.`accounts` join `x$host_summary_by_statement_latency` `stmt` on((`performance_schema`.`accounts`.`HOST` = `stmt`.`host`))) join `x$host_summary_by_file_io` `io` on((`performance_schema`.`accounts`.`HOST` = `io`.`host`))) join `x$memory_by_host_by_current_bytes` `mem` on((`performance_schema`.`accounts`.`HOST` = `mem`.`host`))) group by if((`performance_schema`.`accounts`.`HOST` is null),'background',`performance_schema`.`accounts`.`HOST`) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$host_summary_by_file_io`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_file_io`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$host_summary_by_file_io` (`host`,`ios`,`io_latency`) AS select if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) AS `host`,sum(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR`) AS `ios`,sum(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) AS `io_latency` from `performance_schema`.`events_waits_summary_by_host_by_event_name` where (`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') group by if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) order by sum(`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$host_summary_by_file_io_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_file_io_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$host_summary_by_file_io_type` (`host`,`event_name`,`total`,`total_latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) AS `host`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency` from `performance_schema`.`events_waits_summary_by_host_by_event_name` where ((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` like 'wait/io/file%') and (`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR` > 0)) order by if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$host_summary_by_stages`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_stages`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$host_summary_by_stages` (`host`,`event_name`,`total`,`total_latency`,`avg_latency`) AS select if((`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST`) AS `host`,`performance_schema`.`events_stages_summary_by_host_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_stages_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_stages_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_stages_summary_by_host_by_event_name`.`AVG_TIMER_WAIT` AS `avg_latency` from `performance_schema`.`events_stages_summary_by_host_by_event_name` where (`performance_schema`.`events_stages_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_stages_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_stages_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$host_summary_by_statement_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_statement_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$host_summary_by_statement_latency` (`host`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`) AS `host`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`COUNT_STAR`) AS `total`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,max(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_LOCK_TIME`) AS `lock_latency`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_CPU_TIME`) AS `cpu_latency`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_SENT`) AS `rows_sent`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_EXAMINED`) AS `rows_examined`,sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_AFFECTED`) AS `rows_affected`,(sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_INDEX_USED`) + sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_GOOD_INDEX_USED`)) AS `full_scans` from `performance_schema`.`events_statements_summary_by_host_by_event_name` group by if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`) order by sum(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$host_summary_by_statement_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$host_summary_by_statement_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$host_summary_by_statement_type` (`host`,`statement`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`) AS `host`,substring_index(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`EVENT_NAME`,'/',-(1)) AS `statement`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_LOCK_TIME` AS `lock_latency`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_CPU_TIME` AS `cpu_latency`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_SENT` AS `rows_sent`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_EXAMINED` AS `rows_examined`,`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_ROWS_AFFECTED` AS `rows_affected`,(`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_INDEX_USED` + `performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_NO_GOOD_INDEX_USED`) AS `full_scans` from `performance_schema`.`events_statements_summary_by_host_by_event_name` where (`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_statements_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_statements_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$innodb_buffer_stats_by_schema`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$innodb_buffer_stats_by_schema`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$innodb_buffer_stats_by_schema` (`object_schema`,`allocated`,`data`,`pages`,`pages_hashed`,`pages_old`,`rows_cached`) AS select if((locate('.',`ibp`.`TABLE_NAME`) = 0),'InnoDB System',replace(substring_index(`ibp`.`TABLE_NAME`,'.',1),'`','')) AS `object_schema`,sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`)) AS `allocated`,sum(`ibp`.`DATA_SIZE`) AS `data`,count(`ibp`.`PAGE_NUMBER`) AS `pages`,count(if((`ibp`.`IS_HASHED` = 'YES'),1,NULL)) AS `pages_hashed`,count(if((`ibp`.`IS_OLD` = 'YES'),1,NULL)) AS `pages_old`,round(ifnull((sum(`ibp`.`NUMBER_RECORDS`) / nullif(count(distinct `ibp`.`INDEX_NAME`),0)),0),0) AS `rows_cached` from `information_schema`.`INNODB_BUFFER_PAGE` `ibp` where (`ibp`.`TABLE_NAME` is not null) group by `object_schema` order by sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`)) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$innodb_buffer_stats_by_table`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$innodb_buffer_stats_by_table`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$innodb_buffer_stats_by_table` (`object_schema`,`object_name`,`allocated`,`data`,`pages`,`pages_hashed`,`pages_old`,`rows_cached`) AS select if((locate('.',`ibp`.`TABLE_NAME`) = 0),'InnoDB System',replace(substring_index(`ibp`.`TABLE_NAME`,'.',1),'`','')) AS `object_schema`,replace(substring_index(`ibp`.`TABLE_NAME`,'.',-(1)),'`','') AS `object_name`,sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`)) AS `allocated`,sum(`ibp`.`DATA_SIZE`) AS `data`,count(`ibp`.`PAGE_NUMBER`) AS `pages`,count(if((`ibp`.`IS_HASHED` = 'YES'),1,NULL)) AS `pages_hashed`,count(if((`ibp`.`IS_OLD` = 'YES'),1,NULL)) AS `pages_old`,round(ifnull((sum(`ibp`.`NUMBER_RECORDS`) / nullif(count(distinct `ibp`.`INDEX_NAME`),0)),0),0) AS `rows_cached` from `information_schema`.`INNODB_BUFFER_PAGE` `ibp` where (`ibp`.`TABLE_NAME` is not null) group by `object_schema`,`object_name` order by sum(if((`ibp`.`COMPRESSED_SIZE` = 0),16384,`ibp`.`COMPRESSED_SIZE`)) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$innodb_lock_waits`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$innodb_lock_waits`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$innodb_lock_waits` (`wait_started`,`wait_age`,`wait_age_secs`,`locked_table`,`locked_table_schema`,`locked_table_name`,`locked_table_partition`,`locked_table_subpartition`,`locked_index`,`locked_type`,`waiting_trx_id`,`waiting_trx_started`,`waiting_trx_age`,`waiting_trx_rows_locked`,`waiting_trx_rows_modified`,`waiting_pid`,`waiting_query`,`waiting_lock_id`,`waiting_lock_mode`,`blocking_trx_id`,`blocking_pid`,`blocking_query`,`blocking_lock_id`,`blocking_lock_mode`,`blocking_trx_started`,`blocking_trx_age`,`blocking_trx_rows_locked`,`blocking_trx_rows_modified`,`sql_kill_blocking_query`,`sql_kill_blocking_connection`) AS select `r`.`trx_wait_started` AS `wait_started`,timediff(now(),`r`.`trx_wait_started`) AS `wait_age`,timestampdiff(SECOND,`r`.`trx_wait_started`,now()) AS `wait_age_secs`,concat(`sys`.`quote_identifier`(`rl`.`OBJECT_SCHEMA`),'.',`sys`.`quote_identifier`(`rl`.`OBJECT_NAME`)) AS `locked_table`,`rl`.`OBJECT_SCHEMA` AS `locked_table_schema`,`rl`.`OBJECT_NAME` AS `locked_table_name`,`rl`.`PARTITION_NAME` AS `locked_table_partition`,`rl`.`SUBPARTITION_NAME` AS `locked_table_subpartition`,`rl`.`INDEX_NAME` AS `locked_index`,`rl`.`LOCK_TYPE` AS `locked_type`,`r`.`trx_id` AS `waiting_trx_id`,`r`.`trx_started` AS `waiting_trx_started`,timediff(now(),`r`.`trx_started`) AS `waiting_trx_age`,`r`.`trx_rows_locked` AS `waiting_trx_rows_locked`,`r`.`trx_rows_modified` AS `waiting_trx_rows_modified`,`r`.`trx_mysql_thread_id` AS `waiting_pid`,`r`.`trx_query` AS `waiting_query`,`rl`.`ENGINE_LOCK_ID` AS `waiting_lock_id`,`rl`.`LOCK_MODE` AS `waiting_lock_mode`,`b`.`trx_id` AS `blocking_trx_id`,`b`.`trx_mysql_thread_id` AS `blocking_pid`,`b`.`trx_query` AS `blocking_query`,`bl`.`ENGINE_LOCK_ID` AS `blocking_lock_id`,`bl`.`LOCK_MODE` AS `blocking_lock_mode`,`b`.`trx_started` AS `blocking_trx_started`,timediff(now(),`b`.`trx_started`) AS `blocking_trx_age`,`b`.`trx_rows_locked` AS `blocking_trx_rows_locked`,`b`.`trx_rows_modified` AS `blocking_trx_rows_modified`,concat('KILL QUERY ',`b`.`trx_mysql_thread_id`) AS `sql_kill_blocking_query`,concat('KILL ',`b`.`trx_mysql_thread_id`) AS `sql_kill_blocking_connection` from ((((`performance_schema`.`data_lock_waits` `w` join `information_schema`.`INNODB_TRX` `b` on((`b`.`trx_id` = cast(`w`.`BLOCKING_ENGINE_TRANSACTION_ID` as char charset utf8mb4)))) join `information_schema`.`INNODB_TRX` `r` on((`r`.`trx_id` = cast(`w`.`REQUESTING_ENGINE_TRANSACTION_ID` as char charset utf8mb4)))) join `performance_schema`.`data_locks` `bl` on(((`bl`.`ENGINE_LOCK_ID` = `w`.`BLOCKING_ENGINE_LOCK_ID`) and (`bl`.`ENGINE` = `w`.`ENGINE`)))) join `performance_schema`.`data_locks` `rl` on(((`rl`.`ENGINE_LOCK_ID` = `w`.`REQUESTING_ENGINE_LOCK_ID`) and (`rl`.`ENGINE` = `w`.`ENGINE`)))) order by `r`.`trx_wait_started` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$io_by_thread_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$io_by_thread_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$io_by_thread_by_latency` (`user`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`,`thread_id`,`processlist_id`) AS select if((`performance_schema`.`threads`.`PROCESSLIST_ID` is null),substring_index(`performance_schema`.`threads`.`NAME`,'/',-(1)),concat(`performance_schema`.`threads`.`PROCESSLIST_USER`,'@',`performance_schema`.`threads`.`PROCESSLIST_HOST`)) AS `user`,sum(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`COUNT_STAR`) AS `total`,sum(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,min(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`MIN_TIMER_WAIT`) AS `min_latency`,avg(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`AVG_TIMER_WAIT`) AS `avg_latency`,max(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency`,`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`THREAD_ID` AS `thread_id`,`performance_schema`.`threads`.`PROCESSLIST_ID` AS `processlist_id` from (`performance_schema`.`events_waits_summary_by_thread_by_event_name` left join `performance_schema`.`threads` on((`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`THREAD_ID` = `performance_schema`.`threads`.`THREAD_ID`))) where ((`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') and (`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`SUM_TIMER_WAIT` > 0)) group by `performance_schema`.`events_waits_summary_by_thread_by_event_name`.`THREAD_ID`,`performance_schema`.`threads`.`PROCESSLIST_ID`,`user` order by sum(`performance_schema`.`events_waits_summary_by_thread_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$io_global_by_file_by_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_file_by_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$io_global_by_file_by_bytes` (`file`,`count_read`,`total_read`,`avg_read`,`count_write`,`total_written`,`avg_write`,`total`,`write_pct`) AS select `performance_schema`.`file_summary_by_instance`.`FILE_NAME` AS `file`,`performance_schema`.`file_summary_by_instance`.`COUNT_READ` AS `count_read`,`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` AS `total_read`,ifnull((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` / nullif(`performance_schema`.`file_summary_by_instance`.`COUNT_READ`,0)),0) AS `avg_read`,`performance_schema`.`file_summary_by_instance`.`COUNT_WRITE` AS `count_write`,`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE` AS `total_written`,ifnull((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE` / nullif(`performance_schema`.`file_summary_by_instance`.`COUNT_WRITE`,0)),0.00) AS `avg_write`,(`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` + `performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`) AS `total`,ifnull(round((100 - ((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` / nullif((`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` + `performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`),0)) * 100)),2),0.00) AS `write_pct` from `performance_schema`.`file_summary_by_instance` order by (`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ` + `performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$io_global_by_file_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_file_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$io_global_by_file_by_latency` (`file`,`total`,`total_latency`,`count_read`,`read_latency`,`count_write`,`write_latency`,`count_misc`,`misc_latency`) AS select `performance_schema`.`file_summary_by_instance`.`FILE_NAME` AS `file`,`performance_schema`.`file_summary_by_instance`.`COUNT_STAR` AS `total`,`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`file_summary_by_instance`.`COUNT_READ` AS `count_read`,`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_READ` AS `read_latency`,`performance_schema`.`file_summary_by_instance`.`COUNT_WRITE` AS `count_write`,`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_WRITE` AS `write_latency`,`performance_schema`.`file_summary_by_instance`.`COUNT_MISC` AS `count_misc`,`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_MISC` AS `misc_latency` from `performance_schema`.`file_summary_by_instance` order by `performance_schema`.`file_summary_by_instance`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$io_global_by_wait_by_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_wait_by_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$io_global_by_wait_by_bytes` (`event_name`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`,`count_read`,`total_read`,`avg_read`,`count_write`,`total_written`,`avg_written`,`total_requested`) AS select substring_index(`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME`,'/',-(2)) AS `event_name`,`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`file_summary_by_event_name`.`MIN_TIMER_WAIT` AS `min_latency`,`performance_schema`.`file_summary_by_event_name`.`AVG_TIMER_WAIT` AS `avg_latency`,`performance_schema`.`file_summary_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency`,`performance_schema`.`file_summary_by_event_name`.`COUNT_READ` AS `count_read`,`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ` AS `total_read`,ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_READ`,0)),0) AS `avg_read`,`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE` AS `count_write`,`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` AS `total_written`,ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE`,0)),0) AS `avg_written`,(`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` + `performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ`) AS `total_requested` from `performance_schema`.`file_summary_by_event_name` where ((`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') and (`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` > 0)) order by (`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` + `performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$io_global_by_wait_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$io_global_by_wait_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$io_global_by_wait_by_latency` (`event_name`,`total`,`total_latency`,`avg_latency`,`max_latency`,`read_latency`,`write_latency`,`misc_latency`,`count_read`,`total_read`,`avg_read`,`count_write`,`total_written`,`avg_written`) AS select substring_index(`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME`,'/',-(2)) AS `event_name`,`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`file_summary_by_event_name`.`AVG_TIMER_WAIT` AS `avg_latency`,`performance_schema`.`file_summary_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency`,`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_READ` AS `read_latency`,`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WRITE` AS `write_latency`,`performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_MISC` AS `misc_latency`,`performance_schema`.`file_summary_by_event_name`.`COUNT_READ` AS `count_read`,`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ` AS `total_read`,ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_READ` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_READ`,0)),0) AS `avg_read`,`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE` AS `count_write`,`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` AS `total_written`,ifnull((`performance_schema`.`file_summary_by_event_name`.`SUM_NUMBER_OF_BYTES_WRITE` / nullif(`performance_schema`.`file_summary_by_event_name`.`COUNT_WRITE`,0)),0) AS `avg_written` from `performance_schema`.`file_summary_by_event_name` where ((`performance_schema`.`file_summary_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') and (`performance_schema`.`file_summary_by_event_name`.`COUNT_STAR` > 0)) order by `performance_schema`.`file_summary_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$latest_file_io`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$latest_file_io`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$latest_file_io` (`thread`,`file`,`latency`,`operation`,`requested`) AS select if((`information_schema`.`processlist`.`ID` is null),concat(substring_index(`performance_schema`.`threads`.`NAME`,'/',-(1)),':',`performance_schema`.`events_waits_history_long`.`THREAD_ID`),concat(`information_schema`.`processlist`.`USER`,'@',`information_schema`.`processlist`.`HOST`,':',`information_schema`.`processlist`.`ID`)) AS `thread`,`performance_schema`.`events_waits_history_long`.`OBJECT_NAME` AS `file`,`performance_schema`.`events_waits_history_long`.`TIMER_WAIT` AS `latency`,`performance_schema`.`events_waits_history_long`.`OPERATION` AS `operation`,`performance_schema`.`events_waits_history_long`.`NUMBER_OF_BYTES` AS `requested` from ((`performance_schema`.`events_waits_history_long` join `performance_schema`.`threads` on((`performance_schema`.`events_waits_history_long`.`THREAD_ID` = `performance_schema`.`threads`.`THREAD_ID`))) left join `information_schema`.`PROCESSLIST` on((`performance_schema`.`threads`.`PROCESSLIST_ID` = `information_schema`.`processlist`.`ID`))) where ((`performance_schema`.`events_waits_history_long`.`OBJECT_NAME` is not null) and (`performance_schema`.`events_waits_history_long`.`EVENT_NAME` like 'wait/io/file/%')) order by `performance_schema`.`events_waits_history_long`.`TIMER_START` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$memory_by_host_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$memory_by_host_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$memory_by_host_by_current_bytes` (`host`,`current_count_used`,`current_allocated`,`current_avg_alloc`,`current_max_alloc`,`total_allocated`) AS select if((`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST`) AS `host`,sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_COUNT_USED`) AS `current_count_used`,sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `current_allocated`,ifnull((sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) / nullif(sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_COUNT_USED`),0)),0) AS `current_avg_alloc`,max(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `current_max_alloc`,sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`SUM_NUMBER_OF_BYTES_ALLOC`) AS `total_allocated` from `performance_schema`.`memory_summary_by_host_by_event_name` group by if((`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`memory_summary_by_host_by_event_name`.`HOST`) order by sum(`performance_schema`.`memory_summary_by_host_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$memory_by_thread_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$memory_by_thread_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$memory_by_thread_by_current_bytes` (`thread_id`,`user`,`current_count_used`,`current_allocated`,`current_avg_alloc`,`current_max_alloc`,`total_allocated`) AS select `t`.`THREAD_ID` AS `thread_id`,if((`t`.`NAME` = 'thread/sql/one_connection'),concat(`t`.`PROCESSLIST_USER`,'@',`t`.`PROCESSLIST_HOST`),replace(`t`.`NAME`,'thread/','')) AS `user`,sum(`mt`.`CURRENT_COUNT_USED`) AS `current_count_used`,sum(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `current_allocated`,ifnull((sum(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`) / nullif(sum(`mt`.`CURRENT_COUNT_USED`),0)),0) AS `current_avg_alloc`,max(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `current_max_alloc`,sum(`mt`.`SUM_NUMBER_OF_BYTES_ALLOC`) AS `total_allocated` from (`performance_schema`.`memory_summary_by_thread_by_event_name` `mt` join `performance_schema`.`threads` `t` on((`mt`.`THREAD_ID` = `t`.`THREAD_ID`))) group by `t`.`THREAD_ID`,if((`t`.`NAME` = 'thread/sql/one_connection'),concat(`t`.`PROCESSLIST_USER`,'@',`t`.`PROCESSLIST_HOST`),replace(`t`.`NAME`,'thread/','')) order by sum(`mt`.`CURRENT_NUMBER_OF_BYTES_USED`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$memory_by_user_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$memory_by_user_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$memory_by_user_by_current_bytes` (`user`,`current_count_used`,`current_allocated`,`current_avg_alloc`,`current_max_alloc`,`total_allocated`) AS select if((`performance_schema`.`memory_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`memory_summary_by_user_by_event_name`.`USER`) AS `user`,sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_COUNT_USED`) AS `current_count_used`,sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `current_allocated`,ifnull((sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) / nullif(sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_COUNT_USED`),0)),0) AS `current_avg_alloc`,max(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `current_max_alloc`,sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`SUM_NUMBER_OF_BYTES_ALLOC`) AS `total_allocated` from `performance_schema`.`memory_summary_by_user_by_event_name` group by if((`performance_schema`.`memory_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`memory_summary_by_user_by_event_name`.`USER`) order by sum(`performance_schema`.`memory_summary_by_user_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$memory_global_by_current_bytes`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$memory_global_by_current_bytes`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$memory_global_by_current_bytes` (`event_name`,`current_count`,`current_alloc`,`current_avg_alloc`,`high_count`,`high_alloc`,`high_avg_alloc`) AS select `performance_schema`.`memory_summary_global_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_COUNT_USED` AS `current_count`,`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED` AS `current_alloc`,ifnull((`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED` / nullif(`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_COUNT_USED`,0)),0) AS `current_avg_alloc`,`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_COUNT_USED` AS `high_count`,`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_NUMBER_OF_BYTES_USED` AS `high_alloc`,ifnull((`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_NUMBER_OF_BYTES_USED` / nullif(`performance_schema`.`memory_summary_global_by_event_name`.`HIGH_COUNT_USED`,0)),0) AS `high_avg_alloc` from `performance_schema`.`memory_summary_global_by_event_name` where (`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED` > 0) order by `performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$memory_global_total`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$memory_global_total`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$memory_global_total` (`total_allocated`) AS select sum(`performance_schema`.`memory_summary_global_by_event_name`.`CURRENT_NUMBER_OF_BYTES_USED`) AS `total_allocated` from `performance_schema`.`memory_summary_global_by_event_name` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$processlist`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$processlist`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$processlist` (`thd_id`,`conn_id`,`user`,`db`,`command`,`state`,`time`,`current_statement`,`execution_engine`,`statement_latency`,`progress`,`lock_latency`,`cpu_latency`,`rows_examined`,`rows_sent`,`rows_affected`,`tmp_tables`,`tmp_disk_tables`,`full_scan`,`last_statement`,`last_statement_latency`,`current_memory`,`last_wait`,`last_wait_latency`,`source`,`trx_latency`,`trx_state`,`trx_autocommit`,`pid`,`program_name`) AS select `pps`.`THREAD_ID` AS `thd_id`,`pps`.`PROCESSLIST_ID` AS `conn_id`,if((`pps`.`NAME` in ('thread/sql/one_connection','thread/thread_pool/tp_one_connection')),concat(`pps`.`PROCESSLIST_USER`,'@',`pps`.`PROCESSLIST_HOST`),replace(`pps`.`NAME`,'thread/','')) AS `user`,`pps`.`PROCESSLIST_DB` AS `db`,`pps`.`PROCESSLIST_COMMAND` AS `command`,`pps`.`PROCESSLIST_STATE` AS `state`,`pps`.`PROCESSLIST_TIME` AS `time`,`pps`.`PROCESSLIST_INFO` AS `current_statement`,`pps`.`EXECUTION_ENGINE` AS `execution_engine`,if((`esc`.`END_EVENT_ID` is null),`esc`.`TIMER_WAIT`,NULL) AS `statement_latency`,if((`esc`.`END_EVENT_ID` is null),round((100 * (`estc`.`WORK_COMPLETED` / `estc`.`WORK_ESTIMATED`)),2),NULL) AS `progress`,`esc`.`LOCK_TIME` AS `lock_latency`,`esc`.`CPU_TIME` AS `cpu_latency`,`esc`.`ROWS_EXAMINED` AS `rows_examined`,`esc`.`ROWS_SENT` AS `rows_sent`,`esc`.`ROWS_AFFECTED` AS `rows_affected`,`esc`.`CREATED_TMP_TABLES` AS `tmp_tables`,`esc`.`CREATED_TMP_DISK_TABLES` AS `tmp_disk_tables`,if(((`esc`.`NO_GOOD_INDEX_USED` > 0) or (`esc`.`NO_INDEX_USED` > 0)),'YES','NO') AS `full_scan`,if((`esc`.`END_EVENT_ID` is not null),`esc`.`SQL_TEXT`,NULL) AS `last_statement`,if((`esc`.`END_EVENT_ID` is not null),`esc`.`TIMER_WAIT`,NULL) AS `last_statement_latency`,`mem`.`current_allocated` AS `current_memory`,`ewc`.`EVENT_NAME` AS `last_wait`,if(((`ewc`.`END_EVENT_ID` is null) and (`ewc`.`EVENT_NAME` is not null)),'Still Waiting',`ewc`.`TIMER_WAIT`) AS `last_wait_latency`,`ewc`.`SOURCE` AS `source`,`etc`.`TIMER_WAIT` AS `trx_latency`,`etc`.`STATE` AS `trx_state`,`etc`.`AUTOCOMMIT` AS `trx_autocommit`,`conattr_pid`.`ATTR_VALUE` AS `pid`,`conattr_progname`.`ATTR_VALUE` AS `program_name` from (((((((`performance_schema`.`threads` `pps` left join `performance_schema`.`events_waits_current` `ewc` on((`pps`.`THREAD_ID` = `ewc`.`THREAD_ID`))) left join `performance_schema`.`events_stages_current` `estc` on((`pps`.`THREAD_ID` = `estc`.`THREAD_ID`))) left join `performance_schema`.`events_statements_current` `esc` on((`pps`.`THREAD_ID` = `esc`.`THREAD_ID`))) left join `performance_schema`.`events_transactions_current` `etc` on((`pps`.`THREAD_ID` = `etc`.`THREAD_ID`))) left join `x$memory_by_thread_by_current_bytes` `mem` on((`pps`.`THREAD_ID` = `mem`.`thread_id`))) left join `performance_schema`.`session_connect_attrs` `conattr_pid` on(((`conattr_pid`.`PROCESSLIST_ID` = `pps`.`PROCESSLIST_ID`) and (`conattr_pid`.`ATTR_NAME` = '_pid')))) left join `performance_schema`.`session_connect_attrs` `conattr_progname` on(((`conattr_progname`.`PROCESSLIST_ID` = `pps`.`PROCESSLIST_ID`) and (`conattr_progname`.`ATTR_NAME` = 'program_name')))) order by `pps`.`PROCESSLIST_TIME` desc,`last_wait_latency` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$ps_digest_95th_percentile_by_avg_us`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$ps_digest_95th_percentile_by_avg_us`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$ps_digest_95th_percentile_by_avg_us` (`avg_us`,`percentile`) AS select `s2`.`avg_us` AS `avg_us`,ifnull((sum(`s1`.`cnt`) / nullif((select count(0) from `performance_schema`.`events_statements_summary_by_digest`),0)),0) AS `percentile` from (`x$ps_digest_avg_latency_distribution` `s1` join `x$ps_digest_avg_latency_distribution` `s2` on((`s1`.`avg_us` <= `s2`.`avg_us`))) group by `s2`.`avg_us` having (ifnull((sum(`s1`.`cnt`) / nullif((select count(0) from `performance_schema`.`events_statements_summary_by_digest`),0)),0) > 0.95) order by `percentile` limit 1 */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$ps_digest_avg_latency_distribution`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$ps_digest_avg_latency_distribution`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$ps_digest_avg_latency_distribution` (`cnt`,`avg_us`) AS select count(0) AS `cnt`,round((`performance_schema`.`events_statements_summary_by_digest`.`AVG_TIMER_WAIT` / 1000000),0) AS `avg_us` from `performance_schema`.`events_statements_summary_by_digest` group by `avg_us` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$ps_schema_table_statistics_io`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$ps_schema_table_statistics_io`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$ps_schema_table_statistics_io` (`table_schema`,`table_name`,`count_read`,`sum_number_of_bytes_read`,`sum_timer_read`,`count_write`,`sum_number_of_bytes_write`,`sum_timer_write`,`count_misc`,`sum_timer_misc`) AS select `extract_schema_from_file_name`(`performance_schema`.`file_summary_by_instance`.`FILE_NAME`) AS `table_schema`,`extract_table_from_file_name`(`performance_schema`.`file_summary_by_instance`.`FILE_NAME`) AS `table_name`,sum(`performance_schema`.`file_summary_by_instance`.`COUNT_READ`) AS `count_read`,sum(`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_READ`) AS `sum_number_of_bytes_read`,sum(`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_READ`) AS `sum_timer_read`,sum(`performance_schema`.`file_summary_by_instance`.`COUNT_WRITE`) AS `count_write`,sum(`performance_schema`.`file_summary_by_instance`.`SUM_NUMBER_OF_BYTES_WRITE`) AS `sum_number_of_bytes_write`,sum(`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_WRITE`) AS `sum_timer_write`,sum(`performance_schema`.`file_summary_by_instance`.`COUNT_MISC`) AS `count_misc`,sum(`performance_schema`.`file_summary_by_instance`.`SUM_TIMER_MISC`) AS `sum_timer_misc` from `performance_schema`.`file_summary_by_instance` group by `table_schema`,`table_name` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$schema_flattened_keys`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$schema_flattened_keys`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$schema_flattened_keys` (`table_schema`,`table_name`,`index_name`,`non_unique`,`subpart_exists`,`index_columns`) AS select `information_schema`.`statistics`.`TABLE_SCHEMA` AS `TABLE_SCHEMA`,`information_schema`.`statistics`.`TABLE_NAME` AS `TABLE_NAME`,`information_schema`.`statistics`.`INDEX_NAME` AS `INDEX_NAME`,max(`information_schema`.`statistics`.`NON_UNIQUE`) AS `non_unique`,max(if((`information_schema`.`statistics`.`SUB_PART` is null),0,1)) AS `subpart_exists`,group_concat(`information_schema`.`statistics`.`COLUMN_NAME` order by `information_schema`.`statistics`.`SEQ_IN_INDEX` ASC separator ',') AS `index_columns` from `information_schema`.`STATISTICS` where ((`information_schema`.`statistics`.`INDEX_TYPE` = 'BTREE') and (`information_schema`.`statistics`.`TABLE_SCHEMA` not in ('mysql','sys','INFORMATION_SCHEMA','PERFORMANCE_SCHEMA'))) group by `information_schema`.`statistics`.`TABLE_SCHEMA`,`information_schema`.`statistics`.`TABLE_NAME`,`information_schema`.`statistics`.`INDEX_NAME` */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$schema_index_statistics`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$schema_index_statistics`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$schema_index_statistics` (`table_schema`,`table_name`,`index_name`,`rows_selected`,`select_latency`,`rows_inserted`,`insert_latency`,`rows_updated`,`update_latency`,`rows_deleted`,`delete_latency`) AS select `performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_SCHEMA` AS `table_schema`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_NAME` AS `table_name`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`INDEX_NAME` AS `index_name`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_FETCH` AS `rows_selected`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_FETCH` AS `select_latency`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_INSERT` AS `rows_inserted`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_INSERT` AS `insert_latency`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_UPDATE` AS `rows_updated`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_UPDATE` AS `update_latency`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_DELETE` AS `rows_deleted`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_DELETE` AS `delete_latency` from `performance_schema`.`table_io_waits_summary_by_index_usage` where (`performance_schema`.`table_io_waits_summary_by_index_usage`.`INDEX_NAME` is not null) order by `performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$schema_table_lock_waits`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$schema_table_lock_waits`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$schema_table_lock_waits` (`object_schema`,`object_name`,`waiting_thread_id`,`waiting_pid`,`waiting_account`,`waiting_lock_type`,`waiting_lock_duration`,`waiting_query`,`waiting_query_secs`,`waiting_query_rows_affected`,`waiting_query_rows_examined`,`blocking_thread_id`,`blocking_pid`,`blocking_account`,`blocking_lock_type`,`blocking_lock_duration`,`sql_kill_blocking_query`,`sql_kill_blocking_connection`) AS select `g`.`OBJECT_SCHEMA` AS `object_schema`,`g`.`OBJECT_NAME` AS `object_name`,`pt`.`THREAD_ID` AS `waiting_thread_id`,`pt`.`PROCESSLIST_ID` AS `waiting_pid`,`sys`.`ps_thread_account`(`p`.`OWNER_THREAD_ID`) AS `waiting_account`,`p`.`LOCK_TYPE` AS `waiting_lock_type`,`p`.`LOCK_DURATION` AS `waiting_lock_duration`,`pt`.`PROCESSLIST_INFO` AS `waiting_query`,`pt`.`PROCESSLIST_TIME` AS `waiting_query_secs`,`ps`.`ROWS_AFFECTED` AS `waiting_query_rows_affected`,`ps`.`ROWS_EXAMINED` AS `waiting_query_rows_examined`,`gt`.`THREAD_ID` AS `blocking_thread_id`,`gt`.`PROCESSLIST_ID` AS `blocking_pid`,`sys`.`ps_thread_account`(`g`.`OWNER_THREAD_ID`) AS `blocking_account`,`g`.`LOCK_TYPE` AS `blocking_lock_type`,`g`.`LOCK_DURATION` AS `blocking_lock_duration`,concat('KILL QUERY ',`gt`.`PROCESSLIST_ID`) AS `sql_kill_blocking_query`,concat('KILL ',`gt`.`PROCESSLIST_ID`) AS `sql_kill_blocking_connection` from (((((`performance_schema`.`metadata_locks` `g` join `performance_schema`.`metadata_locks` `p` on(((`g`.`OBJECT_TYPE` = `p`.`OBJECT_TYPE`) and (`g`.`OBJECT_SCHEMA` = `p`.`OBJECT_SCHEMA`) and (`g`.`OBJECT_NAME` = `p`.`OBJECT_NAME`) and (`g`.`LOCK_STATUS` = 'GRANTED') and (`p`.`LOCK_STATUS` = 'PENDING')))) join `performance_schema`.`threads` `gt` on((`g`.`OWNER_THREAD_ID` = `gt`.`THREAD_ID`))) join `performance_schema`.`threads` `pt` on((`p`.`OWNER_THREAD_ID` = `pt`.`THREAD_ID`))) left join `performance_schema`.`events_statements_current` `gs` on((`g`.`OWNER_THREAD_ID` = `gs`.`THREAD_ID`))) left join `performance_schema`.`events_statements_current` `ps` on((`p`.`OWNER_THREAD_ID` = `ps`.`THREAD_ID`))) where (`g`.`OBJECT_TYPE` = 'TABLE') */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$schema_table_statistics`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$schema_table_statistics`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$schema_table_statistics` (`table_schema`,`table_name`,`total_latency`,`rows_fetched`,`fetch_latency`,`rows_inserted`,`insert_latency`,`rows_updated`,`update_latency`,`rows_deleted`,`delete_latency`,`io_read_requests`,`io_read`,`io_read_latency`,`io_write_requests`,`io_write`,`io_write_latency`,`io_misc_requests`,`io_misc_latency`) AS select `pst`.`OBJECT_SCHEMA` AS `table_schema`,`pst`.`OBJECT_NAME` AS `table_name`,`pst`.`SUM_TIMER_WAIT` AS `total_latency`,`pst`.`COUNT_FETCH` AS `rows_fetched`,`pst`.`SUM_TIMER_FETCH` AS `fetch_latency`,`pst`.`COUNT_INSERT` AS `rows_inserted`,`pst`.`SUM_TIMER_INSERT` AS `insert_latency`,`pst`.`COUNT_UPDATE` AS `rows_updated`,`pst`.`SUM_TIMER_UPDATE` AS `update_latency`,`pst`.`COUNT_DELETE` AS `rows_deleted`,`pst`.`SUM_TIMER_DELETE` AS `delete_latency`,`fsbi`.`count_read` AS `io_read_requests`,`fsbi`.`sum_number_of_bytes_read` AS `io_read`,`fsbi`.`sum_timer_read` AS `io_read_latency`,`fsbi`.`count_write` AS `io_write_requests`,`fsbi`.`sum_number_of_bytes_write` AS `io_write`,`fsbi`.`sum_timer_write` AS `io_write_latency`,`fsbi`.`count_misc` AS `io_misc_requests`,`fsbi`.`sum_timer_misc` AS `io_misc_latency` from (`performance_schema`.`table_io_waits_summary_by_table` `pst` left join `x$ps_schema_table_statistics_io` `fsbi` on(((`pst`.`OBJECT_SCHEMA` = `fsbi`.`table_schema`) and (`pst`.`OBJECT_NAME` = `fsbi`.`table_name`)))) order by `pst`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$schema_table_statistics_with_buffer`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$schema_table_statistics_with_buffer`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$schema_table_statistics_with_buffer` (`table_schema`,`table_name`,`rows_fetched`,`fetch_latency`,`rows_inserted`,`insert_latency`,`rows_updated`,`update_latency`,`rows_deleted`,`delete_latency`,`io_read_requests`,`io_read`,`io_read_latency`,`io_write_requests`,`io_write`,`io_write_latency`,`io_misc_requests`,`io_misc_latency`,`innodb_buffer_allocated`,`innodb_buffer_data`,`innodb_buffer_free`,`innodb_buffer_pages`,`innodb_buffer_pages_hashed`,`innodb_buffer_pages_old`,`innodb_buffer_rows_cached`) AS select `pst`.`OBJECT_SCHEMA` AS `table_schema`,`pst`.`OBJECT_NAME` AS `table_name`,`pst`.`COUNT_FETCH` AS `rows_fetched`,`pst`.`SUM_TIMER_FETCH` AS `fetch_latency`,`pst`.`COUNT_INSERT` AS `rows_inserted`,`pst`.`SUM_TIMER_INSERT` AS `insert_latency`,`pst`.`COUNT_UPDATE` AS `rows_updated`,`pst`.`SUM_TIMER_UPDATE` AS `update_latency`,`pst`.`COUNT_DELETE` AS `rows_deleted`,`pst`.`SUM_TIMER_DELETE` AS `delete_latency`,`fsbi`.`count_read` AS `io_read_requests`,`fsbi`.`sum_number_of_bytes_read` AS `io_read`,`fsbi`.`sum_timer_read` AS `io_read_latency`,`fsbi`.`count_write` AS `io_write_requests`,`fsbi`.`sum_number_of_bytes_write` AS `io_write`,`fsbi`.`sum_timer_write` AS `io_write_latency`,`fsbi`.`count_misc` AS `io_misc_requests`,`fsbi`.`sum_timer_misc` AS `io_misc_latency`,`ibp`.`allocated` AS `innodb_buffer_allocated`,`ibp`.`data` AS `innodb_buffer_data`,(`ibp`.`allocated` - `ibp`.`data`) AS `innodb_buffer_free`,`ibp`.`pages` AS `innodb_buffer_pages`,`ibp`.`pages_hashed` AS `innodb_buffer_pages_hashed`,`ibp`.`pages_old` AS `innodb_buffer_pages_old`,`ibp`.`rows_cached` AS `innodb_buffer_rows_cached` from ((`performance_schema`.`table_io_waits_summary_by_table` `pst` left join `x$ps_schema_table_statistics_io` `fsbi` on(((`pst`.`OBJECT_SCHEMA` = `fsbi`.`table_schema`) and (`pst`.`OBJECT_NAME` = `fsbi`.`table_name`)))) left join `x$innodb_buffer_stats_by_table` `ibp` on(((`pst`.`OBJECT_SCHEMA` = `ibp`.`object_schema`) and (`pst`.`OBJECT_NAME` = `ibp`.`object_name`)))) order by `pst`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$schema_tables_with_full_table_scans`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$schema_tables_with_full_table_scans`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$schema_tables_with_full_table_scans` (`object_schema`,`object_name`,`rows_full_scanned`,`latency`) AS select `performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_SCHEMA` AS `object_schema`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`OBJECT_NAME` AS `object_name`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_READ` AS `rows_full_scanned`,`performance_schema`.`table_io_waits_summary_by_index_usage`.`SUM_TIMER_WAIT` AS `latency` from `performance_schema`.`table_io_waits_summary_by_index_usage` where ((`performance_schema`.`table_io_waits_summary_by_index_usage`.`INDEX_NAME` is null) and (`performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_READ` > 0)) order by `performance_schema`.`table_io_waits_summary_by_index_usage`.`COUNT_READ` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$session`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$session`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$session` AS select `x$processlist`.`thd_id` AS `thd_id`,`x$processlist`.`conn_id` AS `conn_id`,`x$processlist`.`user` AS `user`,`x$processlist`.`db` AS `db`,`x$processlist`.`command` AS `command`,`x$processlist`.`state` AS `state`,`x$processlist`.`time` AS `time`,`x$processlist`.`current_statement` AS `current_statement`,`x$processlist`.`execution_engine` AS `execution_engine`,`x$processlist`.`statement_latency` AS `statement_latency`,`x$processlist`.`progress` AS `progress`,`x$processlist`.`lock_latency` AS `lock_latency`,`x$processlist`.`cpu_latency` AS `cpu_latency`,`x$processlist`.`rows_examined` AS `rows_examined`,`x$processlist`.`rows_sent` AS `rows_sent`,`x$processlist`.`rows_affected` AS `rows_affected`,`x$processlist`.`tmp_tables` AS `tmp_tables`,`x$processlist`.`tmp_disk_tables` AS `tmp_disk_tables`,`x$processlist`.`full_scan` AS `full_scan`,`x$processlist`.`last_statement` AS `last_statement`,`x$processlist`.`last_statement_latency` AS `last_statement_latency`,`x$processlist`.`current_memory` AS `current_memory`,`x$processlist`.`last_wait` AS `last_wait`,`x$processlist`.`last_wait_latency` AS `last_wait_latency`,`x$processlist`.`source` AS `source`,`x$processlist`.`trx_latency` AS `trx_latency`,`x$processlist`.`trx_state` AS `trx_state`,`x$processlist`.`trx_autocommit` AS `trx_autocommit`,`x$processlist`.`pid` AS `pid`,`x$processlist`.`program_name` AS `program_name` from `x$processlist` where ((`x$processlist`.`conn_id` is not null) and (`x$processlist`.`command` <> 'Daemon')) */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$statement_analysis`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$statement_analysis`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$statement_analysis` (`query`,`db`,`full_scan`,`exec_count`,`exec_secondary_count`,`err_count`,`warn_count`,`total_latency`,`max_latency`,`avg_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_sent_avg`,`rows_examined`,`rows_examined_avg`,`rows_affected`,`rows_affected_avg`,`tmp_tables`,`tmp_disk_tables`,`rows_sorted`,`sort_merge_passes`,`max_controlled_memory`,`max_total_memory`,`digest`,`first_seen`,`last_seen`) AS select `performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT` AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,if(((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_GOOD_INDEX_USED` > 0) or (`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` > 0)),'*','') AS `full_scan`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_SECONDARY` AS `exec_secondary_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` AS `err_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` AS `warn_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_statements_summary_by_digest`.`MAX_TIMER_WAIT` AS `max_latency`,`performance_schema`.`events_statements_summary_by_digest`.`AVG_TIMER_WAIT` AS `avg_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_LOCK_TIME` AS `lock_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CPU_TIME` AS `cpu_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` AS `rows_sent`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `rows_sent_avg`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` AS `rows_examined`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `rows_examined_avg`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_AFFECTED` AS `rows_affected`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_AFFECTED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `rows_affected_avg`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` AS `tmp_tables`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` AS `tmp_disk_tables`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` AS `rows_sorted`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_MERGE_PASSES` AS `sort_merge_passes`,`performance_schema`.`events_statements_summary_by_digest`.`MAX_CONTROLLED_MEMORY` AS `max_controlled_memory`,`performance_schema`.`events_statements_summary_by_digest`.`MAX_TOTAL_MEMORY` AS `max_total_memory`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen` from `performance_schema`.`events_statements_summary_by_digest` order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$statements_with_errors_or_warnings`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_errors_or_warnings`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$statements_with_errors_or_warnings` (`query`,`db`,`exec_count`,`errors`,`error_pct`,`warnings`,`warning_pct`,`first_seen`,`last_seen`,`digest`) AS select `performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT` AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` AS `errors`,(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100) AS `error_pct`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` AS `warnings`,(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100) AS `warning_pct`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where ((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` > 0) or (`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` > 0)) order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_ERRORS` desc,`performance_schema`.`events_statements_summary_by_digest`.`SUM_WARNINGS` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$statements_with_full_table_scans`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_full_table_scans`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$statements_with_full_table_scans` (`query`,`db`,`exec_count`,`total_latency`,`no_index_used_count`,`no_good_index_used_count`,`no_index_used_pct`,`rows_sent`,`rows_examined`,`rows_sent_avg`,`rows_examined_avg`,`first_seen`,`last_seen`,`digest`) AS select `performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT` AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` AS `no_index_used_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_GOOD_INDEX_USED` AS `no_good_index_used_count`,round((ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100),0) AS `no_index_used_pct`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` AS `rows_sent`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` AS `rows_examined`,round((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_SENT` / `performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`),0) AS `rows_sent_avg`,round((`performance_schema`.`events_statements_summary_by_digest`.`SUM_ROWS_EXAMINED` / `performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`),0) AS `rows_examined_avg`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where (((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` > 0) or (`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_GOOD_INDEX_USED` > 0)) and (not((`performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT` like 'SHOW%')))) order by round((ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_NO_INDEX_USED` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0) * 100),0) desc,`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$statements_with_runtimes_in_95th_percentile`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_runtimes_in_95th_percentile`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$statements_with_runtimes_in_95th_percentile` (`query`,`db`,`full_scan`,`exec_count`,`err_count`,`warn_count`,`total_latency`,`max_latency`,`avg_latency`,`rows_sent`,`rows_sent_avg`,`rows_examined`,`rows_examined_avg`,`first_seen`,`last_seen`,`digest`) AS select `stmts`.`DIGEST_TEXT` AS `query`,`stmts`.`SCHEMA_NAME` AS `db`,if(((`stmts`.`SUM_NO_GOOD_INDEX_USED` > 0) or (`stmts`.`SUM_NO_INDEX_USED` > 0)),'*','') AS `full_scan`,`stmts`.`COUNT_STAR` AS `exec_count`,`stmts`.`SUM_ERRORS` AS `err_count`,`stmts`.`SUM_WARNINGS` AS `warn_count`,`stmts`.`SUM_TIMER_WAIT` AS `total_latency`,`stmts`.`MAX_TIMER_WAIT` AS `max_latency`,`stmts`.`AVG_TIMER_WAIT` AS `avg_latency`,`stmts`.`SUM_ROWS_SENT` AS `rows_sent`,round(ifnull((`stmts`.`SUM_ROWS_SENT` / nullif(`stmts`.`COUNT_STAR`,0)),0),0) AS `rows_sent_avg`,`stmts`.`SUM_ROWS_EXAMINED` AS `rows_examined`,round(ifnull((`stmts`.`SUM_ROWS_EXAMINED` / nullif(`stmts`.`COUNT_STAR`,0)),0),0) AS `rows_examined_avg`,`stmts`.`FIRST_SEEN` AS `first_seen`,`stmts`.`LAST_SEEN` AS `last_seen`,`stmts`.`DIGEST` AS `digest` from (`performance_schema`.`events_statements_summary_by_digest` `stmts` join `x$ps_digest_95th_percentile_by_avg_us` `top_percentile` on((round((`stmts`.`AVG_TIMER_WAIT` / 1000000),0) >= `top_percentile`.`avg_us`))) order by `stmts`.`AVG_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$statements_with_sorting`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_sorting`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$statements_with_sorting` (`query`,`db`,`exec_count`,`total_latency`,`sort_merge_passes`,`avg_sort_merges`,`sorts_using_scans`,`sort_using_range`,`rows_sorted`,`avg_rows_sorted`,`first_seen`,`last_seen`,`digest`) AS select `performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT` AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_MERGE_PASSES` AS `sort_merge_passes`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_MERGE_PASSES` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `avg_sort_merges`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_SCAN` AS `sorts_using_scans`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_RANGE` AS `sort_using_range`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` AS `rows_sorted`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `avg_rows_sorted`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where (`performance_schema`.`events_statements_summary_by_digest`.`SUM_SORT_ROWS` > 0) order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$statements_with_temp_tables`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$statements_with_temp_tables`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$statements_with_temp_tables` (`query`,`db`,`exec_count`,`total_latency`,`memory_tmp_tables`,`disk_tmp_tables`,`avg_tmp_tables_per_query`,`tmp_tables_to_disk_pct`,`first_seen`,`last_seen`,`digest`) AS select `performance_schema`.`events_statements_summary_by_digest`.`DIGEST_TEXT` AS `query`,`performance_schema`.`events_statements_summary_by_digest`.`SCHEMA_NAME` AS `db`,`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR` AS `exec_count`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` AS `memory_tmp_tables`,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` AS `disk_tmp_tables`,round(ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`COUNT_STAR`,0)),0),0) AS `avg_tmp_tables_per_query`,round((ifnull((`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` / nullif(`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES`,0)),0) * 100),0) AS `tmp_tables_to_disk_pct`,`performance_schema`.`events_statements_summary_by_digest`.`FIRST_SEEN` AS `first_seen`,`performance_schema`.`events_statements_summary_by_digest`.`LAST_SEEN` AS `last_seen`,`performance_schema`.`events_statements_summary_by_digest`.`DIGEST` AS `digest` from `performance_schema`.`events_statements_summary_by_digest` where (`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` > 0) order by `performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_DISK_TABLES` desc,`performance_schema`.`events_statements_summary_by_digest`.`SUM_CREATED_TMP_TABLES` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$user_summary`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$user_summary`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$user_summary` (`user`,`statements`,`statement_latency`,`statement_avg_latency`,`table_scans`,`file_ios`,`file_io_latency`,`current_connections`,`total_connections`,`unique_hosts`,`current_memory`,`total_memory_allocated`) AS select if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) AS `user`,sum(`stmt`.`total`) AS `statements`,sum(`stmt`.`total_latency`) AS `statement_latency`,ifnull((sum(`stmt`.`total_latency`) / nullif(sum(`stmt`.`total`),0)),0) AS `statement_avg_latency`,sum(`stmt`.`full_scans`) AS `table_scans`,sum(`io`.`ios`) AS `file_ios`,sum(`io`.`io_latency`) AS `file_io_latency`,sum(`performance_schema`.`accounts`.`CURRENT_CONNECTIONS`) AS `current_connections`,sum(`performance_schema`.`accounts`.`TOTAL_CONNECTIONS`) AS `total_connections`,count(distinct `performance_schema`.`accounts`.`HOST`) AS `unique_hosts`,sum(`mem`.`current_allocated`) AS `current_memory`,sum(`mem`.`total_allocated`) AS `total_memory_allocated` from (((`performance_schema`.`accounts` left join `x$user_summary_by_statement_latency` `stmt` on((if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) = `stmt`.`user`))) left join `x$user_summary_by_file_io` `io` on((if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) = `io`.`user`))) left join `x$memory_by_user_by_current_bytes` `mem` on((if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) = `mem`.`user`))) group by if((`performance_schema`.`accounts`.`USER` is null),'background',`performance_schema`.`accounts`.`USER`) order by sum(`stmt`.`total_latency`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$user_summary_by_file_io`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_file_io`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$user_summary_by_file_io` (`user`,`ios`,`io_latency`) AS select if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) AS `user`,sum(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR`) AS `ios`,sum(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) AS `io_latency` from `performance_schema`.`events_waits_summary_by_user_by_event_name` where (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` like 'wait/io/file/%') group by if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) order by sum(`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$user_summary_by_file_io_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_file_io_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$user_summary_by_file_io_type` (`user`,`event_name`,`total`,`latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) AS `user`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` AS `latency`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency` from `performance_schema`.`events_waits_summary_by_user_by_event_name` where ((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` like 'wait/io/file%') and (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR` > 0)) order by if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$user_summary_by_stages`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_stages`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$user_summary_by_stages` (`user`,`event_name`,`total`,`total_latency`,`avg_latency`) AS select if((`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER`) AS `user`,`performance_schema`.`events_stages_summary_by_user_by_event_name`.`EVENT_NAME` AS `event_name`,`performance_schema`.`events_stages_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_stages_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_stages_summary_by_user_by_event_name`.`AVG_TIMER_WAIT` AS `avg_latency` from `performance_schema`.`events_stages_summary_by_user_by_event_name` where (`performance_schema`.`events_stages_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_stages_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_stages_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$user_summary_by_statement_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_statement_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$user_summary_by_statement_latency` (`user`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`) AS `user`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`COUNT_STAR`) AS `total`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_LOCK_TIME`) AS `lock_latency`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_CPU_TIME`) AS `cpu_latency`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_SENT`) AS `rows_sent`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_EXAMINED`) AS `rows_examined`,sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_AFFECTED`) AS `rows_affected`,(sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_INDEX_USED`) + sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_GOOD_INDEX_USED`)) AS `full_scans` from `performance_schema`.`events_statements_summary_by_user_by_event_name` group by if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`) order by sum(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$user_summary_by_statement_type`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$user_summary_by_statement_type`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$user_summary_by_statement_type` (`user`,`statement`,`total`,`total_latency`,`max_latency`,`lock_latency`,`cpu_latency`,`rows_sent`,`rows_examined`,`rows_affected`,`full_scans`) AS select if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`) AS `user`,substring_index(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`EVENT_NAME`,'/',-(1)) AS `statement`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_LOCK_TIME` AS `lock_latency`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_CPU_TIME` AS `cpu_latency`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_SENT` AS `rows_sent`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_EXAMINED` AS `rows_examined`,`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_ROWS_AFFECTED` AS `rows_affected`,(`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_INDEX_USED` + `performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_NO_GOOD_INDEX_USED`) AS `full_scans` from `performance_schema`.`events_statements_summary_by_user_by_event_name` where (`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` <> 0) order by if((`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_statements_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_statements_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$wait_classes_global_by_avg_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$wait_classes_global_by_avg_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$wait_classes_global_by_avg_latency` (`event_class`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`) AS select substring_index(`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME`,'/',3) AS `event_class`,sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`) AS `total`,sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,min(`performance_schema`.`events_waits_summary_global_by_event_name`.`MIN_TIMER_WAIT`) AS `min_latency`,ifnull((sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) / nullif(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`),0)),0) AS `avg_latency`,max(`performance_schema`.`events_waits_summary_global_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency` from `performance_schema`.`events_waits_summary_global_by_event_name` where ((`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` > 0) and (`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` <> 'idle')) group by `event_class` order by ifnull((sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) / nullif(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`),0)),0) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$wait_classes_global_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$wait_classes_global_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=TEMPTABLE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$wait_classes_global_by_latency` (`event_class`,`total`,`total_latency`,`min_latency`,`avg_latency`,`max_latency`) AS select substring_index(`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME`,'/',3) AS `event_class`,sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`) AS `total`,sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) AS `total_latency`,min(`performance_schema`.`events_waits_summary_global_by_event_name`.`MIN_TIMER_WAIT`) AS `min_latency`,ifnull((sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) / nullif(sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR`),0)),0) AS `avg_latency`,max(`performance_schema`.`events_waits_summary_global_by_event_name`.`MAX_TIMER_WAIT`) AS `max_latency` from `performance_schema`.`events_waits_summary_global_by_event_name` where ((`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` > 0) and (`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` <> 'idle')) group by substring_index(`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME`,'/',3) order by sum(`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT`) desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$waits_by_host_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$waits_by_host_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$waits_by_host_by_latency` (`host`,`event`,`total`,`total_latency`,`avg_latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`) AS `host`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` AS `event`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`AVG_TIMER_WAIT` AS `avg_latency`,`performance_schema`.`events_waits_summary_by_host_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency` from `performance_schema`.`events_waits_summary_by_host_by_event_name` where ((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`EVENT_NAME` <> 'idle') and (`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` > 0)) order by if((`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST` is null),'background',`performance_schema`.`events_waits_summary_by_host_by_event_name`.`HOST`),`performance_schema`.`events_waits_summary_by_host_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$waits_by_user_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$waits_by_user_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$waits_by_user_by_latency` (`user`,`event`,`total`,`total_latency`,`avg_latency`,`max_latency`) AS select if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`) AS `user`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` AS `event`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`AVG_TIMER_WAIT` AS `avg_latency`,`performance_schema`.`events_waits_summary_by_user_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency` from `performance_schema`.`events_waits_summary_by_user_by_event_name` where ((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`EVENT_NAME` <> 'idle') and (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is not null) and (`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` > 0)) order by if((`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER` is null),'background',`performance_schema`.`events_waits_summary_by_user_by_event_name`.`USER`),`performance_schema`.`events_waits_summary_by_user_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-
---
--- Final view structure for view `x$waits_global_by_latency`
---
-
-/*!50001 DROP VIEW IF EXISTS `x$waits_global_by_latency`*/;
-/*!50001 SET @saved_cs_client          = @@character_set_client */;
-/*!50001 SET @saved_cs_results         = @@character_set_results */;
-/*!50001 SET @saved_col_connection     = @@collation_connection */;
-/*!50001 SET character_set_client      = utf8mb4 */;
-/*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
-/*!50001 CREATE ALGORITHM=MERGE */
-/*!50013 DEFINER=`mysql.sys`@`localhost` SQL SECURITY INVOKER */
-/*!50001 VIEW `x$waits_global_by_latency` (`events`,`total`,`total_latency`,`avg_latency`,`max_latency`) AS select `performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` AS `event`,`performance_schema`.`events_waits_summary_global_by_event_name`.`COUNT_STAR` AS `total`,`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` AS `total_latency`,`performance_schema`.`events_waits_summary_global_by_event_name`.`AVG_TIMER_WAIT` AS `avg_latency`,`performance_schema`.`events_waits_summary_global_by_event_name`.`MAX_TIMER_WAIT` AS `max_latency` from `performance_schema`.`events_waits_summary_global_by_event_name` where ((`performance_schema`.`events_waits_summary_global_by_event_name`.`EVENT_NAME` <> 'idle') and (`performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` > 0)) order by `performance_schema`.`events_waits_summary_global_by_event_name`.`SUM_TIMER_WAIT` desc */;
-/*!50001 SET character_set_client      = @saved_cs_client */;
-/*!50001 SET character_set_results     = @saved_cs_results */;
-/*!50001 SET collation_connection      = @saved_col_connection */;
-SET @@SESSION.SQL_LOG_BIN = @MYSQLDUMP_TEMP_LOG_BIN;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
+# Tabellen-Dump card_brand
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `card_brand`;
+
+CREATE TABLE `card_brand` (
+  `id` bigint NOT NULL,
+  `name` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK_card_brand_name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `card_brand` WRITE;
+/*!40000 ALTER TABLE `card_brand` DISABLE KEYS */;
+
+INSERT INTO `card_brand` (`id`, `name`)
+VALUES
+	(6000,'Assets'),
+	(6010,'Assets Gold'),
+	(6020,'Classic'),
+	(6030,'Classic 4 Sports'),
+	(1000,'Collectors Choice'),
+	(3000,'E-X'),
+	(3010,'E-XL'),
+	(3020,'Flair'),
+	(3030,'Flair Final Edition'),
+	(3040,'Flair Showcase'),
+	(3050,'Fleer'),
+	(3060,'Fleer Authentix'),
+	(3070,'Fleer Authority'),
+	(3080,'Fleer Box Score'),
+	(3090,'Fleer Brilliants'),
+	(3100,'Fleer Exclusives'),
+	(3110,'Fleer Focus'),
+	(3120,'Fleer Force'),
+	(3130,'Fleer Futures'),
+	(3140,'Fleer Game Time'),
+	(3150,'Fleer Genuine'),
+	(3160,'Fleer Hoops Hot Prospects'),
+	(3170,'Fleer Hot Shots'),
+	(3180,'Fleer Legacy'),
+	(3190,'Fleer Marquee'),
+	(3200,'Fleer Maximum'),
+	(3210,'Fleer Metal'),
+	(3220,'Fleer Metal Universe'),
+	(3230,'Fleer Metal Universe Championship'),
+	(3240,'Fleer Mystique'),
+	(3250,'Fleer NBA Hoops Stars'),
+	(3260,'Fleer Patchworks'),
+	(3270,'Fleer Platinum'),
+	(3280,'Fleer Premium'),
+	(3290,'Fleer Shoebox'),
+	(3300,'Fleer Showcase'),
+	(3310,'Fleer Tradition'),
+	(3320,'Fleer Triple Crown'),
+	(3330,'Fleer Vintage 61'),
+	(6040,'Images 95'),
+	(3340,'Jam Session'),
+	(4000,'Leaf Glory Of The Game'),
+	(4010,'Leaf In The Game Used Sports'),
+	(4020,'Leaf Metal'),
+	(5000,'Panini'),
+	(5010,'Panini Absolute Memorabilia'),
+	(5020,'Panini Certified'),
+	(5030,'Panini Contenders'),
+	(5040,'Panini Contenders Optic'),
+	(5050,'Panini Court Kings'),
+	(5060,'Panini Crown Royale'),
+	(5070,'Panini Dominion'),
+	(5080,'Panini Donruss'),
+	(5090,'Panini Donruss Elite'),
+	(5100,'Panini Donruss Optic'),
+	(5110,'Panini Elite'),
+	(5120,'Panini Elite Black Box'),
+	(5130,'Panini Encased'),
+	(5140,'Panini Essentials'),
+	(5150,'Panini Flawless'),
+	(5160,'Panini Flux'),
+	(5170,'Panini Gold Standard'),
+	(5180,'Panini Hoops'),
+	(5190,'Panini Illusions'),
+	(5200,'Panini Immaculate Collection'),
+	(5210,'Panini Impeccable'),
+	(5220,'Panini Intrigue'),
+	(5230,'Panini Momentum'),
+	(5240,'Panini Mosaic'),
+	(5250,'Panini National Treasures'),
+	(5260,'Panini Noir'),
+	(5270,'Panini Prizm'),
+	(5280,'Panini Prizm Draft Picks'),
+	(5290,'Panini Revolution'),
+	(5300,'Panini Season Update'),
+	(5310,'Panini Select'),
+	(5320,'Panini Signatures'),
+	(5330,'Panini Spectra'),
+	(5340,'Panini Threads'),
+	(5350,'Panini Timeless Treasures'),
+	(5360,'Panini Totally Certified'),
+	(9000,'Pro Mags'),
+	(7000,'Score Board'),
+	(8000,'Signature Rookies'),
+	(3350,'SkyBox Apex'),
+	(3360,'SkyBox Dominion'),
+	(3370,'SkyBox E-2000'),
+	(3380,'SkyBox E-X Century'),
+	(3390,'SkyBox E-X2001'),
+	(3400,'SkyBox Emotion'),
+	(3410,'SkyBox Hoops'),
+	(3420,'SkyBox Hoops Decade'),
+	(3430,'SkyBox Impact'),
+	(3440,'SkyBox Molten Metal'),
+	(3450,'SkyBox Premium'),
+	(3460,'SkyBox Thunder'),
+	(3470,'SkyBox Z-Force'),
+	(1010,'SP'),
+	(1020,'SP Authentic'),
+	(1030,'SP Championship'),
+	(1040,'SP Game Used Edition'),
+	(1050,'SP Signature Edition'),
+	(1060,'SPx'),
+	(1070,'SPx Finite'),
+	(6050,'Superior Pix'),
+	(6060,'Ted Williams'),
+	(2000,'Topps'),
+	(2010,'Topps Bazooka'),
+	(2020,'Topps Bowman\'s Best'),
+	(2030,'Topps Chrome'),
+	(2040,'Topps Contemporary Collection'),
+	(2050,'Topps Cosmic Chrome'),
+	(2060,'Topps Embossed'),
+	(2070,'Topps Finest'),
+	(2080,'Topps First Edition'),
+	(2090,'Topps Gallery'),
+	(2100,'Topps Game Jerseys'),
+	(2110,'Topps Gold Label'),
+	(2120,'Topps Heritage'),
+	(2130,'Topps Hoops'),
+	(2140,'Topps Jersey Edition'),
+	(2150,'Topps Luxury Box'),
+	(2160,'Topps Midnight'),
+	(2170,'Topps Pristine'),
+	(2180,'Topps Reserve'),
+	(2190,'Topps Rookie Matrix'),
+	(2200,'Topps Sprite Minyard'),
+	(2210,'Topps Stadium Club'),
+	(2220,'Topps Stadium Club Chrome'),
+	(2230,'Topps Stars'),
+	(2240,'Topps Tip Off'),
+	(2250,'Topps Total'),
+	(2260,'Topps Triple Threads'),
+	(2270,'Topps Turkey Red'),
+	(1080,'UD All Star LineUp'),
+	(1090,'UD Artifacts'),
+	(1100,'UD Authentics'),
+	(1110,'UD Black Diamond'),
+	(1120,'UD Championship Drive'),
+	(1130,'UD Choice'),
+	(1140,'UD Encore'),
+	(1150,'UD ESPN'),
+	(1160,'UD Finite'),
+	(1170,'UD Flight Team'),
+	(1180,'UD Folz'),
+	(1190,'UD Glass'),
+	(1200,'UD Gold Reserve'),
+	(1210,'UD Hardcourt'),
+	(1220,'UD HoloGrFX'),
+	(1230,'UD Honor Roll'),
+	(1240,'UD Inspirations'),
+	(1250,'UD Ionix'),
+	(1260,'UD Kellogg\'s NBA'),
+	(1270,'UD Legends'),
+	(1280,'UD MVP'),
+	(1290,'UD Ovation'),
+	(1300,'UD Pros & Prospects'),
+	(1310,'UD R-Class'),
+	(1320,'UD Reflections'),
+	(1330,'UD Reserve'),
+	(1340,'UD Retro'),
+	(1350,'UD Rookie Debut'),
+	(1360,'UD SLAM'),
+	(1370,'UD Standing O'),
+	(1380,'UD Sweet Shot'),
+	(1390,'UD Trilogy'),
+	(1400,'UD Ultimate Collection'),
+	(1410,'UD Ultimate Victory'),
+	(1420,'UD Victory'),
+	(1430,'UD3'),
+	(1440,'UDx'),
+	(3480,'Ultra'),
+	(1450,'Upper Deck'),
+	(6070,'Visions');
+
+/*!40000 ALTER TABLE `card_brand` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump card_manufacturer
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `card_manufacturer`;
+
+CREATE TABLE `card_manufacturer` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK_card_manufacturer_name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `card_manufacturer` WRITE;
+/*!40000 ALTER TABLE `card_manufacturer` DISABLE KEYS */;
+
+INSERT INTO `card_manufacturer` (`id`, `name`)
+VALUES
+	(9,'Chris Martin Enterprises'),
+	(6,'Classic'),
+	(3,'Fleer'),
+	(4,'Leaf'),
+	(5,'Panini'),
+	(7,'Score Board'),
+	(8,'Signature Rookies'),
+	(2,'Topps'),
+	(1,'Upper Deck');
+
+/*!40000 ALTER TABLE `card_manufacturer` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump card_player
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `card_player`;
+
+CREATE TABLE `card_player` (
+  `card_id` bigint NOT NULL,
+  `player_id` bigint NOT NULL,
+  `team_id` bigint DEFAULT NULL,
+  PRIMARY KEY (`card_id`,`player_id`),
+  KEY `idx_card_player_player_card` (`player_id`,`card_id`),
+  KEY `idx_card_player_team_card` (`team_id`,`card_id`),
+  CONSTRAINT `card_player_ibfk_2` FOREIGN KEY (`player_id`) REFERENCES `player` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_card_player_team` FOREIGN KEY (`team_id`) REFERENCES `team` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `card_player` WRITE;
+/*!40000 ALTER TABLE `card_player` DISABLE KEYS */;
+
+INSERT INTO `card_player` (`card_id`, `player_id`, `team_id`)
+VALUES
+	(10,1,1),
+	(20,1,1),
+	(30,1,1),
+	(40,1,1),
+	(50,1,1),
+	(60,1,1),
+	(70,1,1),
+	(80,1,1),
+	(90,1,1),
+	(100,1,1),
+	(110,1,1),
+	(120,1,1),
+	(130,1,1),
+	(140,1,1),
+	(150,1,1),
+	(160,1,1),
+	(170,1,1),
+	(180,1,1),
+	(190,1,1),
+	(200,1,1),
+	(210,1,1),
+	(220,1,1),
+	(230,1,1),
+	(240,1,1),
+	(250,1,1),
+	(260,1,1),
+	(270,1,1),
+	(280,1,1),
+	(290,1,1),
+	(300,1,1),
+	(310,1,1),
+	(320,1,1),
+	(330,1,1),
+	(340,1,1),
+	(350,1,1),
+	(360,1,1),
+	(370,1,1),
+	(380,1,1),
+	(390,1,1),
+	(400,1,1),
+	(410,1,1),
+	(420,1,1),
+	(430,1,1),
+	(440,1,1),
+	(450,1,1),
+	(460,1,1),
+	(470,1,1),
+	(480,1,1),
+	(490,1,1),
+	(500,1,1),
+	(510,1,1),
+	(520,1,1),
+	(530,1,1),
+	(540,1,1),
+	(550,1,1),
+	(560,1,1),
+	(570,1,1),
+	(580,1,1),
+	(590,1,1),
+	(600,1,1),
+	(610,1,1),
+	(620,1,1),
+	(630,1,1),
+	(640,1,1),
+	(650,1,1),
+	(660,1,1),
+	(670,1,1),
+	(680,1,1),
+	(690,1,1),
+	(700,1,1),
+	(710,1,1),
+	(720,1,1),
+	(730,1,1),
+	(740,1,1),
+	(750,1,1),
+	(760,1,1),
+	(770,1,1),
+	(780,1,1),
+	(780,2,1),
+	(790,1,1),
+	(800,1,1),
+	(810,1,1),
+	(820,1,1),
+	(830,1,1),
+	(840,1,1),
+	(850,1,1),
+	(860,1,1),
+	(870,1,1),
+	(880,1,1),
+	(890,1,1),
+	(900,1,1),
+	(910,1,1),
+	(920,1,1),
+	(930,1,1),
+	(940,1,1),
+	(950,1,1),
+	(960,1,1),
+	(970,1,1),
+	(980,1,1),
+	(990,1,1),
+	(1000,1,1),
+	(1010,1,1),
+	(1020,1,1),
+	(1030,1,1),
+	(1040,1,1),
+	(1050,1,1),
+	(1060,1,1),
+	(1070,1,1),
+	(1080,1,1),
+	(1090,1,1),
+	(1100,1,1),
+	(1110,1,1),
+	(1120,1,1),
+	(1130,1,1),
+	(1150,1,1),
+	(1160,1,1),
+	(1170,1,1),
+	(1180,1,1),
+	(1190,1,1),
+	(1200,1,1),
+	(1210,1,1),
+	(1220,1,1),
+	(1230,1,1),
+	(1240,1,1),
+	(1250,1,1),
+	(1260,1,1),
+	(1300,1,1),
+	(1310,1,1),
+	(1330,1,1),
+	(1340,1,1),
+	(1350,1,1),
+	(1360,1,1),
+	(1370,1,1),
+	(1400,1,1),
+	(1410,1,1),
+	(1420,1,1),
+	(1430,1,1),
+	(1440,1,1),
+	(1450,1,1),
+	(1460,1,1),
+	(1470,1,1),
+	(1480,1,1),
+	(1490,1,1),
+	(1500,1,1),
+	(1510,1,1),
+	(1550,1,1),
+	(1560,1,1),
+	(1570,1,1),
+	(1580,1,1),
+	(1590,1,1),
+	(1600,1,1),
+	(1610,1,1),
+	(1620,1,1),
+	(1640,1,1),
+	(1650,1,1),
+	(1660,1,1),
+	(1670,1,1),
+	(1680,1,1),
+	(1700,1,1),
+	(1710,1,1),
+	(1800,1,1),
+	(1810,1,1),
+	(1820,1,1),
+	(1830,1,1),
+	(1840,1,1),
+	(1850,1,1),
+	(1860,1,1),
+	(1870,1,1),
+	(1880,1,1),
+	(1890,1,1),
+	(1950,1,1),
+	(1960,1,1),
+	(1970,1,1),
+	(2000,1,1),
+	(2010,1,1),
+	(2020,1,1),
+	(2030,1,1),
+	(2060,1,1),
+	(2070,1,1),
+	(2080,1,1),
+	(2100,1,1),
+	(2110,1,1),
+	(2120,1,1),
+	(2130,1,1),
+	(2140,1,1),
+	(2150,1,1),
+	(2160,1,1),
+	(2200,1,1),
+	(2210,1,1),
+	(2220,1,1),
+	(2230,1,1),
+	(2240,1,1),
+	(2300,1,1),
+	(2310,1,1),
+	(2320,1,1),
+	(2330,1,1),
+	(2340,1,1),
+	(2400,1,1),
+	(2410,1,1),
+	(2420,1,1),
+	(2430,1,1),
+	(2440,1,1),
+	(2450,1,1),
+	(2460,1,1),
+	(2500,1,1),
+	(2510,1,1),
+	(2520,1,1),
+	(2530,1,1),
+	(2540,1,1),
+	(2550,1,1),
+	(2560,1,1),
+	(2570,1,1),
+	(2580,1,1),
+	(2580,2,1),
+	(2600,1,1),
+	(2610,1,1),
+	(2620,1,1),
+	(2630,1,1),
+	(2650,1,1),
+	(2660,1,1),
+	(2660,2,1),
+	(2670,1,1),
+	(2670,2,1),
+	(2680,1,1),
+	(2680,2,1),
+	(2690,1,1),
+	(2700,1,1),
+	(2710,1,1),
+	(2720,1,1),
+	(2730,1,1),
+	(2740,1,1),
+	(2750,1,1),
+	(2760,1,1),
+	(2770,1,1),
+	(2790,1,1),
+	(2800,1,1),
+	(2810,1,1),
+	(2820,1,1),
+	(2830,1,1),
+	(2840,1,1),
+	(2850,1,1),
+	(2860,1,1),
+	(2870,1,1),
+	(2880,1,1),
+	(2890,1,1),
+	(2900,1,1),
+	(2910,1,1),
+	(2950,1,1),
+	(2960,1,1),
+	(2970,1,1),
+	(3000,1,1),
+	(3010,1,1),
+	(3050,1,1),
+	(3060,1,1),
+	(3070,1,1),
+	(3080,1,1),
+	(3090,1,1),
+	(3100,1,1),
+	(3110,1,1),
+	(3120,1,1),
+	(3130,1,1),
+	(3140,1,1),
+	(3200,1,1),
+	(3210,1,1),
+	(3220,1,1),
+	(3230,1,1),
+	(3250,1,1),
+	(3260,1,1),
+	(3270,1,1),
+	(3280,1,1),
+	(3300,1,1),
+	(3310,1,1),
+	(3320,1,1),
+	(3350,1,1),
+	(3400,1,1),
+	(3570,1,1),
+	(3580,1,1),
+	(3700,1,1),
+	(3710,1,1),
+	(3720,1,1),
+	(3730,1,1),
+	(3740,1,1),
+	(3750,1,1),
+	(3900,1,1),
+	(3930,1,1),
+	(3950,1,1),
+	(3970,1,1),
+	(3980,1,1),
+	(3990,1,1),
+	(4000,1,1),
+	(4050,1,1),
+	(4070,1,1),
+	(4080,1,1),
+	(4090,1,1),
+	(4200,1,1),
+	(4210,1,1),
+	(4220,1,1),
+	(4230,1,1),
+	(4240,1,1),
+	(4250,1,1),
+	(4260,1,1),
+	(4300,1,1),
+	(4310,1,1),
+	(4320,1,1),
+	(4330,1,1),
+	(4450,1,1),
+	(4460,1,1),
+	(4470,1,1),
+	(4480,1,1),
+	(4590,1,1),
+	(4600,1,1),
+	(4610,1,1),
+	(4620,1,1),
+	(4630,1,1),
+	(4670,1,1),
+	(4700,1,1),
+	(4710,1,1),
+	(4720,1,1),
+	(4730,1,1),
+	(4740,1,1),
+	(4800,2,1),
+	(4810,2,1),
+	(4830,2,1),
+	(4850,3,1),
+	(4860,3,1),
+	(4870,3,1),
+	(4900,1,1),
+	(4910,1,1),
+	(4920,1,1),
+	(4930,1,1),
+	(4940,1,1),
+	(4950,1,1),
+	(5000,1,1),
+	(5010,1,1),
+	(5100,1,1),
+	(5110,1,1),
+	(5120,1,1),
+	(5130,1,1),
+	(5230,1,1),
+	(5240,1,1),
+	(5250,1,1),
+	(5260,1,1),
+	(5270,1,1),
+	(5310,1,1),
+	(5330,1,1),
+	(5340,1,1),
+	(5350,1,1),
+	(5400,1,1),
+	(5410,1,1),
+	(5420,1,1),
+	(5440,1,1),
+	(5450,1,1),
+	(5460,1,1),
+	(5500,1,1),
+	(5510,1,1),
+	(5550,1,1),
+	(5560,1,1),
+	(6600,1,1),
+	(6610,1,1),
+	(6620,1,1),
+	(40250,1,1),
+	(40300,1,1),
+	(40310,1,1),
+	(41330,1,1),
+	(41400,1,1),
+	(41720,1,1),
+	(41730,1,1),
+	(45000,1,1),
+	(45010,1,1),
+	(45020,1,1),
+	(45040,1,1),
+	(45050,1,1),
+	(45060,1,1),
+	(45070,1,1),
+	(45080,1,1),
+	(45090,1,1),
+	(45100,1,1),
+	(45110,1,1),
+	(45120,1,1),
+	(45130,1,1),
+	(45140,1,1),
+	(45200,1,1),
+	(45300,1,1),
+	(45350,1,1),
+	(45360,1,1),
+	(46300,1,1),
+	(46310,1,1),
+	(46700,1,1),
+	(47400,1,1),
+	(47410,1,1),
+	(47450,1,1),
+	(47460,1,1),
+	(47470,1,1),
+	(47480,1,1),
+	(47490,1,1),
+	(47500,1,1),
+	(47510,1,1),
+	(47520,1,1),
+	(47530,1,1),
+	(47540,1,1),
+	(47550,1,1),
+	(47570,1,1),
+	(47580,1,1),
+	(47590,1,1),
+	(47600,1,1),
+	(47610,1,1),
+	(47620,1,1),
+	(47650,1,1),
+	(47660,1,1),
+	(47670,1,1),
+	(47680,1,1),
+	(48220,1,1),
+	(48900,1,1),
+	(49000,1,1),
+	(49002,1,1),
+	(49010,1,1),
+	(49200,1,1),
+	(49210,1,1),
+	(49220,1,1),
+	(49230,1,1),
+	(49250,1,1),
+	(49800,1,1),
+	(49820,1,1),
+	(49840,1,1),
+	(3500,1,2),
+	(3510,1,2),
+	(3520,1,2),
+	(3530,1,2),
+	(3540,1,2),
+	(3550,1,2),
+	(3560,1,2),
+	(3590,1,2),
+	(3640,1,2),
+	(3650,1,2),
+	(3660,1,2),
+	(3670,1,2),
+	(3800,1,2),
+	(3810,1,2),
+	(3820,1,2),
+	(3830,1,2),
+	(3840,1,2),
+	(3850,1,2),
+	(3860,1,2),
+	(3870,1,2),
+	(3880,1,2),
+	(3890,1,2),
+	(3910,1,2),
+	(3940,1,2),
+	(3960,1,2),
+	(4010,1,2),
+	(4020,1,2),
+	(4060,1,2),
+	(4150,1,2),
+	(4160,1,2),
+	(4170,1,2),
+	(4340,1,2),
+	(4400,1,2),
+	(4410,1,2),
+	(4420,1,2),
+	(4430,1,2),
+	(4440,1,2),
+	(4490,1,2),
+	(4500,1,2),
+	(4510,1,2),
+	(4520,1,2),
+	(4530,1,2),
+	(4540,1,2),
+	(4550,1,2),
+	(4640,1,2),
+	(4650,1,2),
+	(4660,1,2),
+	(4680,1,2),
+	(4690,1,2),
+	(4691,1,2),
+	(4960,1,2),
+	(4970,1,2),
+	(5020,1,2),
+	(5030,1,2),
+	(5040,1,2),
+	(5200,1,2),
+	(5210,1,2),
+	(5220,1,2),
+	(5280,1,2),
+	(5290,1,2),
+	(5300,1,2),
+	(5520,1,2),
+	(5530,1,2),
+	(5570,1,2),
+	(5580,1,2),
+	(5590,1,2),
+	(6700,1,2),
+	(6710,1,2),
+	(6720,1,2),
+	(6730,1,2),
+	(6740,1,2),
+	(7000,1,2),
+	(7010,1,2),
+	(7020,1,2),
+	(7100,1,2),
+	(7110,1,2),
+	(7120,1,2),
+	(7130,1,2),
+	(7140,1,2),
+	(7150,1,2),
+	(7160,1,2),
+	(7170,1,2),
+	(7180,1,2),
+	(7200,1,2),
+	(7210,1,2),
+	(7220,1,2),
+	(7300,1,2),
+	(7310,1,2),
+	(7320,1,2),
+	(7330,1,2),
+	(7340,1,2),
+	(7350,1,2),
+	(7400,1,2),
+	(7410,1,2),
+	(7420,1,2),
+	(7430,1,2),
+	(7440,1,2),
+	(7450,1,2),
+	(7500,1,2),
+	(7600,1,2),
+	(7610,1,2),
+	(7620,1,2),
+	(7630,1,2),
+	(7650,1,2),
+	(7660,1,2),
+	(7750,1,2),
+	(7760,1,2),
+	(7770,1,2),
+	(7810,1,2),
+	(7820,1,2),
+	(7840,1,2),
+	(7850,1,2),
+	(7860,1,2),
+	(7900,1,2),
+	(7910,1,2),
+	(7920,1,2),
+	(7930,1,2),
+	(7940,1,2),
+	(8000,1,2),
+	(8010,1,2),
+	(8020,1,2),
+	(8030,1,2),
+	(8100,1,2),
+	(8150,1,2),
+	(8160,1,2),
+	(8170,1,2),
+	(8180,1,2),
+	(8200,1,2),
+	(8210,1,2),
+	(8220,1,2),
+	(8250,1,2),
+	(8260,1,2),
+	(8270,1,2),
+	(8280,1,2),
+	(8290,1,2),
+	(8300,1,2),
+	(8310,1,2),
+	(8320,1,2),
+	(8330,1,2),
+	(8400,1,2),
+	(8410,1,2),
+	(8420,1,2),
+	(8500,1,2),
+	(8510,1,2),
+	(8520,1,2),
+	(8530,1,2),
+	(8540,1,2),
+	(8600,1,2),
+	(8610,1,2),
+	(8620,1,2),
+	(8650,1,2),
+	(8660,1,2),
+	(8670,1,2),
+	(8700,1,2),
+	(8710,1,2),
+	(8720,1,2),
+	(8730,1,2),
+	(8740,1,2),
+	(8750,1,2),
+	(8760,1,2),
+	(8770,1,2),
+	(8780,1,2),
+	(8800,1,2),
+	(8810,1,2),
+	(8820,1,2),
+	(8850,1,2),
+	(8900,1,2),
+	(8910,1,2),
+	(8920,1,2),
+	(8930,1,2),
+	(9000,1,2),
+	(9010,1,2),
+	(9020,1,2),
+	(9030,1,2),
+	(9040,1,2),
+	(9060,1,2),
+	(9070,1,2),
+	(9080,1,2),
+	(9090,1,2),
+	(9100,1,2),
+	(9110,1,2),
+	(9120,1,2),
+	(9130,1,2),
+	(9140,1,2),
+	(9150,1,2),
+	(9160,1,2),
+	(9170,1,2),
+	(9180,1,2),
+	(9190,1,2),
+	(9200,1,2),
+	(9210,1,2),
+	(9220,1,2),
+	(9230,1,2),
+	(9300,1,2),
+	(9310,1,2),
+	(9400,1,2),
+	(9410,1,2),
+	(9420,1,2),
+	(9430,1,2),
+	(9500,1,2),
+	(9510,1,2),
+	(9520,1,2),
+	(9600,1,2),
+	(9610,1,2),
+	(9620,1,2),
+	(9700,1,2),
+	(9710,1,2),
+	(9720,1,2),
+	(9730,1,2),
+	(9740,1,2),
+	(9750,1,2),
+	(9760,1,2),
+	(9800,1,2),
+	(9810,1,2),
+	(9820,1,2),
+	(9830,1,2),
+	(9850,1,2),
+	(9860,1,2),
+	(9870,1,2),
+	(9900,1,2),
+	(9910,1,2),
+	(9920,1,2),
+	(9950,1,2),
+	(9960,1,2),
+	(10000,1,2),
+	(10010,1,2),
+	(10050,1,2),
+	(10060,1,2),
+	(10070,1,2),
+	(10080,1,2),
+	(10090,1,2),
+	(10100,1,2),
+	(10150,1,2),
+	(10160,1,2),
+	(10170,1,2),
+	(10180,1,2),
+	(10200,1,2),
+	(10210,1,2),
+	(10250,1,2),
+	(10300,1,2),
+	(10350,1,2),
+	(10370,1,2),
+	(10400,1,2),
+	(10450,1,2),
+	(10460,1,2),
+	(10470,1,2),
+	(10500,1,2),
+	(10550,1,2),
+	(10560,1,2),
+	(10570,1,2),
+	(10590,1,2),
+	(10610,1,2),
+	(10630,1,2),
+	(10640,1,2),
+	(10650,1,2),
+	(10670,1,2),
+	(10680,1,2),
+	(10690,1,2),
+	(10700,1,2),
+	(10750,1,2),
+	(10800,1,2),
+	(10810,1,2),
+	(10900,1,2),
+	(10910,1,2),
+	(10920,1,2),
+	(10930,1,2),
+	(10940,1,2),
+	(10950,1,2),
+	(10960,1,2),
+	(10970,1,2),
+	(10980,1,2),
+	(11000,1,2),
+	(11010,1,2),
+	(11020,1,2),
+	(11030,1,2),
+	(11050,1,2),
+	(11060,1,2),
+	(11100,1,2),
+	(11110,1,2),
+	(11150,1,2),
+	(11200,1,2),
+	(11210,1,2),
+	(11220,1,2),
+	(11230,1,2),
+	(11240,1,2),
+	(11250,1,2),
+	(11260,1,2),
+	(11300,1,2),
+	(11310,1,2),
+	(11320,1,2),
+	(11340,1,2),
+	(11350,1,2),
+	(11360,1,2),
+	(11370,1,2),
+	(11380,1,2),
+	(11400,1,2),
+	(11410,1,2),
+	(11450,1,2),
+	(11460,1,2),
+	(11500,1,2),
+	(11510,1,2),
+	(11530,1,2),
+	(11540,1,2),
+	(11560,1,2),
+	(12000,1,2),
+	(12010,1,2),
+	(12050,1,2),
+	(12100,1,2),
+	(12110,1,2),
+	(12200,1,2),
+	(12210,1,2),
+	(12250,1,2),
+	(12260,1,2),
+	(12270,1,2),
+	(12300,1,2),
+	(12310,1,2),
+	(12350,1,2),
+	(12360,1,2),
+	(12400,1,2),
+	(12410,1,2),
+	(12420,1,2),
+	(12500,1,2),
+	(12510,1,2),
+	(12550,1,2),
+	(12560,1,2),
+	(12570,1,2),
+	(12600,1,2),
+	(12650,1,2),
+	(12660,1,2),
+	(12700,1,2),
+	(12710,1,2),
+	(12750,1,2),
+	(12800,1,2),
+	(12850,1,2),
+	(12860,1,2),
+	(12900,1,2),
+	(12910,1,2),
+	(12950,1,2),
+	(13000,1,2),
+	(13010,1,2),
+	(13050,1,2),
+	(13100,1,2),
+	(13110,1,2),
+	(13150,1,2),
+	(13160,1,2),
+	(13170,1,2),
+	(13180,1,2),
+	(13200,1,2),
+	(13210,1,2),
+	(13220,1,2),
+	(13230,1,2),
+	(13250,1,2),
+	(13260,1,2),
+	(13300,1,2),
+	(13310,1,2),
+	(13320,1,2),
+	(13330,1,2),
+	(13340,1,2),
+	(13350,1,2),
+	(13400,1,2),
+	(13410,1,2),
+	(13420,1,2),
+	(13450,1,2),
+	(13460,1,2),
+	(13470,1,2),
+	(13500,1,2),
+	(13550,1,2),
+	(13600,1,2),
+	(13610,1,2),
+	(13620,1,2),
+	(14610,1,2),
+	(39000,1,2),
+	(39001,1,2),
+	(39200,1,2),
+	(39210,1,2),
+	(39220,1,2),
+	(39230,1,2),
+	(39240,1,2),
+	(41000,1,2),
+	(41010,1,2),
+	(41200,1,2),
+	(41210,1,2),
+	(41340,1,2),
+	(41350,1,2),
+	(41510,1,2),
+	(41600,1,2),
+	(41610,1,2),
+	(42600,1,2),
+	(43100,1,2),
+	(43110,1,2),
+	(43120,1,2),
+	(43130,1,2),
+	(43140,1,2),
+	(43150,1,2),
+	(43200,1,2),
+	(43210,1,2),
+	(43250,1,2),
+	(43290,1,2),
+	(43292,1,2),
+	(44000,1,2),
+	(44090,1,2),
+	(44200,1,2),
+	(44210,1,2),
+	(44220,1,2),
+	(44300,1,2),
+	(44310,1,2),
+	(44400,1,2),
+	(44410,1,2),
+	(44420,1,2),
+	(44500,1,2),
+	(44510,1,2),
+	(44550,1,2),
+	(45550,1,2),
+	(45560,1,2),
+	(45570,1,2),
+	(45590,1,2),
+	(46000,1,2),
+	(46050,1,2),
+	(46060,1,2),
+	(46100,1,2),
+	(46140,1,2),
+	(46150,1,2),
+	(46200,1,2),
+	(46210,1,2),
+	(46320,1,2),
+	(46320,3,2),
+	(46320,5,2),
+	(46350,1,2),
+	(46500,1,2),
+	(46510,1,2),
+	(46520,1,2),
+	(46790,1,2),
+	(46800,1,2),
+	(46810,1,2),
+	(46820,1,2),
+	(46830,1,2),
+	(46840,1,2),
+	(46880,1,2),
+	(46950,1,2),
+	(46960,1,2),
+	(47010,1,2),
+	(47020,1,2),
+	(47100,1,2),
+	(47120,1,2),
+	(47130,1,2),
+	(47140,1,2),
+	(47150,1,2),
+	(47160,1,2),
+	(47700,1,2),
+	(47710,1,2),
+	(47720,1,2),
+	(47750,1,2),
+	(47760,1,2),
+	(47770,1,2),
+	(47800,1,2),
+	(47810,1,2),
+	(47820,1,2),
+	(47830,1,2),
+	(47840,1,2),
+	(47990,1,2),
+	(48000,1,2),
+	(48010,1,2),
+	(48020,1,2),
+	(48030,1,2),
+	(48040,1,2),
+	(48050,1,2),
+	(48200,1,2),
+	(48210,1,2),
+	(48400,1,2),
+	(48410,1,2),
+	(48420,1,2),
+	(48430,1,2),
+	(48440,1,2),
+	(48450,1,2),
+	(48470,1,2),
+	(50000,1,2),
+	(50005,1,2),
+	(14000,1,3),
+	(14010,1,3),
+	(14050,1,3),
+	(14060,1,3),
+	(14100,1,3),
+	(14110,1,3),
+	(14150,1,3),
+	(14200,1,3),
+	(14250,1,3),
+	(14300,1,3),
+	(14310,1,3),
+	(14350,1,3),
+	(14360,1,3),
+	(14400,1,3),
+	(14410,1,3),
+	(14420,1,3),
+	(14450,1,3),
+	(14460,1,3),
+	(14550,1,3),
+	(14560,1,3),
+	(14570,1,3),
+	(14600,1,3),
+	(14650,1,3),
+	(14660,1,3),
+	(14680,1,3),
+	(14700,1,3),
+	(14710,1,3),
+	(14720,1,3),
+	(14730,1,3),
+	(14740,1,3),
+	(14900,1,3),
+	(14950,1,3),
+	(15000,1,3),
+	(15010,1,3),
+	(34000,1,3),
+	(34010,1,3),
+	(41500,1,3),
+	(41550,1,3),
+	(41560,1,3),
+	(41570,1,3),
+	(42300,1,3),
+	(42310,1,3),
+	(42400,1,3),
+	(42410,1,3),
+	(42420,1,3),
+	(42440,1,3),
+	(42450,1,3),
+	(42460,1,3),
+	(42470,1,3),
+	(42500,1,3),
+	(43300,1,3),
+	(43390,1,3),
+	(43400,1,3),
+	(43410,1,3),
+	(43480,1,3),
+	(45500,1,3),
+	(46250,1,3),
+	(46251,1,3),
+	(4690,16,4),
+	(4691,16,4),
+	(19990,1,4),
+	(20000,1,4),
+	(20010,1,4),
+	(20020,1,4),
+	(20030,1,4),
+	(20050,1,4),
+	(20060,1,4),
+	(20070,1,4),
+	(20080,1,4),
+	(20100,1,4),
+	(20110,1,4),
+	(20120,1,4),
+	(20150,1,4),
+	(20170,1,4),
+	(20190,1,4),
+	(20330,1,4),
+	(20360,1,4),
+	(20400,1,4),
+	(20410,1,4),
+	(20420,1,4),
+	(20500,1,4),
+	(20510,1,4),
+	(20520,1,4),
+	(20950,1,4),
+	(20960,1,4),
+	(20970,1,4),
+	(20990,1,4),
+	(30000,1,4),
+	(30100,1,4),
+	(30120,1,4),
+	(30140,1,4),
+	(30160,1,4),
+	(30200,1,4),
+	(30210,1,4),
+	(30220,1,4),
+	(30300,1,4),
+	(30310,1,4),
+	(30640,1,4),
+	(30650,1,4),
+	(30660,1,4),
+	(30670,1,4),
+	(31000,1,4),
+	(31010,1,4),
+	(31020,1,4),
+	(31030,1,4),
+	(31100,1,4),
+	(31110,1,4),
+	(31130,1,4),
+	(31140,1,4),
+	(31150,1,4),
+	(31160,1,4),
+	(31170,1,4),
+	(31180,1,4),
+	(31240,1,4),
+	(31250,1,4),
+	(31260,1,4),
+	(31270,1,4),
+	(31280,1,4),
+	(31290,1,4),
+	(31300,1,4),
+	(31400,1,4),
+	(31410,1,4),
+	(31500,1,4),
+	(31550,1,4),
+	(31560,1,4),
+	(31580,1,4),
+	(31590,1,4),
+	(31600,1,4),
+	(31700,1,4),
+	(31710,1,4),
+	(31720,1,4),
+	(31730,1,4),
+	(31740,1,4),
+	(31800,1,4),
+	(32000,1,4),
+	(32090,1,4),
+	(32100,1,4),
+	(32110,1,4),
+	(32120,1,4),
+	(32150,1,4),
+	(32200,1,4),
+	(32210,1,4),
+	(32220,1,4),
+	(32250,1,4),
+	(33000,1,4),
+	(33100,1,4),
+	(33110,1,4),
+	(33120,1,4),
+	(33140,1,4),
+	(33150,1,4),
+	(33160,1,4),
+	(33180,1,4),
+	(33190,1,4),
+	(33200,1,4),
+	(33210,1,4),
+	(33220,1,4),
+	(33300,1,4),
+	(33310,1,4),
+	(33320,1,4),
+	(33400,1,4),
+	(33410,1,4),
+	(33420,1,4),
+	(33430,1,4),
+	(33440,1,4),
+	(33500,1,4),
+	(33510,1,4),
+	(33520,1,4),
+	(33530,1,4),
+	(33540,1,4),
+	(33600,1,4),
+	(33610,1,4),
+	(33620,1,4),
+	(33630,1,4),
+	(33640,1,4),
+	(33700,1,4),
+	(33750,1,4),
+	(33760,1,4),
+	(34100,1,4),
+	(34110,1,4),
+	(34120,1,4),
+	(34130,1,4),
+	(34140,1,4),
+	(34150,1,4),
+	(34160,1,4),
+	(34180,1,4),
+	(34200,1,4),
+	(34210,1,4),
+	(34250,1,4),
+	(34260,1,4),
+	(34270,1,4),
+	(34280,1,4),
+	(34290,1,4),
+	(34300,1,4),
+	(34310,1,4),
+	(34320,1,4),
+	(34330,1,4),
+	(34340,1,4),
+	(34350,1,4),
+	(34360,1,4),
+	(47900,1,4),
+	(48600,1,4),
+	(48620,1,4),
+	(36000,1,5),
+	(36010,1,5),
+	(36020,1,5),
+	(36100,1,5),
+	(36110,1,5),
+	(36120,1,5),
+	(36130,1,5),
+	(36200,1,5),
+	(36210,1,5),
+	(36220,1,5),
+	(36290,1,5),
+	(36300,1,5),
+	(36310,1,5),
+	(36320,1,5),
+	(36330,1,5),
+	(36340,1,5),
+	(37000,1,5),
+	(37010,1,5),
+	(38000,1,5),
+	(38010,1,5),
+	(38020,1,5),
+	(38050,1,5),
+	(38100,1,5),
+	(38150,1,5),
+	(39100,1,5),
+	(39300,1,5),
+	(39310,1,5),
+	(39320,1,5),
+	(39400,1,5),
+	(39410,1,5),
+	(39450,1,5),
+	(39460,1,5),
+	(40000,1,5),
+	(40010,1,5),
+	(41410,1,5),
+	(41420,1,5),
+	(41700,1,5),
+	(41710,1,5),
+	(42000,1,5),
+	(42010,1,5),
+	(42030,1,5),
+	(42040,1,5),
+	(42050,1,5),
+	(42060,1,5),
+	(42100,1,5),
+	(42110,1,5),
+	(42120,1,5),
+	(42130,1,5),
+	(42200,1,5),
+	(42210,1,5),
+	(42220,1,5),
+	(43000,1,5),
+	(43010,1,5),
+	(43020,1,5),
+	(43340,1,5),
+	(43350,1,5),
+	(44100,1,5),
+	(44105,1,5),
+	(45400,1,5),
+	(45600,1,5),
+	(45610,1,5),
+	(45620,1,5),
+	(45630,1,5),
+	(46548,1,5),
+	(46550,1,5),
+	(240,6,6),
+	(14500,1,7),
+	(14800,1,7),
+	(14810,1,7),
+	(14820,1,7),
+	(16000,1,7),
+	(16010,1,7),
+	(16020,1,7),
+	(16030,1,7),
+	(16050,1,7),
+	(16060,1,7),
+	(16100,1,7),
+	(16110,1,7),
+	(16140,1,7),
+	(16150,1,7),
+	(16200,1,7),
+	(16250,1,7),
+	(16260,1,7),
+	(16270,1,7),
+	(16300,1,7),
+	(16310,1,7),
+	(16350,1,7),
+	(16360,1,7),
+	(16380,1,7),
+	(16390,1,7),
+	(16400,1,7),
+	(16440,1,7),
+	(16450,1,7),
+	(16460,1,7),
+	(16490,1,7),
+	(16500,1,7),
+	(16540,1,7),
+	(16550,1,7),
+	(16560,1,7),
+	(16600,1,7),
+	(16610,1,7),
+	(16620,1,7),
+	(16650,1,7),
+	(16660,1,7),
+	(16670,1,7),
+	(16700,1,7),
+	(16710,1,7),
+	(16720,1,7),
+	(16730,1,7),
+	(16780,1,7),
+	(16800,1,7),
+	(16810,1,7),
+	(16820,1,7),
+	(16830,1,7),
+	(16900,1,7),
+	(16910,1,7),
+	(16920,1,7),
+	(17000,1,7),
+	(17010,1,7),
+	(17020,1,7),
+	(17030,1,7),
+	(17050,1,7),
+	(17060,1,7),
+	(17100,1,7),
+	(17110,1,7),
+	(17120,1,7),
+	(17150,1,7),
+	(17180,1,7),
+	(17190,1,7),
+	(17210,1,7),
+	(17220,1,7),
+	(17230,1,7),
+	(17240,1,7),
+	(17250,1,7),
+	(17290,1,7),
+	(17300,1,7),
+	(17330,1,7),
+	(17350,1,7),
+	(17360,1,7),
+	(17370,1,7),
+	(17400,1,7),
+	(17450,1,7),
+	(17480,1,7),
+	(17490,1,7),
+	(17550,1,7),
+	(17650,1,7),
+	(18050,1,7),
+	(18060,1,7),
+	(18070,1,7),
+	(18200,1,7),
+	(18210,1,7),
+	(18220,1,7),
+	(18450,1,7),
+	(18460,1,7),
+	(18650,1,7),
+	(18660,1,7),
+	(18670,1,7),
+	(18680,1,7),
+	(18690,1,7),
+	(18700,1,7),
+	(18710,1,7),
+	(18870,1,7),
+	(18880,1,7),
+	(18900,1,7),
+	(18910,1,7),
+	(18940,1,7),
+	(18950,1,7),
+	(18960,1,7),
+	(19000,1,7),
+	(19010,1,7),
+	(19020,1,7),
+	(19040,1,7),
+	(19100,1,7),
+	(19110,1,7),
+	(19120,1,7),
+	(19130,1,7),
+	(19140,1,7),
+	(19400,1,7),
+	(19410,1,7),
+	(19420,1,7),
+	(19430,1,7),
+	(19450,1,7),
+	(19460,1,7),
+	(19470,1,7),
+	(19500,1,7),
+	(19510,1,7),
+	(19750,1,7),
+	(19760,1,7),
+	(19800,1,7),
+	(19810,1,7),
+	(19820,1,7),
+	(19830,1,7),
+	(19950,1,7),
+	(36340,10,7),
+	(41300,1,7),
+	(41310,1,7),
+	(41320,1,7),
+	(18000,1,8),
+	(18010,1,8),
+	(18020,1,8),
+	(18030,1,8),
+	(18100,1,8),
+	(18120,1,8),
+	(18140,1,8),
+	(18160,1,8),
+	(18300,1,8),
+	(18310,1,8),
+	(18320,1,8),
+	(18330,1,8),
+	(18360,1,8),
+	(18510,1,8),
+	(18520,1,8),
+	(18600,1,8),
+	(18620,1,8),
+	(18630,1,8),
+	(18740,1,8),
+	(18750,1,8),
+	(18800,1,8),
+	(18810,1,8),
+	(18850,1,8),
+	(18860,1,8),
+	(19050,1,8),
+	(19060,1,8),
+	(19070,1,8),
+	(19150,1,8),
+	(19170,1,8),
+	(19180,1,8),
+	(19200,1,8),
+	(19210,1,8),
+	(19220,1,8),
+	(19250,1,8),
+	(19260,1,8),
+	(19270,1,8),
+	(19280,1,8),
+	(19300,1,8),
+	(19310,1,8),
+	(19320,1,8),
+	(19550,1,8),
+	(19560,1,8),
+	(19570,1,8),
+	(19580,1,8),
+	(19590,1,8),
+	(19650,1,8),
+	(19900,1,8),
+	(19910,1,8),
+	(19920,1,8),
+	(20250,1,8),
+	(20260,1,8),
+	(20270,1,8),
+	(20280,1,8),
+	(20290,1,8),
+	(20300,1,8),
+	(20600,1,8),
+	(20610,1,8),
+	(20630,1,8),
+	(20640,1,8),
+	(20700,1,8),
+	(20790,1,8),
+	(20800,1,8),
+	(20830,1,8),
+	(20900,1,8),
+	(30400,1,8),
+	(30410,1,8),
+	(30420,1,8),
+	(30500,1,8),
+	(30510,1,8),
+	(30520,1,8),
+	(30540,1,8),
+	(30550,1,8),
+	(30600,1,8),
+	(30610,1,8),
+	(30620,1,8),
+	(47700,8,8),
+	(47710,8,8),
+	(47720,8,8),
+	(35000,1,9),
+	(35350,1,9),
+	(35360,1,9),
+	(35400,1,9),
+	(35420,1,9),
+	(35430,1,9),
+	(35440,1,9),
+	(35500,1,9),
+	(35510,1,9),
+	(35550,1,9),
+	(35100,1,10),
+	(35120,1,10),
+	(35190,1,10),
+	(35200,1,10),
+	(35250,1,10),
+	(35260,1,10),
+	(35270,1,10),
+	(36350,1,10),
+	(36360,1,10),
+	(36370,1,10),
+	(40100,1,10),
+	(40120,1,10),
+	(40150,1,10),
+	(40160,1,10),
+	(40170,1,10),
+	(40200,1,10),
+	(40220,1,10),
+	(41100,1,10),
+	(41110,1,10),
+	(41120,1,10),
+	(1670,7,11),
+	(1680,7,11),
+	(1700,7,11),
+	(1710,7,11),
+	(2620,12,12),
+	(2630,12,12),
+	(2620,13,13),
+	(2630,13,13),
+	(2620,14,14),
+	(2630,14,14),
+	(43250,4,15),
+	(47200,1,24),
+	(47220,1,24),
+	(47230,1,24),
+	(47240,1,24),
+	(47250,1,24),
+	(47260,1,24),
+	(47280,1,24),
+	(48500,1,24),
+	(48510,1,24),
+	(48520,1,24),
+	(48530,1,24),
+	(48540,1,24),
+	(200000,1,24),
+	(200050,1,24),
+	(200080,1,24),
+	(200100,1,24),
+	(200110,1,24),
+	(200150,1,24),
+	(200180,1,24),
+	(200200,1,24),
+	(200210,1,24),
+	(200220,1,24),
+	(200230,1,24),
+	(200250,1,24),
+	(200300,1,24),
+	(200310,1,24),
+	(200320,1,24),
+	(200350,1,24),
+	(200400,1,24),
+	(200430,1,24),
+	(200450,1,24),
+	(200460,1,24),
+	(200470,1,24),
+	(200480,1,24),
+	(200580,1,24),
+	(200700,1,24),
+	(200750,1,24),
+	(200780,1,24),
+	(200800,1,24),
+	(200900,1,24),
+	(200910,1,24),
+	(200920,1,24),
+	(200930,1,24),
+	(200950,1,24),
+	(201000,1,24),
+	(201010,1,24),
+	(201100,1,24),
+	(201200,1,24),
+	(201210,1,24),
+	(201500,1,24),
+	(201510,1,24),
+	(201520,1,24),
+	(201530,1,24),
+	(201540,1,24),
+	(201600,1,24),
+	(201620,1,24),
+	(201650,1,24),
+	(201680,1,24),
+	(201700,1,24),
+	(201800,1,24),
+	(201900,1,24),
+	(201920,1,24),
+	(201950,1,24),
+	(201960,1,24),
+	(201970,1,24),
+	(202000,1,24),
+	(202010,1,24),
+	(202020,1,24),
+	(202030,1,24),
+	(202100,1,24),
+	(49500,1,30),
+	(49510,1,30),
+	(49530,1,30),
+	(49550,1,30),
+	(49570,1,30),
+	(49590,1,30),
+	(49600,1,30);
+
+/*!40000 ALTER TABLE `card_player` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump card_theme
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `card_theme`;
+
+CREATE TABLE `card_theme` (
+  `id` bigint NOT NULL,
+  `name` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK_card_theme_name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `card_theme` WRITE;
+/*!40000 ALTER TABLE `card_theme` DISABLE KEYS */;
+
+INSERT INTO `card_theme` (`id`, `name`)
+VALUES
+	(3700,'\'72 Topps Autographs'),
+	(9200,'14K Autograph'),
+	(3500,'4 on 1 Stickers'),
+	(3000,'Aerodynamics'),
+	(7200,'All Rookie Team'),
+	(7210,'All Rookies'),
+	(2900,'All Stars'),
+	(5800,'All-Millennium Team'),
+	(1100,'All-Stars'),
+	(4000,'Arena Stars'),
+	(8700,'Aspirations'),
+	(4300,'Authentic Arenas'),
+	(1400,'Authentic Fabrics'),
+	(1200,'Authentic Memorabilia'),
+	(11300,'Authentic Signature'),
+	(10,'Autograph'),
+	(9700,'Autograph Jerseys'),
+	(3800,'Autograph Variation'),
+	(7000,'Autographics'),
+	(20,'Autographs'),
+	(8600,'Back To The Future'),
+	(30,'Base Set'),
+	(2200,'Baseline Grooves'),
+	(4700,'Beam Team'),
+	(3600,'Best Cuts'),
+	(7220,'Big Shots'),
+	(5700,'Big Ups'),
+	(6600,'Block Party'),
+	(11100,'Bonus Cards'),
+	(3010,'Building A Winner'),
+	(1210,'Buy Back'),
+	(1410,'By The Letter'),
+	(8900,'Called To Excellence'),
+	(9600,'Canvas Creations'),
+	(6610,'Career Best Game'),
+	(4010,'Catalyst'),
+	(3710,'Certified Autographs'),
+	(1300,'Champions Of The Court'),
+	(1310,'Championship Shots'),
+	(2800,'Check It Out'),
+	(3720,'Chromographs'),
+	(4200,'Class 1'),
+	(4210,'Class 2'),
+	(4220,'Class 3'),
+	(4710,'Class Acts'),
+	(5200,'Class Encounters'),
+	(2500,'Classic'),
+	(11110,'Classic Game Card'),
+	(11120,'Classic Picks'),
+	(7010,'Close Ups'),
+	(4720,'Co-Signers'),
+	(4020,'Collegiate Best'),
+	(10000,'Colossal NBA Logoman Signatures'),
+	(11130,'Comic'),
+	(2600,'Compare and Contrast'),
+	(1700,'Conference Pairings'),
+	(8000,'Contenders Autographs'),
+	(7230,'Court Masters'),
+	(3020,'Court Perspectives'),
+	(1000,'Crash The Game Assists/Rebounds'),
+	(6400,'Credentials'),
+	(4500,'Dark Marks'),
+	(3030,'Defining Moments'),
+	(7700,'Determination Autographs'),
+	(1800,'Diamond Cut'),
+	(1810,'Diamond Might'),
+	(11140,'Dick Vitale Prime Time Players'),
+	(8400,'Die Cut'),
+	(8200,'Die-Cuts'),
+	(4030,'Dish And Swish'),
+	(9000,'Distinguished Autographs'),
+	(1710,'Divisional Artifacts'),
+	(3730,'DNA'),
+	(8410,'Dominator Signatures'),
+	(4040,'Double Feature'),
+	(3040,'Draft Analysis'),
+	(11500,'Draft Day'),
+	(3050,'Draft Lottery Picks'),
+	(7020,'Draft Picks'),
+	(6620,'Draft Redemption'),
+	(1010,'Draft Trade Lottery Picks'),
+	(2610,'Dual Fabric'),
+	(2300,'Dual Jerseys'),
+	(9500,'Dual Patch Jersey Number'),
+	(3060,'Dual Shooting Shirts'),
+	(4310,'Dynamite Duds'),
+	(2810,'Dynamite Dunks'),
+	(3300,'East/West'),
+	(7030,'Electrified'),
+	(2100,'Elements Triple Warm Ups'),
+	(8420,'Elite Signatures'),
+	(7240,'ENCore'),
+	(10600,'Endorsement'),
+	(6300,'Essential Credentials'),
+	(7800,'Established Autographs'),
+	(2700,'Extra Strength'),
+	(4050,'Far East Fabrics'),
+	(9900,'Fast Break Autographs'),
+	(10200,'Fast Break Signatures'),
+	(7100,'Fast Track'),
+	(11600,'First Rounders'),
+	(5100,'Flair'),
+	(9010,'Flawless Autographs'),
+	(9100,'Flux Signatures'),
+	(6630,'Fly With'),
+	(4060,'Force'),
+	(3070,'Forces'),
+	(4070,'Foundations'),
+	(1420,'Four On Four Fabrics'),
+	(1430,'Foursome Fabrics'),
+	(5210,'Franchise Futures'),
+	(10100,'Freeze Frame'),
+	(6640,'Frequent Flyer Club'),
+	(5110,'Fresh Ink'),
+	(4730,'Fusion'),
+	(5220,'Game Breakers'),
+	(10010,'Game Gear Autographs'),
+	(40,'Game Jersey'),
+	(50,'Game Materials'),
+	(60,'Game Patch'),
+	(7500,'Game Used 2'),
+	(7510,'Game Used Memorabilia Autograph'),
+	(70,'Game Worn Jersey'),
+	(6800,'Genuine Coverage Jersey'),
+	(4080,'Gladiators'),
+	(9210,'Gold Mining'),
+	(11610,'Gold Standard'),
+	(5710,'Gold Universe'),
+	(3900,'Golden Idol'),
+	(5120,'Grace'),
+	(10400,'Green Week'),
+	(7600,'Halloween Exclusives'),
+	(1440,'Hardcourt Classics'),
+	(3310,'Hardwood Classics'),
+	(5230,'Hardwood Leaders'),
+	(7040,'Head Of The Class'),
+	(3080,'Heart & Soul'),
+	(6900,'Heavy Metal'),
+	(6910,'Heavy Metal Fusion'),
+	(6920,'Heavy Metal Xplosion'),
+	(9510,'Heralded Signatures'),
+	(2210,'High Court'),
+	(4740,'High Risers'),
+	(11200,'High Voltage'),
+	(3090,'Highway 99'),
+	(6650,'HIP Notized'),
+	(3100,'Holojams'),
+	(1500,'Holoview Heroes'),
+	(1110,'Holoviews'),
+	(2220,'Home Court Advantage'),
+	(10020,'Hometown Heroes'),
+	(3610,'Honor Roll'),
+	(6660,'HoopStars'),
+	(5500,'Hot Hands-Give And Go'),
+	(5000,'Hot Shots'),
+	(9300,'HOT Signatures'),
+	(10700,'Icons Autographs'),
+	(8610,'Impact Impressions'),
+	(9610,'Impeccable Seasons'),
+	(9620,'Impeccable Stars Signatures'),
+	(9630,'Indelible Ink'),
+	(7250,'Inside/Outside'),
+	(11310,'Instant Impact'),
+	(7260,'Jam City'),
+	(7050,'Jam Pack'),
+	(2510,'Jam Time'),
+	(5240,'Key Ingredients'),
+	(11620,'Kromax'),
+	(10300,'Legacy Signatures'),
+	(7900,'Legendary Contenders Autographs'),
+	(9020,'Legendary Scripts'),
+	(7110,'Limited Access'),
+	(5250,'Lottery Exchange'),
+	(11320,'Lottery Pick'),
+	(6670,'Magic\'s All Rookies'),
+	(8300,'Main Exhibit Legends'),
+	(3110,'Majestic Materials'),
+	(8100,'Materials'),
+	(5600,'Maximum Metal'),
+	(3740,'McDonald\'s All American'),
+	(3750,'McDonald\'s All American Legends Autograph'),
+	(4750,'Members 55'),
+	(5610,'Metal Shredders'),
+	(1020,'Mini Cards'),
+	(3320,'Minted In Springfield'),
+	(3620,'Mirror Image'),
+	(5620,'Molten Metal'),
+	(9800,'Monumental Marks'),
+	(4090,'Mystery Bordered'),
+	(4100,'Mystery Bordered Test'),
+	(4110,'Mystery Borderless'),
+	(3330,'Mystery Finest Bordered'),
+	(3340,'Mystery Finest Borderless'),
+	(11150,'National Party Autographs'),
+	(11510,'National Sports Collectors Convention'),
+	(5260,'NBA All Star Retro'),
+	(3350,'NBA at 50'),
+	(10800,'NBA Legends Ink'),
+	(7270,'Neat Feats'),
+	(7060,'Net Set'),
+	(5630,'Net-Rageous'),
+	(4120,'No Protector'),
+	(3360,'Notch Signatures'),
+	(3120,'Now Showing'),
+	(3370,'O-Pee-Chee'),
+	(7280,'On The Block'),
+	(7290,'One On One'),
+	(8500,'Opti-Graphs'),
+	(5130,'Passion'),
+	(80,'Patch'),
+	(10030,'Peerless Signatures'),
+	(8010,'Perennial Contenders'),
+	(3380,'Picture Perfect'),
+	(5140,'Power'),
+	(2230,'Power In The Paint'),
+	(5640,'Power Tools'),
+	(3130,'Predictor Award Winners'),
+	(3140,'Predictor Scoring'),
+	(3150,'Predictor TV Cel'),
+	(4230,'Premium'),
+	(9030,'Premium Ink Signatures'),
+	(8430,'Press Proof'),
+	(2000,'Preview'),
+	(11630,'Prime Time Powers'),
+	(11000,'Private Signings'),
+	(3390,'ProFiles'),
+	(1320,'Race For The Playoffs'),
+	(4130,'Rack Pack'),
+	(5900,'Rare Finds Jersey'),
+	(3400,'Rattle And Roll'),
+	(4800,'Relics Combos'),
+	(2010,'Reserve'),
+	(7710,'Retired Autographs'),
+	(90,'Retro'),
+	(10040,'Retro Materials'),
+	(8510,'Retro Series Signatures'),
+	(7300,'Rim Rocker'),
+	(7310,'Rising Stars'),
+	(3410,'Rock Stars'),
+	(100,'Rookie'),
+	(11160,'Rookie Of The Year Sweepstakes Card'),
+	(5270,'Rookie Sensations'),
+	(11700,'Rookie Showcase'),
+	(6100,'Rookie Standouts'),
+	(11400,'Royal Court'),
+	(6000,'School Ties'),
+	(1030,'Scouting Report'),
+	(8800,'Scripted Signatures'),
+	(2910,'Season Ticket Autograph'),
+	(3420,'Seasons Best Gliders'),
+	(10210,'Sensational Signatures'),
+	(9520,'Shadow Box Signatures'),
+	(10110,'Shadow Signatures'),
+	(6680,'Shout Outs'),
+	(5150,'Showcase'),
+	(5160,'ShowPiece'),
+	(5170,'ShowStopper'),
+	(5180,'ShowTime'),
+	(1220,'Sign Of The Times'),
+	(110,'Signature'),
+	(7610,'Signature Series Superscribe'),
+	(7620,'Signature Series Supreme'),
+	(120,'Signatures'),
+	(10500,'Signatures Prizms'),
+	(8440,'Significant Signatures'),
+	(4400,'Signs'),
+	(9220,'Signs Of Gold'),
+	(5720,'Silver Slams'),
+	(6690,'Sizzlin\' Sophs'),
+	(2400,'Skyonix'),
+	(2710,'Slam! Dunk'),
+	(6700,'SlamLand'),
+	(3160,'Slams & Jams'),
+	(3170,'Special Edition'),
+	(130,'Spectrum'),
+	(11640,'Sports Heroes'),
+	(2520,'SportsNut'),
+	(1120,'SPX Force'),
+	(1510,'SPXcitement'),
+	(7070,'Stand Outs'),
+	(6200,'Star Date 2000'),
+	(1600,'Star Power'),
+	(1040,'StarQuest'),
+	(6710,'Starting Five'),
+	(8710,'Status'),
+	(4140,'Sterling'),
+	(5190,'Style'),
+	(11650,'Super Acrylium'),
+	(1050,'Super Action StickUms'),
+	(3430,'Super Team Conference Winners Bordered'),
+	(3440,'Super Team Conference Winners Borderless'),
+	(3450,'Super Teams'),
+	(3180,'SuperPowers'),
+	(4600,'Sweat & Tears'),
+	(7320,'Sweet Deal'),
+	(1450,'Tag Team Quads'),
+	(6720,'Talkin\' Hoops'),
+	(4320,'Team Leaders'),
+	(9230,'Team Logo'),
+	(9530,'Team Logos Numbers'),
+	(3190,'Team Mates'),
+	(11660,'Tetrad'),
+	(11670,'Tetrad Authentic Signature'),
+	(11680,'Tetrad Autobilia'),
+	(7520,'The Bucket List'),
+	(2920,'The Winning Edge'),
+	(1900,'Then and Now'),
+	(7080,'Thunder and Lightning'),
+	(6500,'Time Out'),
+	(10900,'Timeless Talents'),
+	(10050,'Timeless Treasures Materials'),
+	(5400,'Tip Off Trios'),
+	(5730,'Titanium'),
+	(4760,'Top Crop'),
+	(1610,'Top Flight'),
+	(6730,'TOP This'),
+	(3460,'Topps 40'),
+	(5280,'Total O'),
+	(7400,'Tough As Leather'),
+	(5290,'Traditions'),
+	(9540,'Triple Autographs'),
+	(4770,'Triumvirate'),
+	(9400,'Trophy Collection'),
+	(3200,'Ultimates'),
+	(7330,'Ultrabilities'),
+	(4900,'Unstoppable'),
+	(7120,'Vortex'),
+	(5010,'Wave Of The Future'),
+	(3470,'Whiz Kids'),
+	(1520,'Winning Combos'),
+	(1530,'Winning Materials'),
+	(1060,'You Crash The Game Rookie Scoring'),
+	(1070,'You Crash The Game Scoring 2 17-23 Feb'),
+	(1080,'You Crash The Game Scoring 2 7-13 Apr'),
+	(1090,'You Crash The Game Scoring 2 Redemption'),
+	(7130,'Z-Cling'),
+	(7140,'Zensations'),
+	(5300,'Zone'),
+	(7150,'Zupermen');
+
+/*!40000 ALTER TABLE `card_theme` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump flyway_schema_history
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `flyway_schema_history`;
+
+CREATE TABLE `flyway_schema_history` (
+  `installed_rank` int NOT NULL,
+  `version` varchar(50) DEFAULT NULL,
+  `description` varchar(200) NOT NULL,
+  `type` varchar(20) NOT NULL,
+  `script` varchar(1000) NOT NULL,
+  `checksum` int DEFAULT NULL,
+  `installed_by` varchar(100) NOT NULL,
+  `installed_on` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `execution_time` int NOT NULL,
+  `success` tinyint(1) NOT NULL,
+  PRIMARY KEY (`installed_rank`),
+  KEY `flyway_schema_history_s_idx` (`success`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `flyway_schema_history` WRITE;
+/*!40000 ALTER TABLE `flyway_schema_history` DISABLE KEYS */;
+
+INSERT INTO `flyway_schema_history` (`installed_rank`, `version`, `description`, `type`, `script`, `checksum`, `installed_by`, `installed_on`, `execution_time`, `success`)
+VALUES
+	(1,'1','Initial schema','SQL','V1__Initial_schema.sql',-404127915,'root','2026-08-16 15:21:42',76,1),
+	(2,'2','initial data','SQL','V2__initial_data.sql',-1999483866,'root','2026-08-16 15:21:42',102,1),
+	(3,'2','initial data','DELETE','V2__initial_data.sql',-1999483866,'root','2026-10-25 12:54:55',0,1),
+	(4,'3','align card nullability and drop redundant indexes','SQL','V3__align_card_nullability_and_drop_redundant_indexes.sql',-1644852643,'root','2026-10-25 12:54:55',0,1);
+
+/*!40000 ALTER TABLE `flyway_schema_history` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump grading
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `grading`;
+
+CREATE TABLE `grading` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `grade` float NOT NULL,
+  `grading_company` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `check_grade_range` CHECK (((`grade` >= 6.0) and (`grade` <= 10.0)))
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `grading` WRITE;
+/*!40000 ALTER TABLE `grading` DISABLE KEYS */;
+
+INSERT INTO `grading` (`id`, `grade`, `grading_company`)
+VALUES
+	(4,7,'PSA'),
+	(6,8,'PSA'),
+	(8,9,'PSA'),
+	(10,10,'PSA'),
+	(16,7,'BGS'),
+	(18,8,'BGS'),
+	(19,8.5,'BGS'),
+	(20,9,'BGS'),
+	(22,10,'BGS'),
+	(30,7,'MBA'),
+	(32,8,'MBA'),
+	(34,9,'MBA'),
+	(36,10,'MBA');
+
+/*!40000 ALTER TABLE `grading` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump player
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `player`;
+
+CREATE TABLE `player` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  `surname` varchar(255) NOT NULL,
+  `sport_id` bigint NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_player_sport_id` (`sport_id`),
+  KEY `idx_player_surname_name` (`surname`,`name`),
+  KEY `idx_player_full_name` ((concat(`surname`,_utf8mb4' ',`name`))),
+  CONSTRAINT `fk_player_sport` FOREIGN KEY (`sport_id`) REFERENCES `sport` (`id`) ON DELETE RESTRICT
+) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `player` WRITE;
+/*!40000 ALTER TABLE `player` DISABLE KEYS */;
+
+INSERT INTO `player` (`id`, `name`, `surname`, `sport_id`)
+VALUES
+	(1,'Juwan','Howard',1),
+	(2,'Chris','Webber',1),
+	(3,'Rod','Strickland',1),
+	(4,'Kevin','Garnett',1),
+	(5,'Mitch','Richmond',1),
+	(6,'Isaiah','Rider',1),
+	(7,'Grant','Hill',1),
+	(8,'Jett','Howard',1),
+	(9,'Vincent','Yarbrough',1),
+	(10,'Jalen','Rose',1),
+	(11,'Reece','Gaines',1),
+	(12,'Dennis','Rodman',1),
+	(13,'Charles','Barkley',1),
+	(14,'Shawn','Kemp',1),
+	(15,'James','Posey',1),
+	(16,'Clyde','Drexler',1),
+	(17,'Tim','Hardaway',1);
+
+/*!40000 ALTER TABLE `player` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump season
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `season`;
+
+CREATE TABLE `season` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK_season_name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=303 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `season` WRITE;
+/*!40000 ALTER TABLE `season` DISABLE KEYS */;
+
+INSERT INTO `season` (`id`, `name`)
+VALUES
+	(300,'1994'),
+	(1,'1994-95'),
+	(301,'1995'),
+	(2,'1995-96'),
+	(302,'1996'),
+	(3,'1996-97'),
+	(4,'1997-98'),
+	(5,'1998-99'),
+	(6,'1999-00'),
+	(7,'2000-01'),
+	(8,'2001-02'),
+	(9,'2002-03'),
+	(10,'2003-04'),
+	(11,'2004-05'),
+	(12,'2005-06'),
+	(13,'2006-07'),
+	(14,'2007-08'),
+	(16,'2009-10'),
+	(17,'2010-11'),
+	(18,'2011-12'),
+	(19,'2012-13'),
+	(20,'2013-14'),
+	(23,'2016-17'),
+	(24,'2017-18'),
+	(25,'2018-19'),
+	(26,'2019-20'),
+	(27,'2020-21'),
+	(28,'2021-22'),
+	(29,'2022-23'),
+	(30,'2023-24'),
+	(31,'2024-25'),
+	(32,'2025-26');
+
+/*!40000 ALTER TABLE `season` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump sport
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `sport`;
+
+CREATE TABLE `sport` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK_sport_name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `sport` WRITE;
+/*!40000 ALTER TABLE `sport` DISABLE KEYS */;
+
+INSERT INTO `sport` (`id`, `name`)
+VALUES
+	(2,'Baseball'),
+	(1,'Basketball'),
+	(3,'Football');
+
+/*!40000 ALTER TABLE `sport` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump team
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `team`;
+
+CREATE TABLE `team` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `name` varchar(100) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK_team_name` (`name`)
+) ENGINE=InnoDB AUTO_INCREMENT=31 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `team` WRITE;
+/*!40000 ALTER TABLE `team` DISABLE KEYS */;
+
+INSERT INTO `team` (`id`, `name`)
+VALUES
+	(15,'Boston Celtics'),
+	(9,'Charlotte Bobcats'),
+	(12,'Chicago Bulls'),
+	(30,'Chicago Vocational High School'),
+	(3,'Dallas Mavericks'),
+	(7,'Denver Nuggets'),
+	(11,'Detroit Pistons'),
+	(4,'Houston Rockets'),
+	(5,'Miami Heat'),
+	(24,'Michigan Wolverines'),
+	(6,'Minnesota Timberwolves'),
+	(8,'Orlando Magic'),
+	(13,'Phoenix Suns'),
+	(10,'Portland Trail Blazers'),
+	(14,'Seattle SuperSonics'),
+	(1,'Washington Bullets'),
+	(2,'Washington Wizards');
+
+/*!40000 ALTER TABLE `team` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+# Tabellen-Dump variant
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `variant`;
+
+CREATE TABLE `variant` (
+  `id` bigint NOT NULL,
+  `name` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `UK_variant_name` (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+LOCK TABLES `variant` WRITE;
+/*!40000 ALTER TABLE `variant` DISABLE KEYS */;
+
+INSERT INTO `variant` (`id`, `name`)
+VALUES
+	(1700,'10th Anniversary'),
+	(300,'24 K Gold'),
+	(2100,'Acetate Crystal Collection'),
+	(2110,'All-Star'),
+	(1710,'Anniversary Edition'),
+	(1720,'Anniversary Gold'),
+	(1730,'Anniversary Silver'),
+	(500,'Aqua Refractor'),
+	(310,'Asia Gold'),
+	(320,'Asia Red'),
+	(2120,'Astral'),
+	(510,'Atomic Refractor'),
+	(2130,'AUSome'),
+	(1900,'Autograph'),
+	(1600,'Balcony'),
+	(100,'Base'),
+	(330,'Black'),
+	(2140,'Black Gold'),
+	(331,'Black Holo'),
+	(2150,'Black Label'),
+	(520,'Black RayWave Refractor'),
+	(530,'Black Refractor'),
+	(340,'Blue'),
+	(540,'Blue Basketball Refractor'),
+	(550,'Blue Refractor'),
+	(350,'Bronze'),
+	(900,'Bronze Holo'),
+	(2160,'Camo'),
+	(1740,'Century Edition'),
+	(1200,'Century Marks'),
+	(1910,'Century Proof Platinum'),
+	(2170,'Championship Court Stamp'),
+	(1400,'Choice Black Gold'),
+	(1410,'Choice Green'),
+	(1420,'Choice Red'),
+	(110,'Classic'),
+	(1610,'Club Box'),
+	(120,'Club Set'),
+	(1750,'Collection Edition'),
+	(360,'Copper'),
+	(1210,'Credentials'),
+	(1220,'Credentials Future'),
+	(1230,'Credentials Now'),
+	(2180,'Crystal'),
+	(1760,'Decade Edition'),
+	(910,'Diamond'),
+	(1770,'Die-Cut'),
+	(920,'Double Diamond'),
+	(560,'Double Refractor'),
+	(2190,'Draft Position'),
+	(930,'Dusk'),
+	(2200,'Electric Court'),
+	(2210,'Electric Court Gold'),
+	(1780,'Embossed'),
+	(570,'Embossed Refractor'),
+	(370,'Emerald'),
+	(2220,'Error Print'),
+	(2230,'Exclusives'),
+	(2240,'Extra'),
+	(2250,'F/X'),
+	(2260,'Final Cut'),
+	(130,'First Day Issue'),
+	(580,'First Day Issue Refractor'),
+	(140,'First Edition'),
+	(2270,'Five Stars'),
+	(1500,'Flair Collection Row 1'),
+	(150,'Flip Card'),
+	(2280,'Foil Tech'),
+	(2290,'Forcefield'),
+	(2300,'Fractal'),
+	(590,'Frozenfractor'),
+	(1620,'General Admission'),
+	(1790,'German Edition'),
+	(2310,'Glossy'),
+	(380,'Gold'),
+	(600,'Gold Geometric Refractor'),
+	(940,'Gold Holo'),
+	(950,'Gold Medallion'),
+	(610,'Gold Refractor'),
+	(620,'Gold Refractor Die-Cut'),
+	(2320,'Gold Vinyl'),
+	(1800,'Grand Finale'),
+	(390,'Green'),
+	(960,'Green Holo'),
+	(630,'Green Logo Refractor'),
+	(640,'Green Refractor'),
+	(970,'Green Wave'),
+	(650,'Green Wave Refractor'),
+	(1630,'Heights Edition'),
+	(2330,'Hoopla'),
+	(2340,'Hoopla Plus'),
+	(160,'Hot Print'),
+	(2350,'Illuminator'),
+	(2360,'Infinite'),
+	(2370,'International'),
+	(2380,'International Red'),
+	(1920,'Jersey'),
+	(1930,'Jersey Multicolor'),
+	(1940,'Jersey Patch'),
+	(1950,'Jersey Prime'),
+	(2390,'Jumbo'),
+	(660,'Left Refractor'),
+	(1430,'Legacy 2000'),
+	(1440,'Legacy Collection'),
+	(1510,'Level 1'),
+	(1520,'Level 2'),
+	(1530,'Level 3'),
+	(2400,'Limited'),
+	(2410,'Limited Extra'),
+	(1540,'Loge Level'),
+	(2420,'Luminescent'),
+	(1640,'Main Reserved'),
+	(2430,'Marble'),
+	(1810,'Masterpiece'),
+	(1820,'Masterpiece Mania'),
+	(2440,'Members Only'),
+	(2450,'Meta'),
+	(1650,'Mezzanine'),
+	(2460,'Midnight'),
+	(170,'Mini'),
+	(980,'Mojo'),
+	(2470,'Moonrise'),
+	(2480,'Nebula'),
+	(670,'Negative Refractor'),
+	(2490,'One Of A Kind'),
+	(400,'Orange'),
+	(680,'Orange Basketball Refractor'),
+	(690,'Orange Geometric Refractor'),
+	(990,'Orange Holo'),
+	(700,'Orange Refractor'),
+	(710,'Orange Sapphire Refractor'),
+	(1960,'Photo Proof'),
+	(410,'Pink'),
+	(720,'Pink Basketball Refractor'),
+	(1000,'Pink Holo'),
+	(730,'Pink Refractor'),
+	(1010,'Pixel Burst'),
+	(1020,'Pixel Burst Gold'),
+	(1021,'Pixel Burst Red'),
+	(420,'Platinum'),
+	(1030,'Platinum Holo'),
+	(1040,'Platinum Medallion'),
+	(2500,'Player\'s Private Issue'),
+	(2510,'Players Club'),
+	(2520,'Players Club Platinum'),
+	(2530,'Plexiglass'),
+	(2540,'Plus'),
+	(2550,'Pre Production'),
+	(1970,'Pre Production Proof'),
+	(1980,'Pre Production Proof Blue'),
+	(1990,'Pre Production Proof Orange'),
+	(2000,'Pre Production Proof Pink'),
+	(2010,'Pre Production Proof Rainbow'),
+	(430,'Precious Metal'),
+	(1300,'Precious Metal Gems'),
+	(1310,'Precious Metal Gems Green'),
+	(1320,'Precious Metal Gems Red'),
+	(2560,'Prime'),
+	(2020,'Printers Proof'),
+	(2030,'Printing Plate Black'),
+	(2040,'Printing Plate Cyan'),
+	(2050,'Printing Plate Magenta'),
+	(2060,'Printing Plate Yellow'),
+	(740,'Prism Refractor'),
+	(2570,'Prismatic Jack-O-Lantern'),
+	(2580,'Prominence'),
+	(1050,'Pulsar'),
+	(1060,'Pulsar Green'),
+	(1070,'Pulsar Orange'),
+	(440,'Purple'),
+	(1080,'Purple Holo'),
+	(750,'Purple Refractor'),
+	(760,'Purple Sapphire Refractor'),
+	(1830,'Radiance'),
+	(2590,'Rainbow'),
+	(1330,'Rave'),
+	(770,'RayWave Refractor'),
+	(1840,'Reciprocal'),
+	(450,'Red'),
+	(780,'Red Flare Refractor'),
+	(790,'Red Geometric Refractor'),
+	(2600,'Red Label'),
+	(800,'Red Refractor'),
+	(2070,'Redemption'),
+	(2080,'Redemption Gold'),
+	(2090,'Redemption Silver'),
+	(810,'Refractor'),
+	(820,'Right Refractor'),
+	(1550,'Roundball Collection'),
+	(1560,'Row 1'),
+	(460,'Ruby'),
+	(470,'Sapphire'),
+	(1090,'Sapphire Holo'),
+	(830,'Sapphire Refractor'),
+	(840,'Sepia'),
+	(480,'Silver'),
+	(1100,'Silver Holo'),
+	(1240,'Silver Script'),
+	(2610,'Silver Spotlight'),
+	(2620,'Sky'),
+	(1110,'Sparkle'),
+	(2630,'Special Forces'),
+	(850,'Speckle Refractor'),
+	(2640,'Spectra Light'),
+	(1850,'Spectrum'),
+	(2650,'Standing Ovation'),
+	(1660,'Standing Room'),
+	(1340,'Star Ruby'),
+	(180,'Starter'),
+	(2660,'Summer Solstice'),
+	(2670,'Super Prismatic Gold Candy Corn'),
+	(1350,'Super Rave'),
+	(1250,'Super Script'),
+	(2680,'Super Teams NBA Finals'),
+	(2690,'Superfractor'),
+	(2700,'Superstar'),
+	(1570,'Supreme Court Collection'),
+	(1120,'Tie Dye'),
+	(1670,'Tier Reserved'),
+	(190,'Tiffany'),
+	(2710,'Titanium'),
+	(1130,'Triple Diamond'),
+	(2720,'UD Promo'),
+	(2730,'Ultimate'),
+	(200,'Uncut'),
+	(1680,'Upgrade'),
+	(860,'Wave Refractor'),
+	(490,'White'),
+	(870,'White Refractor'),
+	(2740,'Winter Solstice'),
+	(2750,'X-Fractor'),
+	(2760,'X-TRA');
+
+/*!40000 ALTER TABLE `variant` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-07-30  6:23:36
