@@ -1,6 +1,6 @@
 ---
 trigger: glob
-globs: "**/CardData.java,**/CardPageGenerator.java,**/StaticPageGenerator.java,**/Sitemap*.java,content/json/cards.json,src/test/resources/golden/card-urls.txt"
+globs: "**/CardData.java,**/CardPageGenerator.java,**/StaticPageGenerator.java,**/Sitemap*.java,**/UrlRedirects.java,content/json/cards.json,content/json/baseball.json,content/json/flawless.json,content/json/panini.json,content/json/wantlist.json,content/json/url-redirects.json,src/test/resources/golden/card-urls.txt"
 description: "SEO-critical URL stability invariant for card detail pages, stable MD5 IDs, and sitemaps."
 ---
 
@@ -20,4 +20,4 @@ Search rankings depend on **stable individual card URLs**. Once a card page URL 
 - Snapshot/golden-master tests must stay green (`verify-quality` skill).
 - The set of generated card page file names and sitemap URLs before and after the change must be identical (diff the lists).
 - Automated guard: `CardUrlStabilityTest` checks that every published card URL listed in `src/test/resources/golden/card-urls.txt` is still generated unchanged and pins `CardData.generateStableId`. After ADDING cards, refresh with `./mvnw test -Dtest=CardUrlStabilityTest -Dgolden.update=true` and confirm the git diff of the golden file contains additions only. Editing an existing card's hash-relevant fields (Player, Team, Season, Company, Brand, Theme, Variant, Number, Serial, Print Run, Grade) changes its URL and will fail this test.
-- If a legitimate URL change is ever unavoidable, it requires explicit user approval plus 301 redirects for every old URL.
+- If a legitimate URL change is ever unavoidable, it requires explicit user approval plus 301 redirects registered in `content/json/url-redirects.json` and emitted via [`UrlRedirects`](../../src/main/java/de/maulmann/core/UrlRedirects.java) (static HTML stubs + S3 `websiteRedirectLocation` headers, verified by `CardUrlStabilityTest`).

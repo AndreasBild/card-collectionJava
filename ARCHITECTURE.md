@@ -5,8 +5,8 @@
 
 ### Core Architectural Principles:
 - **Zero-JS / Micro-JS Delivery:** Maximum performance, near-perfect Core Web Vitals (`LCP < 1.2s`, `INP = 0`, `CLS = 0`).
-- **LLM & Search Engine Optimization (LLMO/SEO):** Schema.org JSON-LD structured entity data (`VisualArtwork`, `Product`, `BreadcrumbList`, `FAQPage`, `CollectionPage`, `ItemList`) injected on every card and hub page.
-- **Pre-computed Asset Pipeline:** In-place HTML/CSS minification, pure AVIF conversion (`200w`, `400w`, `600w`, `900w`), and companion pre-compression (`.gz`, `.br`).
+- **LLM & Search Engine Optimization (LLMO/SEO):** Schema.org JSON-LD structured entity data (`ItemPage` with `ImageObject`, `VisualArtwork`, `BreadcrumbList`, `FAQPage`, `CollectionPage`, `ItemList`, plus `Product` when rated) injected on card and hub pages via `CardSchemaGenerator`.
+- **Pre-computed Asset Pipeline:** Pure AVIF conversion (`200w`, `400w`, `600w`, `900w`), plus in-memory HTML/CSS minification and Brotli (`Content-Encoding: br`) compression on S3 upload via `WebAssetUploader`.
 - **Incremental & Cache-Aware Builds:** Deterministic file modification tracking to eliminate redundant generation cycles.
 - **Automated Cloud Sync & Discovery:** Seamless integration with AWS S3/CloudFront, Google Firebase Firestore, and IndexNow.
 - **Upstream Data Ingestion:** Card datasets are maintained in the upstream `cardCollection` project (MySQL / Spring Boot) and exported directly into `content/json/` (`cards.json`, `wantlist.json`, `baseball.json`, `flawless.json`, `panini.json`) before triggering pipeline builds.
@@ -32,7 +32,7 @@ flowchart TD
     subgraph Step3_4 ["3 & 4. Compile, Analyze & Verify"]
         Files --> Sync["IntelliJ IDEA / Maven Wrapper"]
         Sync --> Compile["Java 27 Preview Compile & -Xlint:all"]
-        Sync --> Tests["Spotless + JUnit 5 + URL Stability Tests"]
+        Sync --> Tests["Spotless + JUnit 6 + URL Stability Tests"]
         Sync --> Assets["Local Pipeline Dry-Run & Zero-404 Check"]
     end
 
@@ -61,7 +61,7 @@ To prevent faulty generated code from reaching production, **Antigravity and all
 1. **Initialization:** Create a dedicated branch (`feat/*`, `fix/*`, `chore/*`) off `main`.
 2. **Generation:** Use Antigravity (Orchestrator, scoped rules, and skills) to implement changes.
 3. **Compile & Type Check:** Verify Java 27 preview compilation (`./mvnw test-compile`) and Spotless formatting (`./mvnw spotless:check`).
-4. **Refining & Verification:** Run targeted JUnit 5 tests, URL stability guards (`CardUrlStabilityTest`), and snapshot/link checks (`HtmlSnapshotTest`, `HtmlLinkAndAssetValidatorTest`).
+4. **Refining & Verification:** Run targeted JUnit 6 tests, URL stability guards (`CardUrlStabilityTest`), and snapshot/link checks (`HtmlSnapshotTest`, `HtmlLinkAndAssetValidatorTest`).
 5. **Selective Commit & Push:** Stage only task-touched files (never `git add .` or secrets), commit semantically, and push to `origin`.
 6. **PR & GitHub Actions CI:** Open a Pull Request against `main`. GitHub Actions executes `CI Build & Test Verification` and `Dependency Vulnerability Review` before merge into `main`.
 
@@ -89,11 +89,11 @@ flowchart TD
         Rating["FirestoreRatingInjector"]
     end
 
-    subgraph Optimization ["3. Post-Processing & Compression"]
-        Min["HTMLMinifier & CSSMinifier"]
-        CompGZ["GZIPCompressor"]
-        CompBR["BrotliCompressor"]
+    subgraph Optimization ["3. Discovery & Upload Compression"]
         Sitemap["SitemapGenerator"]
+        Uploader["WebAssetUploader (In-Memory)"]
+        Min["HTMLMinifier & CSSMinifier"]
+        CompBR["BrotliCompressor (br)"]
     end
 
     subgraph Outputs ["4. Output & Deployment"]
@@ -108,14 +108,12 @@ flowchart TD
     FTL --> Gen & Binder & Static
     FS <--> Rating
     Rating --> Gen
-    Gen & Binder & Static --> Schema
-    Schema --> Min
+    Gen & Binder & Static --> Schema --> Dist
     ImgConv --> Dist
-    Min --> CompGZ & CompBR
-    CompGZ & CompBR --> Dist
     Gen & Binder & Static --> Sitemap --> Dist
     Tracker -.-> Loader
-    Dist --> AWS
+    Dist --> Uploader
+    Uploader --> Min --> CompBR --> AWS
     Sitemap --> INow
 ```
 
@@ -142,22 +140,22 @@ flowchart TD
 │   ├── pull_request_template.md      # 6-stage quality gate PR checklist
 │   └── workflows/
 │       ├── auto-pr.yml               # Automated Pull Request creator (feat/*, feature/*, fix/*, chore/*)
-│       ├── ci.yml                    # Spotless, JUnit 5 & Dependency Vulnerability Review
+│       ├── ci.yml                    # Spotless, JUnit 6 & Dependency Vulnerability Review
 │       └── market-enrichment.yml     # Weekly scheduled market data refresh
 ├── AGENTS.md                         # Lean root governance kernel (<= 35 lines)
 ├── ARCHITECTURE.md                   # System topology, workflow rules, and invariants
 ├── README.md                         # Project overview & quickstart
-├── llms.txt                          # AI crawler manifest & site summary
-├── output/                           # Generated site artifacts (.html, .br, .gz, .avif, sitemaps)
+├── llms.txt                          # Static AI crawler manifest ref (live llms*.txt generated in output/)
+├── output/                           # Generated site artifacts (.html, .avif, sitemaps, llms*.txt, rss.xml)
 │   └── generation-timestamps.properties # Build-cache tracking file
-├── content/json/                     # JSON datasets (cards.json, market-data-cache.json, etc.)
+├── content/json/                     # JSON datasets (cards.json, url-redirects.json, market-data-cache.json, etc.)
 ├── images/                           # Source image assets
 └── src/
     ├── main/
     │   ├── java/de/maulmann/
     │   │   ├── AGENTS.md             # Backend & pipeline invariants (subtree-scoped)
     │   │   ├── core/                 # CardUtils, FileTracker, HashUtils, SharedTemplates,
-    │   │   │                         # SimpleLazyConstant, TimestampTracker
+    │   │   │                         # SimpleLazyConstant, TimestampTracker, UrlRedirects
     │   │   ├── deploy/               # BrotliCompressor, GZIPCompressor, CSSMinifier, HTMLMinifier,
     │   │   │                         # DeploymentMetrics, S3Uploader, WebAssetUploader
     │   │   ├── firebase/             # FirebaseConfigManager, FirestoreRatingInjector, FirestoreRatingSeeder
@@ -180,7 +178,7 @@ flowchart TD
     │       ├── pwa/                  # PWA serviceWorker, manifest & collector features
     │       └── templates/            # Freemarker (.ftlh) UI templates
     └── test/
-        └── java/de/maulmann/         # JUnit 5 unit, snapshot, stability & integration tests
+        └── java/de/maulmann/         # JUnit 6 unit, snapshot, stability & integration tests
 ```
 
 ---
@@ -188,17 +186,17 @@ flowchart TD
 ## 6. Execution Commands & Verification
 
 ### 6.1 Local Development Build
-Runs an incremental build without invoking external APIs (skips AWS, Firebase remote seeding, IndexNow):
+Runs an incremental build without invoking external APIs (skips AWS, upload compression, CloudFront, and IndexNow):
 ```bash
-./mvnw exec:java@local
-# Or with embedded loopback preview web server:
-./mvnw exec:java@local -Dexec.args="--serve"
+./mvnw compile exec:java@local
+# Or with embedded loopback preview web server (defaults to http://localhost:8081):
+./mvnw compile exec:java@local -Dexec.args="--serve"
 ```
 
 ### 6.2 Full Production Pipeline Build
-Executes the full pipeline (image conversion, minification, compression, Firestore sync, sitemaps, deployment triggers):
+Executes the full pipeline (image conversion, in-memory minification & Brotli upload compression, Firestore sync, sitemaps, deployment triggers):
 ```bash
-./mvnw exec:java@prod
+./mvnw compile exec:java@prod
 # Or:
 ./mvnw clean compile exec:java -Dexec.mainClass="de.maulmann.pipeline.SiteBuilderPipeline"
 ```
@@ -238,8 +236,8 @@ Execute specialized ingestion and pricing enrichers without full site generation
 
 When proposing changes, creating PRs, or refactoring code:
 
-1. **Companion Pre-Compression Sync:**
-   - Any modification to static HTML/CSS output must ensure companion files (`.html.gz`, `.html.br`, `.css.gz`, `.css.br`) are updated synchronously via [GZIPCompressor](src/main/java/de/maulmann/deploy/GZIPCompressor.java) and [BrotliCompressor](src/main/java/de/maulmann/deploy/BrotliCompressor.java).
+1. **Upload Minification & Brotli Compression Sync:**
+   - Production S3 uploads go through [WebAssetUploader](src/main/java/de/maulmann/deploy/WebAssetUploader.java), which applies [HTMLMinifier](src/main/java/de/maulmann/deploy/HTMLMinifier.java), [CSSMinifier](src/main/java/de/maulmann/deploy/CSSMinifier.java), and in-memory [BrotliCompressor](src/main/java/de/maulmann/deploy/BrotliCompressor.java) (`Content-Encoding: br`) with explicit cache headers. Local `output/` artifacts remain uncompressed.
 2. **Incremental Cache Integrity:**
    - Never arbitrarily wipe `output/generation-timestamps.properties`. Respect [TimestampTracker](src/main/java/de/maulmann/core/TimestampTracker.java) logic to prevent unnecessary full regenerations.
 3. **Structured Data Completeness (LLMO):**

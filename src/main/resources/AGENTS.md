@@ -11,5 +11,5 @@
 - **LCP Prioritization ($\text{LCP} < 1.2\text{s}$):** Hero card scans must use `fetchpriority="high"` and `<head>` preload; below-the-fold images must use `loading="lazy"`.
 
 ## 3. Security Headers & PWA Offline Cache (`templates/head.html`, `pwa/serviceWorker.js`)
-- **CSP & Policies:** Maintain strict CSP (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`), `<meta name="referrer" content="strict-origin-when-cross-origin">`, and `camera=(), microphone=(), geolocation=()` permissions policy in `head.html`.
-- **Service Worker Cache:** Keep `MAX_IMAGE_CACHE_ENTRIES >= 250` in `pwa/serviceWorker.js`, precache `/index.html`, `/binder.html`, and `/rainbows.html`, and preserve navigation preload on activation.
+- **CSP & Policies:** Maintain strict CSP (`default-src 'self' https://www.maulmann.de`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`), `<meta name="referrer" content="strict-origin-when-cross-origin">`, and `camera=(), microphone=(), geolocation=(), interest-cohort=()` permissions policy in `head.html`.
+- **Service Worker Cache:** Keep `MAX_IMAGE_CACHE_ENTRIES >= 250` in `pwa/serviceWorker.js`, precache the core app shell (`./`, `./index.html`, `./offline.html`, `./manifest.json`, `./collector-features.js`, `./css/main.css`, and favicons; heavy collection pages are cached on-demand), and preserve navigation preload on activation.
