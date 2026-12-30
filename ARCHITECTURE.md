@@ -9,7 +9,8 @@
 - **Pre-computed Asset Pipeline:** In-place HTML/CSS minification, pure AVIF conversion (`200w`, `400w`, `600w`, `900w`), and companion pre-compression (`.gz`, `.br`).
 - **Incremental & Cache-Aware Builds:** Deterministic file modification tracking to eliminate redundant generation cycles.
 - **Automated Cloud Sync & Discovery:** Seamless integration with AWS S3/CloudFront, Google Firebase Firestore, and IndexNow.
-- **Upstream Data Ingestion:** Card datasets are maintained in the upstream `cardCollection` project (MySQL / Spring Boot) and exported directly into `content/json/cards.json` before triggering pipeline builds.
+- **Upstream Data Ingestion:** Card datasets are maintained in the upstream `cardCollection` project (MySQL / Spring Boot) and exported directly into `content/json/` (`cards.json`, `wantlist.json`, `baseball.json`, `flawless.json`, `panini.json`) before triggering pipeline builds.
+- **Permanent 301 Redirects (SEO):** Retired card URLs are mapped in `content/json/url-redirects.json` and emitted by `UrlRedirects` as static HTML stubs plus S3 `websiteRedirectLocation` headers.
 
 ---
 
@@ -78,7 +79,7 @@ flowchart TD
     end
 
     subgraph CoreEngine ["2. Processing Engine (Java 27)"]
-        Loader["CardDataLoader & HtmlToJsonConverter"]
+        Loader["CardDataLoader"]
         Tracker["TimestampTracker & FileTracker"]
         Gen["CardPageGenerator & SharedTemplates"]
         Binder["BinderPageGenerator & RainbowPageGenerator"]
@@ -168,7 +169,7 @@ flowchart TD
     │   │   │                         # BeckettValueEntry, PopReport, PricePoint, ValuationOverride
     │   │   ├── pages/                # BinderPageGenerator, CardPageGenerator, CardPageModel, FileGenerator,
     │   │   │                         # RainbowPageGenerator, RelatedCardFinder, StaticPageGenerator
-    │   │   ├── pipeline/             # SiteBuilderPipeline, LocalDevPipeline, HtmlToJsonConverter
+    │   │   ├── pipeline/             # SiteBuilderPipeline, LocalDevPipeline
     │   │   └── seo/                  # CardMetadataRenderer, CardSchemaGenerator, CardSchemaNodes, HtmlSpecs,
     │   │                             # IndexNowService, JsonLd, RainbowSchema, RatingCache, SiteDiscoveryFiles,
     │   │                             # SitemapCollector, SitemapGenerator, SitemapImageResolver, SitemapXmlWriter,

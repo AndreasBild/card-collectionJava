@@ -3122,15 +3122,6 @@
     "category" : "Numbered/Hits",
     "scrapedAt" : "2026-09-21T05:52:01.622648Z"
   },
-  "2004-05-topps-chrome-gold-refractor-139-sn8" : {
-    "cardName" : "2004-05 Topps Chrome Refractors Black #139",
-    "beckettValue" : 12.0,
-    "serialNumber" : "243",
-    "printRun" : "500",
-    "team" : null,
-    "category" : "Numbered/Hits",
-    "scrapedAt" : "2026-09-21T05:52:01.622648Z"
-  },
   "1997-98-skybox-hoops-160" : {
     "cardName" : "1997-98 Hoops #160",
     "beckettValue" : 0.75,
@@ -11573,15 +11564,6 @@
     "category" : "Commons/Inserts",
     "scrapedAt" : "2026-09-19T09:45:16Z"
   },
-  "2020-21-panini-contenders-optic-contenders-autographs-orange-lca-juw-sn2" : {
-    "cardName" : "2020-21 Panini Contenders Optic Legendary Contenders Autographs Orange #3",
-    "beckettValue" : 20.0,
-    "serialNumber" : "12",
-    "printRun" : "25",
-    "team" : "Miami Heat",
-    "category" : "Numbered/Hits",
-    "scrapedAt" : "2026-09-19T09:45:16Z"
-  },
   "1997-98-fleer-207" : {
     "cardName" : "1997-98 Fleer #207",
     "beckettValue" : 0.75,
@@ -12401,7 +12383,7 @@
     "category" : "Commons/Inserts",
     "scrapedAt" : "2026-09-19T09:45:16Z"
   },
-  "2004-05-sp-game-used-edition-authentic-fabrics-jersey-af2-hg-sn86" : {
+  "2004-05-sp-game-used-edition-authentic-fabrics-jersey-af2-hg-sn85" : {
     "cardName" : "2004-05 SP Game Used Authentic Fabrics Dual #HG with Gaines",
     "beckettValue" : 8.0,
     "serialNumber" : "37",
