@@ -5,7 +5,7 @@
 - **Runtime & Language:** Java 27 Preview Features (`--enable-preview`), Virtual Threads (`Executors.newVirtualThreadPerTaskExecutor()`), Records, Pattern Matching. Never downgrade compiler versions in `pom.xml`.
 - **Branch Protection:** **NEVER** edit files or commit directly on `main` (enforced by `.agents/hooks.json`). Work strictly on isolated `feat/*`, `fix/*`, or `chore/*` branches.
 - **PR Lifecycle:** Stage only task-touched files, semantic commit, push to `origin`, open PR (`gh pr create --base main --fill`), report PR URL when branch protection requires Web UI merge (never `--admin`), and sync local `main` post-merge (see `git-pr-workflow` skill).
-- **Frontend & Assets:** Zero/Micro-JS architecture, pure AVIF image engine (`200w`, `400w`, `600w`, `900w`), synchronous `.gz` and `.br` companions, strict CWV budget ($\text{LCP} < 1.2\text{s}$, $\text{CLS} = 0$, $\text{INP} = 0$).
+- **Frontend & Assets:** Zero/Micro-JS architecture, pure AVIF image engine (`200w`, `400w`, `600w`, `900w`), in-memory HTML/CSS minification and Brotli (`Content-Encoding: br`) S3 uploads, strict CWV budget ($\text{LCP} < 1.2\text{s}$, $\text{CLS} = 0$, $\text{INP} = 0$).
 - **URL Stability (SEO-critical):** Individual card URLs and the 8-char MD5 hash suffix from [`CardData.generateStableId`](src/main/java/de/maulmann/model/CardData.java) must NEVER change. See [`.agents/rules/url-stability.md`](.agents/rules/url-stability.md) and verify with `CardUrlStabilityTest`.
 
 ## 2. Token Economics, Hooks & Contextual Discovery

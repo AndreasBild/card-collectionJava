@@ -20,10 +20,10 @@
 - [ ] Zero stubbing / zero TODO placeholders in production paths.
 
 ### Stage 5: Local Quality Gate Verification
-- [ ] `./mvnw spotless:check` passed cleanly (Google Java Style).
+- [ ] `./mvnw spotless:check` passed cleanly (Spotless import order & whitespace hygiene).
 - [ ] `./mvnw clean test` (or targeted test suite) passed cleanly.
 - [ ] `./mvnw exec:java@local` executed without errors (when templates/generators/assets changed).
-- [ ] Synchronous companion files (`.gz` and `.br`) generated for all static output.
+- [ ] Web asset minification & Brotli upload rules (`WebAssetUploader` / `WebAssetSpecTest`) preserved.
 - [ ] Schema.org JSON-LD, zero-404 scan parity, and `CardUrlStabilityTest` verified.
 
 ### Stage 6: GitHub Actions CI & Review

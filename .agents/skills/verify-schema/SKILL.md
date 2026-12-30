@@ -16,10 +16,8 @@ Use this skill to inspect and validate JSON-LD structured data blocks generated 
 Locate `<script type="application/ld+json">` in a generated file under `output/` (using `grep` or bounded `read_file`, never reading large HTML files in full).
 
 - **Card detail pages** emit:
-  - `VisualArtwork` (primary card artwork entity: `name`, `description`, `image`, `creator`, `dateCreated`, `about`)
-  - `Product` (private-collection metadata — **no** `InStock` offers for non-for-sale items)
-  - `BreadcrumbList` (site hierarchy)
-  - `FAQPage` (card-specific FAQs)
+  - `@graph` containing `ItemPage` (with `ImageObject` `primaryImageOfPage` when a front scan exists), `VisualArtwork` (primary card artwork entity: `name`, `description`, `image`, `creator`, `dateCreated`, `about`), `BreadcrumbList` (site hierarchy), and `FAQPage` (card-specific FAQs)
+  - `Product` (private-collection metadata — **no** `Offer`/`InStock` markup for non-for-sale items): emitted as active `application/ld+json` only when cached ratings exist (`ratingCount > 0`), and as an inert `<script type="application/json" id="product-schema-template">` otherwise
 - **Collection hub pages** emit `CollectionPage` + `ItemList`.
 - **Required fields:** `@context: "https://schema.org"`, valid `@type`, non-empty `name`, `description`, and existing absolute `https://www.maulmann.de/...` image URLs.
-- **Meta & Canonical tags:** Verify `<link rel="canonical">`, `meta robots` (`index, follow`), `<meta property="og:title">`, `<meta property="og:image">`, and `<meta property="og:description">`.
+- **Meta & Canonical tags:** Verify `<link rel="canonical">`, `meta robots` (`index, follow, max-image-preview:large, max-snippet:-1`), `<meta property="og:title">`, `<meta property="og:image">`, and `<meta property="og:description">`.

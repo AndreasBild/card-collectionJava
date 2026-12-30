@@ -4,7 +4,7 @@
 [![Maven Build & CI](https://img.shields.io/badge/Build-Maven%203.9+-C71A36?logo=apachemaven&logoColor=white)](pom.xml)
 [![Zero-JS Performance](https://img.shields.io/badge/Performance-Core%20Web%20Vitals%20100-brightgreen)](https://www.maulmann.de)
 [![LLMO & SEO](https://img.shields.io/badge/SEO-Schema.org%20JSON--LD-blue)](src/main/java/de/maulmann/seo/CardSchemaGenerator.java)
-[![Code Style: Spotless](https://img.shields.io/badge/Code%20Style-Spotless%20Google%20Java-blue)](pom.xml)
+[![Code Style: Spotless](https://img.shields.io/badge/Code%20Style-Spotless-blue)](pom.xml)
 
 > **High-Performance Static Site Generator (SSG) & Publishing Pipeline** for [maulmann.de](https://www.maulmann.de) – the ultimate Juwan Howard Super Collector Archive and Showcase.
 
@@ -14,8 +14,8 @@
 
 - **⚡ Zero / Micro-JS Architecture:** Blazing-fast static delivery with zero layout shifts ($\text{CLS} = 0$, $\text{LCP} < 1.2\text{s}$).
 - **🖼️ Pure AVIF Next-Gen Image Engine:** Multi-threaded responsive AVIF generation (`.avif`, `200w`, `400w`, `600w`, `900w`) via Virtual Threads and `avifenc`, with automated orphan image sweeping and scan-existence checks (zero 404 image URLs).
-- **🤖 LLM & Search Engine Optimization (LLMO/SEO):** Comprehensive **Schema.org JSON-LD** structured data (`VisualArtwork`, `Product`, `BreadcrumbList`, `FAQPage`, `CollectionPage`, `ItemList`) via [`CardSchemaGenerator`](src/main/java/de/maulmann/seo/CardSchemaGenerator.java), canonical URLs, Open Graph, Twitter Cards, `llms.txt`, and Google Image XML sitemaps.
-- **🗜️ Pre-Compressed Asset Pipeline:** Automated in-place minification and synchronous companion compression (**GZIP** `.gz` and **Brotli** `.br`).
+- **🤖 LLM & Search Engine Optimization (LLMO/SEO):** Comprehensive **Schema.org JSON-LD** structured data (`ItemPage` with `ImageObject`, `VisualArtwork`, `BreadcrumbList`, `FAQPage`, `CollectionPage`, `ItemList`, plus `Product` when rated) via [`CardSchemaGenerator`](src/main/java/de/maulmann/seo/CardSchemaGenerator.java), canonical URLs, Open Graph, Twitter Cards, `llms.txt` / `llms-full.txt`, and Google Image XML sitemaps.
+- **🗜️ Pre-Compressed Asset Pipeline:** In-memory HTML/CSS minification and **Brotli** (`Content-Encoding: br`) compression during S3 deployment ([`WebAssetUploader`](src/main/java/de/maulmann/deploy/WebAssetUploader.java)).
 - **🔄 Incremental & Cache-Aware Builds:** Deterministic timestamp caching (`generation-timestamps.properties`) preventing redundant rendering.
 - **📖 3D 9-Pocket Collector's Binder:** Realistic 3D flip-page binder view ([`BinderPageGenerator`](src/main/java/de/maulmann/pages/BinderPageGenerator.java)) with keyboard navigation and page jump shortcuts.
 - **🌈 Parallel Rainbow Tracker:** Strict single-card parallel completion matrix ([`RainbowPageGenerator`](src/main/java/de/maulmann/pages/RainbowPageGenerator.java)) with visual progress indicators and rare 1/1 badges.
@@ -32,7 +32,7 @@
 
 - 📘 [**ARCHITECTURE.md**](ARCHITECTURE.md) – Detailed system architecture, data DAG, and the 6-stage development lifecycle.
 - 🤖 [**AGENTS.md**](AGENTS.md) – Operational guidelines, Java 27 invariants, and Antigravity governance.
-- 📜 [**llms.txt**](llms.txt) – AI crawler manifest and semantic structure map.
+- 📜 [**llms.txt**](llms.txt) – Static AI crawler manifest reference (live `output/llms.txt` and `output/llms-full.txt` are generated at build time by [`SiteDiscoveryFiles`](src/main/java/de/maulmann/seo/SiteDiscoveryFiles.java)).
 
 ---
 
@@ -43,24 +43,24 @@
 - **Maven 3.9+** (or use the bundled `./mvnw` wrapper)
 
 ### 1. Local Development Build (Fast, Offline)
-Runs incremental site generation without external network calls (skips AWS, Firebase remote seeding, IndexNow):
+Runs incremental site generation without external network calls (skips AWS S3/CloudFront uploads, Brotli upload compression, and IndexNow calls):
 ```bash
-./mvnw exec:java@local
+./mvnw compile exec:java@local
 ```
-To build and start the embedded loopback preview web server:
+To build and start the embedded loopback preview web server (defaults to `http://localhost:8081`, override with `--port=<port>`):
 ```bash
-./mvnw exec:java@local -Dexec.args="--serve"
+./mvnw compile exec:java@local -Dexec.args="--serve"
 ```
 
 ### 2. Full Production Pipeline Build
-Executes full site generation, image optimization, minification, compression, Firestore sync, sitemaps, and deployment triggers:
+Executes full site generation, image optimization, in-memory minification & Brotli upload compression, Firestore sync, sitemaps, and deployment triggers:
 ```bash
-./mvnw exec:java@prod
+./mvnw compile exec:java@prod
 ```
 
 ### 3. Code Quality & Test Suite
 ```bash
-# Run all JUnit 5 unit & integration tests
+# Run all JUnit 6 unit & integration tests
 ./mvnw test
 
 # Verify and apply Spotless code formatting

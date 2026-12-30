@@ -1,11 +1,11 @@
 ---
 name: verify-quality
-description: Run Spotless Google Java Style checks, Java 27 compiler analysis, JUnit 5 unit/integration tests, golden master snapshots, URL stability checks, and HTML/asset link validation. Trigger when verifying changes, fixing formatting, or running pre-PR quality gates.
+description: Run Spotless formatting (imports & whitespace), Java 27 compiler analysis, JUnit 6 unit/integration tests, golden master snapshots, URL stability checks, and HTML/asset link validation. Trigger when verifying changes, fixing formatting, or running pre-PR quality gates.
 ---
 
 # Quality Verification, Formatting & Snapshot Skill
 
-Use this skill to enforce Google Java Style, Java 27 preview compilation (`-Xlint:all`), JUnit 5 test coverage, URL stability, and generated HTML/asset integrity in `card-collectionJava`.
+Use this skill to enforce Spotless formatting (imports & whitespace), Java 27 preview compilation (`-Xlint:all`), JUnit 6 test coverage, URL stability, and generated HTML/asset integrity in `card-collectionJava`.
 
 ## 1. Inner Loop (Fast Feedback)
 ```bash
