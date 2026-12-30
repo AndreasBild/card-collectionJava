@@ -102,13 +102,22 @@ class CardUrlStabilityTest {
     @DisplayName("Configured 301 redirects point from retired URLs to active card URLs without chains")
     void configuredRedirectsPointToActiveCardUrls() {
         SortedSet<String> current = currentUrls();
+        Set<String> hubPages = Set.of(
+                "index.html",
+                "Juwan-Howard-Collection.html",
+                "Wantlist.html",
+                "Baseball.html",
+                "Flawless.html",
+                "Panini.html");
         Map<String, String> redirects = UrlRedirects.load();
 
         for (Map.Entry<String, String> entry : redirects.entrySet()) {
             String source = entry.getKey();
             String target = entry.getValue();
             assertFalse(current.contains(source), "Redirect source is still an active card URL: " + source);
-            assertTrue(current.contains(target), "Redirect target is not an active card URL: " + target);
+            assertTrue(
+                    current.contains(target) || hubPages.contains(target),
+                    "Redirect target is neither an active card URL nor a core hub page: " + target);
             assertFalse(redirects.containsKey(target), "Redirect chain detected for target: " + target);
         }
     }

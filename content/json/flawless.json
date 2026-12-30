@@ -40,7 +40,7 @@
     "isRookie": false
   },
   {
-    "id": "2008-exquisite-flawless-baron-davis-flaw-bd-sn03",
+    "id": "2008-exquisite-flawless-baron-davis-flaw-bd-sn3",
     "player": "Baron Davis",
     "season": "2008",
     "team": "Los Angeles Clippers",
@@ -52,7 +52,7 @@
     "collection": null,
     "notes": null,
     "cardNumber": "FLAW-BD",
-    "serialNumber": "03",
+    "serialNumber": "3",
     "printRun": 50,
     "gradingCompany": null,
     "isAutograph": true,
@@ -80,7 +80,7 @@
     "isRookie": false
   },
   {
-    "id": "2008-exquisite-flawless-clyde-drexler-flaw-cd-sn05",
+    "id": "2008-exquisite-flawless-clyde-drexler-flaw-cd-sn5",
     "player": "Clyde Drexler",
     "season": "2008",
     "team": "Houston Rockets",
@@ -92,7 +92,7 @@
     "collection": null,
     "notes": null,
     "cardNumber": "FLAW-CD",
-    "serialNumber": "05",
+    "serialNumber": "5",
     "printRun": 25,
     "gradingCompany": null,
     "isAutograph": true,
@@ -100,7 +100,7 @@
     "isRookie": false
   },
   {
-    "id": "2008-exquisite-flawless-chris-paul-flaw-cp-sn08",
+    "id": "2008-exquisite-flawless-chris-paul-flaw-cp-sn8",
     "player": "Chris Paul",
     "season": "2008",
     "team": "New Orleans Hornets",
@@ -112,7 +112,7 @@
     "collection": null,
     "notes": null,
     "cardNumber": "FLAW-CP",
-    "serialNumber": "08",
+    "serialNumber": "8",
     "printRun": 25,
     "gradingCompany": null,
     "isAutograph": true,
@@ -160,7 +160,7 @@
     "isRookie": false
   },
   {
-    "id": "2008-exquisite-flawless-isiah-thomas-flaw-it-sn02",
+    "id": "2008-exquisite-flawless-isiah-thomas-flaw-it-sn2",
     "player": "Isiah Thomas",
     "season": "2008",
     "team": "Detroit Pistons",
@@ -172,7 +172,7 @@
     "collection": null,
     "notes": null,
     "cardNumber": "FLAW-IT",
-    "serialNumber": "02",
+    "serialNumber": "2",
     "printRun": 25,
     "gradingCompany": null,
     "isAutograph": true,
@@ -180,7 +180,7 @@
     "isRookie": false
   },
   {
-    "id": "2008-exquisite-flawless-julius-erving-flaw-je-sn05",
+    "id": "2008-exquisite-flawless-julius-erving-flaw-je-sn5",
     "player": "Julius Erving",
     "season": "2008",
     "team": "Philadelphia 76ers",
@@ -192,7 +192,7 @@
     "collection": null,
     "notes": null,
     "cardNumber": "FLAW-JE",
-    "serialNumber": "05",
+    "serialNumber": "5",
     "printRun": 25,
     "gradingCompany": null,
     "isAutograph": true,
@@ -200,7 +200,7 @@
     "isRookie": false
   },
   {
-    "id": "2008-exquisite-flawless-joakim-noah-flaw-jn-sn06",
+    "id": "2008-exquisite-flawless-joakim-noah-flaw-jn-sn6",
     "player": "Joakim Noah",
     "season": "2008",
     "team": "Chicago Bulls",
@@ -212,7 +212,7 @@
     "collection": null,
     "notes": null,
     "cardNumber": "FLAW-JN",
-    "serialNumber": "06",
+    "serialNumber": "6",
     "printRun": 50,
     "gradingCompany": null,
     "isAutograph": true,
@@ -340,7 +340,7 @@
     "isRookie": false
   },
   {
-    "id": "2008-exquisite-flawless-brandon-roy-flaw-br-sn03",
+    "id": "2008-exquisite-flawless-brandon-roy-flaw-br-sn3",
     "player": "Brandon Roy",
     "season": "2008",
     "team": "Portland Trail Blazers",
@@ -352,7 +352,7 @@
     "collection": null,
     "notes": null,
     "cardNumber": "FLAW-BR",
-    "serialNumber": "03",
+    "serialNumber": "3",
     "printRun": 50,
     "gradingCompany": null,
     "isAutograph": true,
@@ -501,7 +501,7 @@
   },
   {
     "id": "2008-exquisite-flawless-lebron-james-flaw-lb",
-    "player": "Lebron James",
+    "player": "LeBron James",
     "season": "2008",
     "team": "Cleveland Cavaliers",
     "company": "Upper Deck",
