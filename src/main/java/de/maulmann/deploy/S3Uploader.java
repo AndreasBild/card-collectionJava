@@ -178,17 +178,24 @@ public final class S3Uploader {
     }
 
     public static void uploadBytes(S3AsyncClient s3Client, String s3Key, byte[] data, String contentType, String contentEncoding, String cacheControl, AtomicInteger counter, FileTracker tracker, Path localFile, String preCalculatedHash) {
+        uploadBytes(s3Client, s3Key, data, contentType, contentEncoding, cacheControl, null, counter, tracker, localFile, preCalculatedHash);
+    }
+
+    public static void uploadBytes(S3AsyncClient s3Client, String s3Key, byte[] data, String contentType, String contentEncoding, String cacheControl, String websiteRedirectLocation, AtomicInteger counter, FileTracker tracker, Path localFile, String preCalculatedHash) {
         if (s3Client == null) return;
 
-        PutObjectRequest request = PutObjectRequest.builder()
+        PutObjectRequest.Builder builder = PutObjectRequest.builder()
                 .bucket(BUCKET_NAME)
                 .key(s3Key)
                 .contentType(contentType)
                 .contentEncoding(contentEncoding)
                 .contentLanguage("en-US")
                 .cacheControl(cacheControl)
-                .metadata(SECURITY_METADATA)
-                .build();
+                .metadata(SECURITY_METADATA);
+        if (websiteRedirectLocation != null && !websiteRedirectLocation.isBlank()) {
+            builder.websiteRedirectLocation(websiteRedirectLocation);
+        }
+        PutObjectRequest request = builder.build();
 
         executeWithRetry(s3Key, () -> s3Client.putObject(request, AsyncRequestBody.fromBytes(data)).join());
 

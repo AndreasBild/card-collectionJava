@@ -3,6 +3,7 @@ package de.maulmann.seo;
 
 import de.maulmann.core.CardUtils;
 import de.maulmann.core.TimestampTracker;
+import de.maulmann.core.UrlRedirects;
 import de.maulmann.media.CardImageResolver;
 import de.maulmann.model.CardData;
 import de.maulmann.seo.SitemapGenerator.ImageEntry;
@@ -296,9 +297,11 @@ final class SitemapCollector {
             }
         }
 
+        Map<String, String> redirects = UrlRedirects.load();
         for (Path path : allPaths) {
             String relativePath = outputDirPath.relativize(path).toString().replace("\\", "/");
             if (!relativePath.startsWith("cards/")) continue;
+            if (redirects.containsKey(relativePath)) continue;
             String loc = BASE_URL + "/" + relativePath;
             String lastModDate = lastModFromDisk(path, relativePath);
 
