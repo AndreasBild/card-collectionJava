@@ -4,10 +4,13 @@ package de.maulmann.pipeline;
 import static org.junit.jupiter.api.Assertions.*;
 
 import de.maulmann.core.FileTracker;
+import de.maulmann.deploy.S3Uploader;
 import java.lang.reflect.Proxy;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -18,6 +21,7 @@ import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
 import software.amazon.awssdk.auth.credentials.AwsCredentialsProviderChain;
 import software.amazon.awssdk.services.s3.S3AsyncClient;
 import software.amazon.awssdk.services.s3.model.ListObjectsV2Response;
+import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 import software.amazon.awssdk.services.s3.model.S3Exception;
 import software.amazon.awssdk.services.s3.model.S3Object;
@@ -291,5 +295,60 @@ class SiteBuilderPipelineSyncTest {
 
         assertEquals(0, counter.get());
         assertNull(tracker.getStoredHash(dummyImage));
+    }
+
+    @Test
+    @DisplayName("uploadBytes sets websiteRedirectLocation only when explicitly supplied")
+    void testUploadBytesWebsiteRedirectLocation() throws Exception {
+        Path trackerFile = tempDir.resolve("sync-hashes.properties");
+        FileTracker tracker = new FileTracker(trackerFile.toString());
+        Path dummyFile = tempDir.resolve("redirect.html");
+        Files.writeString(dummyFile, "<html>redirect</html>");
+        String hash = tracker.getHash(dummyFile);
+        AtomicInteger counter = new AtomicInteger(0);
+        List<PutObjectRequest> captured = new ArrayList<>();
+
+        S3AsyncClient mockClient = (S3AsyncClient) Proxy.newProxyInstance(
+                S3AsyncClient.class.getClassLoader(),
+                new Class<?>[]{S3AsyncClient.class},
+                (proxy, method, args) -> {
+                    if ("putObject".equals(method.getName())) {
+                        captured.add((PutObjectRequest) args[0]);
+                        return CompletableFuture.completedFuture(PutObjectResponse.builder().build());
+                    }
+                    return null;
+                }
+        );
+
+        S3Uploader.uploadBytes(
+                mockClient,
+                "cards/2004-05/old.html",
+                "<html>redirect</html>".getBytes(StandardCharsets.UTF_8),
+                "text/html; charset=utf-8",
+                "br",
+                "max-age=0, must-revalidate",
+                "/cards/2004-05/new.html",
+                counter,
+                tracker,
+                dummyFile,
+                hash
+        );
+
+        S3Uploader.uploadBytes(
+                mockClient,
+                "cards/2004-05/normal.html",
+                "<html>normal</html>".getBytes(StandardCharsets.UTF_8),
+                "text/html; charset=utf-8",
+                "br",
+                "max-age=0, must-revalidate",
+                counter,
+                tracker,
+                dummyFile,
+                hash
+        );
+
+        assertEquals(2, captured.size());
+        assertEquals("/cards/2004-05/new.html", captured.get(0).websiteRedirectLocation());
+        assertNull(captured.get(1).websiteRedirectLocation());
     }
 }

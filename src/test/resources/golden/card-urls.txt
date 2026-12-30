@@ -943,8 +943,8 @@ cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Bazooka-Base-Set-
 cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Chrome-Base-Set-Base-139-301c9819.html
 cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Chrome-Base-Set-Black-Refractor-139-sn481-5c0640f0.html
 cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Chrome-Base-Set-Gold-Refractor-139-sn7-5f6ffe26.html
-cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Chrome-Base-Set-Gold-Refractor-139-sn8-346bac7d.html
 cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Chrome-Base-Set-Refractor-139-78bdcdb8.html
+cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Chrome-Base-Set-X-Fractor-139-sn8-8304fa31.html
 cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Finest-Far-East-Fabrics-Base-FEF-JH-sn28-f0376039.html
 cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Finest-Far-East-Fabrics-Refractor-FEF-JH-sn44-086bf11d.html
 cards/2004-05/Juwan-Howard-Houston-Rockets-2004-05-Topps-Topps-Finest-Far-East-Fabrics-X-Fractor-FEF-JH-sn6-9ca3f08b.html
@@ -978,7 +978,7 @@ cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Fleer-Ultra-Base-Set-Base-111-f
 cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Fleer-Ultra-Base-Set-Gold-Medallion-111-458278d2.html
 cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Fleer-Ultra-Base-Set-Platinum-Medallion-111-sn66-dbc05b87.html
 cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Topps-Topps-Base-Set-Base-104-75ddb21e.html
-cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Topps-Topps-Base-Set-Black-104-8437f6de.html
+cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Topps-Topps-Base-Set-Black-104-sn439-f43316d9.html
 cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Topps-Topps-Base-Set-Printing-Plate-Cyan-104-sn1-60c557c5.html
 cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Topps-Topps-First-Edition-Base-Set-Base-104-5f73efac.html
 cards/2004-05/Juwan-Howard-Orlando-Magic-2004-05-Upper-Deck-SP-Game-Used-Edition-Authentic-Fabrics-Jersey-AF2-HG-sn85-7f5bd701.html

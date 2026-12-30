@@ -4,6 +4,7 @@ package de.maulmann.pipeline;
 import de.maulmann.core.FileTracker;
 import de.maulmann.core.SharedTemplates;
 import de.maulmann.core.TimestampTracker;
+import de.maulmann.core.UrlRedirects;
 import de.maulmann.deploy.DeploymentMetrics;
 import de.maulmann.deploy.S3Uploader;
 import de.maulmann.deploy.WebAssetUploader;
@@ -22,6 +23,7 @@ import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
@@ -189,6 +191,7 @@ public class SiteBuilderPipeline {
 
     private static void processAndUploadWebFiles(S3AsyncClient s3Client, FileTracker tracker, DeploymentMetrics metrics) throws Exception {
         Path outputDir = Paths.get(OUTPUT_DIR);
+        Map<String, String> redirects = UrlRedirects.load();
         AtomicInteger uploadCount = metrics.webFilesUploaded;
         AtomicInteger skipCount = metrics.webFilesSkipped;
 
@@ -214,11 +217,16 @@ public class SiteBuilderPipeline {
                         return;
                     }
 
+                    String redirectTarget = redirects.get(s3Key);
+                    String websiteRedirectLocation = redirectTarget != null
+                            ? UrlRedirects.toWebsiteRedirectLocation(redirectTarget)
+                            : null;
+
                     executor.submit(() -> {
                         try {
                             WebAssetSpec spec = WebAssetUploader.resolveWebAsset(fileName);
                             if (spec != null) {
-                                WebAssetUploader.uploadWebAsset(s3Client, file, s3Key, spec, metrics, tracker, currentHash);
+                                WebAssetUploader.uploadWebAsset(s3Client, file, s3Key, spec, metrics, tracker, currentHash, websiteRedirectLocation);
                             }
                         } catch (Exception e) {
                             if (!isSdkClientException(e)) {
@@ -499,6 +507,7 @@ public class SiteBuilderPipeline {
                 FileGenerator.buildOtherCollections();
                 FileGenerator.buildStaticPages();
                 List<CardData> cards = CardPageGenerator.run(false);
+                UrlRedirects.writeStaticRedirects(Paths.get(OUTPUT_DIR));
                 generatedCards.set(cards);
 
                 SitemapGenerator.generate(cards); // Sitemap & robots.txt now ready

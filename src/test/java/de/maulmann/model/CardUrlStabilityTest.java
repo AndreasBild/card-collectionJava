@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.maulmann.core.UrlRedirects;
 import de.maulmann.market.CardDataLoader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -95,5 +96,20 @@ class CardUrlStabilityTest {
         assertEquals("737a8d5c", CardData.generateStableId(Map.of(
                 "Player", "Juwan Howard", "Season", "1995-96", "Company", "Topps", "Brand", "Finest",
                 "Number", "830", "Grading Co.", "PSA", "Grade", "10")));
+    }
+
+    @Test
+    @DisplayName("Configured 301 redirects point from retired URLs to active card URLs without chains")
+    void configuredRedirectsPointToActiveCardUrls() {
+        SortedSet<String> current = currentUrls();
+        Map<String, String> redirects = UrlRedirects.load();
+
+        for (Map.Entry<String, String> entry : redirects.entrySet()) {
+            String source = entry.getKey();
+            String target = entry.getValue();
+            assertFalse(current.contains(source), "Redirect source is still an active card URL: " + source);
+            assertTrue(current.contains(target), "Redirect target is not an active card URL: " + target);
+            assertFalse(redirects.containsKey(target), "Redirect chain detected for target: " + target);
+        }
     }
 }

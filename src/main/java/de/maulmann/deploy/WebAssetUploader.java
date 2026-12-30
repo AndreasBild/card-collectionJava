@@ -58,6 +58,13 @@ public final class WebAssetUploader {
     /** Prepares (minify + Brotli, or raw) and uploads one web asset, recording byte metrics. */
     public static void uploadWebAsset(S3AsyncClient s3Client, Path file, String s3Key, WebAssetSpec spec,
                                       DeploymentMetrics metrics, FileTracker tracker, String currentHash) throws Exception {
+        uploadWebAsset(s3Client, file, s3Key, spec, metrics, tracker, currentHash, null);
+    }
+
+    /** Prepares (minify + Brotli, or raw) and uploads one web asset with an optional S3 redirect target. */
+    public static void uploadWebAsset(S3AsyncClient s3Client, Path file, String s3Key, WebAssetSpec spec,
+                                      DeploymentMetrics metrics, FileTracker tracker, String currentHash,
+                                      String websiteRedirectLocation) throws Exception {
         if (!spec.brotli()) {
             long size = Files.size(file);
             metrics.rawWebBytes.addAndGet(size);
@@ -76,7 +83,7 @@ public final class WebAssetUploader {
         byte[] brData = BrotliCompressor.compressBytes(raw, BROTLI_UPLOAD_QUALITY);
         metrics.compressedWebBytes.addAndGet(brData.length);
         S3Uploader.uploadBytes(s3Client, s3Key, brData, spec.contentType(), "br", spec.cacheControl(),
-                metrics.webFilesUploaded, tracker, file, currentHash);
+                websiteRedirectLocation, metrics.webFilesUploaded, tracker, file, currentHash);
     }
 
     public static String determineImageContentType(String fileName) {
