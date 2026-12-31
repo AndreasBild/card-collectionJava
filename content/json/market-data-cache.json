@@ -17435,5 +17435,47 @@
       "ebaySeller" : "leftysauctions",
       "ebayTitle" : "Juwan Howard Magic Pristine Gold Refractor 77/99"
     }
+  },
+  "1998-99-skybox-premium-star-ruby-4-sn44" : {
+    "certNumber" : "178460221",
+    "lastQueried" : "2026-12-31T00:00:00Z",
+    "popReport" : null,
+    "estimatedValue" : null,
+    "lastSoldPrice" : null,
+    "lastSoldDate" : null,
+    "purchasePrice" : 616.5,
+    "priceHistory" : [ {
+      "date" : "2026-09-13",
+      "price" : 616.5,
+      "source" : "eBay",
+      "grade" : "Raw"
+    } ],
+    "metadata" : {
+      "purchaseDate" : "2026-09-13",
+      "purchaseItemId" : "257723817320",
+      "ebaySeller" : "comc_consignment",
+      "ebayTitle" : "1998-99 Skybox Premium Star Rubies 44/50 Juwan Howard #4"
+    }
+  },
+  "1999-00-topps-stadium-club-chrome-refractor-25" : {
+    "certNumber" : null,
+    "lastQueried" : "2026-12-31T00:00:00Z",
+    "popReport" : null,
+    "estimatedValue" : null,
+    "lastSoldPrice" : null,
+    "lastSoldDate" : null,
+    "purchasePrice" : 12.5,
+    "priceHistory" : [ {
+      "date" : "2026-12-28",
+      "price" : 12.5,
+      "source" : "eBay",
+      "grade" : "Raw"
+    } ],
+    "metadata" : {
+      "purchaseDate" : "2026-12-28",
+      "purchaseItemId" : "355354258199",
+      "ebaySeller" : "slamdunk72",
+      "ebayTitle" : "1999-00 Topps Stadium Club Chrome Refractor #25 Juwan Howard - Wizards"
+    }
   }
 }
