@@ -33,16 +33,7 @@ public class BrotliCompressor {
         }
     }
 
-    // --- 2. RAM-to-File Method ---
-    public static void compressBytesToFile(byte[] inputData, File outputFile, int quality) throws IOException {
-        Encoder.Parameters params = new Encoder.Parameters().setQuality(quality);
-        try (OutputStream out = Files.newOutputStream(outputFile.toPath());
-             BrotliOutputStream brOut = new BrotliOutputStream(out, params)) {
-            brOut.write(inputData);
-        }
-    }
-
-    // --- 3. Pure In-Memory Method ---
+    // --- 2. Pure In-Memory Method ---
     public static byte[] compressBytes(byte[] inputData, int quality) throws IOException {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         Encoder.Parameters params = new Encoder.Parameters().setQuality(quality);

@@ -134,19 +134,16 @@ public class SiteBuilderPipeline {
                     processAndUploadImages(s3AsyncClient, tracker, metrics, forceSync, reconcile);
                     metrics.phase4Ms = System.currentTimeMillis() - p4Start;
 
-                    // Speichere die neuen Hashes, damit sie beim nächsten Build bekannt sind
-                    tracker.save();
-
                     // --- PHASE 4.5: Clean up Orphaned Files on S3 ---
                     log.info("\n[PHASE 4.5] Sweeping S3 for ghost files...");
                     long p45Start = System.currentTimeMillis();
                     S3Uploader.cleanOrphanedS3Files(s3AsyncClient, metrics);
                     metrics.phase45Ms = System.currentTimeMillis() - p45Start;
 
-                    // --- PHASE 5: Compress & Upload Sitemap GZ ---
-                    log.info("\n[PHASE 5] Processing Sitemap GZ...");
+                    // --- PHASE 5: Sync Sitemaps to S3 ---
+                    log.info("\n[PHASE 5] Syncing Sitemaps to S3...");
                     long p5Start = System.currentTimeMillis();
-                    processAndUploadSitemapGz(s3AsyncClient, tracker, metrics);
+                    processAndUploadSitemaps(s3AsyncClient, tracker, metrics);
                     metrics.phase5Ms = System.currentTimeMillis() - p5Start;
 
                     // --- PHASE 6: Invalidate CDN Cache ---
@@ -239,22 +236,16 @@ public class SiteBuilderPipeline {
         }
 
         log.info("-> Uploaded {} web files. (Skipped {} unmodified files).", uploadCount.get(), skipCount.get());
-        if (tracker != null) {
-            tracker.save();
-        }
     }
 
-
-    private static void processAndUploadImages(S3AsyncClient s3Client, FileTracker tracker, DeploymentMetrics metrics) throws Exception {
-        processAndUploadImages(s3Client, tracker, metrics, false, false);
-    }
 
     public static void processAndUploadImages(S3AsyncClient s3Client, FileTracker tracker, DeploymentMetrics metrics, boolean forceSync, boolean reconcile) throws Exception {
         Path imagesDir = Paths.get(IMAGES_DIR);
+        Path faviconDir = Paths.get(OUTPUT_DIR, "favicon");
         Path outputDir = Paths.get(OUTPUT_DIR);
 
-        if (!Files.exists(imagesDir)) {
-            log.info("-> Images directory not found, skipping phase.");
+        if (!Files.exists(imagesDir) && !Files.exists(faviconDir)) {
+            log.info("-> Images and favicon directories not found, skipping phase.");
             return;
         }
 
@@ -271,47 +262,78 @@ public class SiteBuilderPipeline {
         final Set<String> remoteKeys = existingRemoteKeys;
 
         try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            try (Stream<Path> paths = Files.walk(imagesDir)) {
-                paths.filter(Files::isRegularFile).forEach(file -> {
-                    String fileName = file.getFileName().toString().toLowerCase();
-                    String contentType = WebAssetUploader.determineImageContentType(fileName);
+            if (Files.exists(imagesDir)) {
+                try (Stream<Path> paths = Files.walk(imagesDir)) {
+                    paths.filter(Files::isRegularFile).forEach(file -> {
+                        String fileName = file.getFileName().toString().toLowerCase();
+                        String contentType = WebAssetUploader.determineImageContentType(fileName);
 
-                    if (contentType != null) {
-                        String s3Key = outputDir.relativize(file).toString().replace("\\", "/");
-                        String currentHash = tracker.getHash(file);
-                        String storedHash = tracker.getStoredHash(file);
+                        if (contentType != null) {
+                            String s3Key = outputDir.relativize(file).toString().replace("\\", "/");
+                            String currentHash = tracker.getHash(file);
+                            String storedHash = tracker.getStoredHash(file);
 
-                        boolean isMissingRemote = (remoteKeys != null && !remoteKeys.contains(s3Key));
-                        if (!forceSync && !isMissingRemote && currentHash != null && currentHash.equals(storedHash)) {
-                            skipCount.incrementAndGet();
+                            boolean isMissingRemote = (remoteKeys != null && !remoteKeys.contains(s3Key));
+                            if (!forceSync && !isMissingRemote && currentHash != null && currentHash.equals(storedHash)) {
+                                skipCount.incrementAndGet();
+                                return;
+                            }
+
+                            if (isMissingRemote && currentHash != null && currentHash.equals(storedHash)) {
+                                log.info("-> [Reconcile] Detected image missing on S3 despite cached hash: {}", s3Key);
+                            }
+
+                            executor.submit(() -> {
+                                try {
+                                    metrics.imageBytes.addAndGet(Files.size(file));
+                                    S3Uploader.uploadRawFile(s3Client, file, s3Key, contentType, WebAssetUploader.CACHE_LONG, uploadCount, tracker, currentHash);
+                                } catch (Exception e) {
+                                    log.error("Failed to process upload for image {}: {}", fileName, e.getMessage());
+                                }
+                            });
+                        }
+                    });
+                }
+            }
+
+            if (Files.exists(faviconDir)) {
+                try (Stream<Path> paths = Files.walk(faviconDir)) {
+                    paths.filter(Files::isRegularFile).forEach(file -> {
+                        String fileName = file.getFileName().toString().toLowerCase();
+                        if (fileName.endsWith(".ico")) {
+                            // Phase 3 already handles .ico files.
                             return;
                         }
+                        String contentType = WebAssetUploader.determineImageContentType(fileName);
+                        if (contentType != null) {
+                            String s3Key = outputDir.relativize(file).toString().replace("\\", "/");
+                            String currentHash = tracker.getHash(file);
+                            String storedHash = tracker.getStoredHash(file);
 
-                        if (isMissingRemote && currentHash != null && currentHash.equals(storedHash)) {
-                            log.info("-> [Reconcile] Detected image missing on S3 despite cached hash: {}", s3Key);
-                        }
-
-                        executor.submit(() -> {
-                            try {
-                                metrics.imageBytes.addAndGet(Files.size(file));
-                                S3Uploader.uploadRawFile(s3Client, file, s3Key, contentType, WebAssetUploader.CACHE_LONG, uploadCount, tracker, currentHash);
-                            } catch (Exception e) {
-                                log.error("Failed to process upload for image {}: {}", fileName, e.getMessage());
+                            if (!forceSync && currentHash != null && currentHash.equals(storedHash)) {
+                                skipCount.incrementAndGet();
+                                return;
                             }
-                        });
-                    }
-                });
+
+                            executor.submit(() -> {
+                                try {
+                                    metrics.imageBytes.addAndGet(Files.size(file));
+                                    S3Uploader.uploadRawFile(s3Client, file, s3Key, contentType, WebAssetUploader.CACHE_LONG, uploadCount, tracker, currentHash);
+                                } catch (Exception e) {
+                                    log.error("Failed to process upload for favicon {}: {}", fileName, e.getMessage());
+                                }
+                            });
+                        }
+                    });
+                }
             }
         }
 
-        log.info("-> Synced {} images. (Skipped {} unmodified images).", uploadCount.get(), skipCount.get());
-        if (tracker != null) {
-            tracker.save();
-        }
+        log.info("-> Synced {} images/favicons. (Skipped {} unmodified files).", uploadCount.get(), skipCount.get());
     }
 
 
-    private static void processAndUploadSitemapGz(S3AsyncClient s3Client, FileTracker tracker, DeploymentMetrics metrics) throws Exception {
+    private static void processAndUploadSitemaps(S3AsyncClient s3Client, FileTracker tracker, DeploymentMetrics metrics) throws Exception {
         Path outputDir = Paths.get(OUTPUT_DIR);
         List<File> sitemapFiles = new ArrayList<>();
 
@@ -330,13 +352,24 @@ public class SiteBuilderPipeline {
         }
 
         AtomicInteger count = metrics.sitemapsUploaded;
+        int skipped = 0;
 
         for (File sitemapFile : sitemapFiles) {
+            Path sitemapPath = sitemapFile.toPath();
             String s3Key = sitemapFile.getName();
-            String currentHash = tracker.getHash(sitemapFile.toPath());
+            String currentHash = tracker.getHash(sitemapPath);
+            String storedHash = tracker.getStoredHash(sitemapPath);
+            if (currentHash != null && currentHash.equals(storedHash)) {
+                skipped++;
+                metrics.webFilesSkipped.incrementAndGet();
+                continue;
+            }
 
-            S3Uploader.uploadRawFile(s3Client, sitemapFile.toPath(), s3Key, "application/xml; charset=utf-8", WebAssetUploader.CACHE_SHORT, count, tracker, currentHash);
+            S3Uploader.uploadRawFile(s3Client, sitemapPath, s3Key, "application/xml; charset=utf-8", WebAssetUploader.CACHE_SHORT, count, tracker, currentHash);
             log.info("-> Uploaded sitemap {} to S3", s3Key);
+        }
+        if (skipped > 0) {
+            log.info("-> Skipped {} unmodified sitemap file(s).", skipped);
         }
     }
 
@@ -431,7 +464,6 @@ public class SiteBuilderPipeline {
         long rawWeb = metrics.rawWebBytes.get();
         long compWeb = metrics.compressedWebBytes.get();
         long imgBytes = metrics.imageBytes.get();
-        long totalRaw = rawWeb + imgBytes;
         long totalTransferred = compWeb + imgBytes;
         long bytesSaved = Math.max(0, rawWeb - compWeb);
         double savingPct = rawWeb > 0 ? ((double) bytesSaved / rawWeb) * 100.0 : 0.0;
@@ -461,7 +493,7 @@ public class SiteBuilderPipeline {
             sb.append(String.format("   • [Phase 3] Web Assets Sync:  %,d ms%n", metrics.phase3Ms));
             sb.append(String.format("   • [Phase 4] Images Sync:      %,d ms%n", metrics.phase4Ms));
             sb.append(String.format("   • [Phase 4.5] S3 Ghost Sweep: %,d ms%n", metrics.phase45Ms));
-            sb.append(String.format("   • [Phase 5] Sitemap GZ Sync:  %,d ms%n", metrics.phase5Ms));
+            sb.append(String.format("   • [Phase 5] Sitemaps Sync:    %,d ms%n", metrics.phase5Ms));
             sb.append(String.format("   • [Phase 6] CloudFront Edge:  %,d ms%n", metrics.phase6Ms));
             sb.append(String.format("   • [Phase 7] IndexNow Ping:    %,d ms%n", metrics.phase7Ms));
             sb.append("   -----------------------------------------------------------------------------\n");
@@ -477,13 +509,8 @@ public class SiteBuilderPipeline {
      * Shared identically between SiteBuilderPipeline (Production) and LocalDevPipeline (Local Preview).
      */
     public static List<CardData> buildLocalArtifacts(TimestampTracker timeTracker, FileTracker tracker) {
-        // Ensure stable CSS version for hash stability if content didn't change
-        String cssHash = tracker.getHash(Paths.get("src/main/resources/css/main.css"));
-        if (cssHash != null && cssHash.length() >= 8) {
-            SharedTemplates.setBuildId(cssHash.substring(0, 8));
-        } else {
-            SharedTemplates.setBuildId("stable");
-        }
+        // Compute multi-file BUILD_ID across core CSS, JS, and template resources for reliable cache busting.
+        SharedTemplates.refreshBuildId();
 
         // Prefetch latest Firestore ratings into cache before generation starts
         FirestoreRatingInjector.prefetchRatings();

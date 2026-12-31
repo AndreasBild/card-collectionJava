@@ -21,7 +21,7 @@
         <maven.enforcer.version>3.8.0</maven.enforcer.version>
         <org.codehaus.mojo.version>3.8.0</org.codehaus.mojo.version>
         <org.jsoup.version>1.24.1</org.jsoup.version>
-        <com.yahoo.platform.yui.version>2.4.8</com.yahoo.platform.yui.version>
+        <spotless.version>3.12.0</spotless.version>
         <com.google.firebase.version>9.12.0</com.google.firebase.version>
         <httpclient5.version>5.7</httpclient5.version>
         <freemarker.version>2.3.35</freemarker.version>
@@ -76,17 +76,14 @@
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>s3</artifactId>
-            <version>${aws.sdk.version}</version>
         </dependency>
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>cloudfront</artifactId>
-            <version>${aws.sdk.version}</version>
         </dependency>
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>netty-nio-client</artifactId>
-            <version>${aws.sdk.version}</version>
             <scope>compile</scope>
         </dependency>
         <dependency>
@@ -98,11 +95,6 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.yahoo.platform.yui</groupId>
-            <artifactId>yuicompressor</artifactId>
-            <version>${com.yahoo.platform.yui.version}</version>
         </dependency>
         <dependency>
             <groupId>org.jsoup</groupId>
@@ -152,8 +144,6 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${org.apache.maven.plugins.version}</version>
                 <configuration>
-                    <source>27</source>
-                    <target>27</target>
                     <release>${maven.compiler.release}</release>
                     <showWarnings>true</showWarnings>
                     <showDeprecation>true</showDeprecation>
@@ -278,7 +268,7 @@
             <plugin>
                 <groupId>com.diffplug.spotless</groupId>
                 <artifactId>spotless-maven-plugin</artifactId>
-                <version>3.12.0</version>
+                <version>${spotless.version}</version>
                 <executions>
                     <execution>
                         <goals>

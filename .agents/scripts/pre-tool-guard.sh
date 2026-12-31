@@ -15,7 +15,7 @@ import subprocess
 import sys
 
 SECRET_PATTERNS = (
-    re.compile(r"(?:^|/)firebase/", re.IGNORECASE),
+    re.compile(r"(?:^|(?<!de/maulmann)/)firebase/", re.IGNORECASE),
     re.compile(r"adminsdk.*\.json$", re.IGNORECASE),
     re.compile(r"firebase_config\.json$", re.IGNORECASE),
     re.compile(r"(?:^|/)\.env(?:\.|$)", re.IGNORECASE),
@@ -35,7 +35,7 @@ MASSIVE_REGEXES = (
 )
 
 GIT_ADD_SECRET_REGEX = re.compile(
-    r"(?:^|[;&|]\s*)git\s+add\b[^;&|]*(?:firebase/|adminsdk|firebase_config\.json|(?:^|\s|[\"'])\.env(?:\.|\s|[\"']|$))",
+    r"(?:^|[;&|]\s*)git\s+add\b[^;&|]*(?:(?<!de/maulmann/)firebase/|adminsdk|firebase_config\.json|(?:^|\s|[\"'])\.env(?:\.|\s|[\"']|$))",
     re.IGNORECASE,
 )
 

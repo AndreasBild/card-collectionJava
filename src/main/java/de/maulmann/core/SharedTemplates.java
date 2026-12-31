@@ -28,14 +28,6 @@ public class SharedTemplates {
     private static final Map<String, String> CONSENT_BANNER_CACHE = new ConcurrentHashMap<>();
     private static final Map<String, String> FAVICON_CACHE = new ConcurrentHashMap<>();
 
-    public static void clearCaches() {
-        TEMPLATE_CACHE.clear();
-        TOPNAV_CACHE.clear();
-        FOOTER_CACHE.clear();
-        CONSENT_BANNER_CACHE.clear();
-        FAVICON_CACHE.clear();
-    }
-
     // 2. Pre-compiled, highly efficient, thread-safe date formatter
     private static final SimpleLazyConstant<DateTimeFormatter> TIMESTAMP_FORMATTER =
             SimpleLazyConstant.of(() -> DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm:ss"));
@@ -49,6 +41,11 @@ public class SharedTemplates {
 
     public static void setBuildId(String id) {
         BUILD_ID = id;
+    }
+
+    public static String refreshBuildId() {
+        BUILD_ID = calculateBuildId();
+        return BUILD_ID;
     }
 
     private static String calculateBuildId() {
