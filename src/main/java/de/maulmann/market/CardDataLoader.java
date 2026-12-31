@@ -31,10 +31,6 @@ public class CardDataLoader {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final Map<String, List<CardJson>> RAW_CARDS_CACHE = new ConcurrentHashMap<>();
 
-    public static void clearRawCardsCache() {
-        RAW_CARDS_CACHE.clear();
-    }
-
     public static List<CardJson> loadCardsFromJson(String jsonPath) {
         return loadCardsFromJson(jsonPath, MarketDataCache.loadDefault(), BeckettValueCache.loadDefault(), ValuationOverridesLoader.loadDefault());
     }

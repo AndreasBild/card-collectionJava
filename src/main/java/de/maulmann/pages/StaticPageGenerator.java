@@ -200,7 +200,8 @@ public class StaticPageGenerator {
                         List<CardJson> cardList = Collections.emptyList();
                         if (Files.exists(jsonPath)) {
                             cardList = CardDataLoader.loadCardsFromJson(jsonPath.toString());
-                            tableHtml = generateHtmlTableFromJson(cardList);
+                            String sport = "Baseball".equalsIgnoreCase(coll) ? "Baseball" : "Basketball";
+                            tableHtml = generateHtmlTableFromJson(cardList, sport);
                             Map<String, Object> stats = CardStatsService.computeCollectionStats(cardList);
                             summaryHtml = generateCollectionSummaryHtml(coll, cardList, stats);
                         }
@@ -300,9 +301,15 @@ public class StaticPageGenerator {
     }
 
     public static String generateHtmlTableFromJson(List<CardJson> cardList) {
+        return generateHtmlTableFromJson(cardList, "Basketball");
+    }
+
+    public static String generateHtmlTableFromJson(List<CardJson> cardList, String sport) {
         if (cardList == null || cardList.isEmpty()) {
             return "<p>No cards found in this collection.</p>";
         }
+
+        String safeSport = CardUtils.escapeHtml(sport != null && !sport.isBlank() ? sport : "Basketball");
 
         StringBuilder htmlBuilder = new StringBuilder();
         htmlBuilder.append("<div class=\"collection-controls filter-container\">")
@@ -327,7 +334,7 @@ public class StaticPageGenerator {
             htmlBuilder.append("<tr id=\"").append(cardData.filenameBase).append("\">")
                     .append("<td data-label=\"Card\"><a href=\"").append(detailPath).append("\" class=\"table-button\" title=\"").append(playerTitle).append("\">").append(CardUtils.escapeHtml(cleanPlayer)).append("</a></td>")
                     .append("<td data-label=\"Team\">").append(CardUtils.escapeHtml(c.team())).append("</td>")
-                    .append("<td data-label=\"Sport\">Basketball</td>")
+                    .append("<td data-label=\"Sport\">").append(safeSport).append("</td>")
                     .append("<td data-label=\"Season\">").append(CardUtils.escapeHtml(c.season())).append("</td>")
                     .append("<td data-label=\"Company\">").append(CardUtils.escapeHtml(c.company())).append("</td>")
                     .append("<td data-label=\"Brand\">").append(CardUtils.escapeHtml(c.brand())).append("</td>")

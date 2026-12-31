@@ -92,7 +92,7 @@ flowchart TD
     subgraph Optimization ["3. Discovery & Upload Compression"]
         Sitemap["SitemapGenerator"]
         Uploader["WebAssetUploader (In-Memory)"]
-        Min["HTMLMinifier & CSSMinifier"]
+        Min["HTMLMinifier, CSSMinifier & JSMinifier"]
         CompBR["BrotliCompressor (br)"]
     end
 
@@ -139,7 +139,6 @@ flowchart TD
 │   ├── dependabot.yml                # Weekly Maven & GitHub Actions dependency updates
 │   ├── pull_request_template.md      # 6-stage quality gate PR checklist
 │   └── workflows/
-│       ├── auto-pr.yml               # Automated Pull Request creator (feat/*, feature/*, fix/*, chore/*)
 │       ├── ci.yml                    # Spotless, JUnit 6 & Dependency Vulnerability Review
 │       └── market-enrichment.yml     # Weekly scheduled market data refresh
 ├── AGENTS.md                         # Lean root governance kernel (<= 35 lines)
@@ -156,7 +155,7 @@ flowchart TD
     │   │   ├── AGENTS.md             # Backend & pipeline invariants (subtree-scoped)
     │   │   ├── core/                 # CardUtils, FileTracker, HashUtils, SharedTemplates,
     │   │   │                         # SimpleLazyConstant, TimestampTracker, UrlRedirects
-    │   │   ├── deploy/               # BrotliCompressor, GZIPCompressor, CSSMinifier, HTMLMinifier,
+    │   │   ├── deploy/               # BrotliCompressor, CSSMinifier, HTMLMinifier, JSMinifier,
     │   │   │                         # DeploymentMetrics, S3Uploader, WebAssetUploader
     │   │   ├── firebase/             # FirebaseConfigManager, FirestoreRatingInjector, FirestoreRatingSeeder
     │   │   ├── market/               # CardDataLoader, CardMarketEnricher, CardPricingService, MarketDataCache,
@@ -237,7 +236,7 @@ Execute specialized ingestion and pricing enrichers without full site generation
 When proposing changes, creating PRs, or refactoring code:
 
 1. **Upload Minification & Brotli Compression Sync:**
-   - Production S3 uploads go through [WebAssetUploader](src/main/java/de/maulmann/deploy/WebAssetUploader.java), which applies [HTMLMinifier](src/main/java/de/maulmann/deploy/HTMLMinifier.java), [CSSMinifier](src/main/java/de/maulmann/deploy/CSSMinifier.java), and in-memory [BrotliCompressor](src/main/java/de/maulmann/deploy/BrotliCompressor.java) (`Content-Encoding: br`) with explicit cache headers. Local `output/` artifacts remain uncompressed.
+   - Production S3 uploads go through [WebAssetUploader](src/main/java/de/maulmann/deploy/WebAssetUploader.java), which applies [HTMLMinifier](src/main/java/de/maulmann/deploy/HTMLMinifier.java), [CSSMinifier](src/main/java/de/maulmann/deploy/CSSMinifier.java), [JSMinifier](src/main/java/de/maulmann/deploy/JSMinifier.java), and in-memory [BrotliCompressor](src/main/java/de/maulmann/deploy/BrotliCompressor.java) (`Content-Encoding: br`) with explicit cache headers. Local `output/` artifacts remain uncompressed.
 2. **Incremental Cache Integrity:**
    - Never arbitrarily wipe `output/generation-timestamps.properties`. Respect [TimestampTracker](src/main/java/de/maulmann/core/TimestampTracker.java) logic to prevent unnecessary full regenerations.
 3. **Structured Data Completeness (LLMO):**

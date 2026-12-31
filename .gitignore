@@ -37,6 +37,7 @@ $RECYCLE.BIN/
 .idea/dataSources.xml
 .idea/dataSources/
 .idea/awsToolkit.xml
+.idea/aws.xml
 .mvn/timing.properties
 
 

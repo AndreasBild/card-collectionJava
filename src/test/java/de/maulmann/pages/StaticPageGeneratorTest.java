@@ -148,6 +148,16 @@ class StaticPageGeneratorTest {
             int tableIdx = content.indexOf("<table");
             assertTrue(accordionIdx > 0 && tableIdx > 0, "Both accordion and table should exist");
             assertTrue(accordionIdx < tableIdx, "Analytics accordion must appear BEFORE the card table");
+
+            if ("Baseball".equals(coll)) {
+                assertTrue(content.contains("<td data-label=\"Sport\">Baseball</td>"),
+                        "Baseball.html should label Sport column as Baseball");
+                assertFalse(content.contains("<td data-label=\"Sport\">Basketball</td>"),
+                        "Baseball.html must not label Sport column as Basketball");
+            } else {
+                assertTrue(content.contains("<td data-label=\"Sport\">Basketball</td>"),
+                        coll + ".html should label Sport column as Basketball");
+            }
         }
     }
 }

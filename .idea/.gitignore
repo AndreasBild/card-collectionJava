@@ -2,6 +2,7 @@
 /shelf/
 /workspace.xml
 /awsToolkit.xml
+/aws.xml
 /dataSources.xml
 # Editor-based HTTP Client requests
 /httpRequests/

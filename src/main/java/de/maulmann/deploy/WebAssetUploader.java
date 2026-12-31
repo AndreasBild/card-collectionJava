@@ -19,6 +19,7 @@ public final class WebAssetUploader {
     public enum AssetTransform {
         MINIFY_HTML,
         MINIFY_CSS,
+        MINIFY_JS,
         NONE
     }
 
@@ -45,7 +46,7 @@ public final class WebAssetUploader {
             case "html" -> new WebAssetSpec("text/html; charset=utf-8", CACHE_SHORT, AssetTransform.MINIFY_HTML, true);
             case "css" -> new WebAssetSpec("text/css; charset=utf-8", CACHE_LONG, AssetTransform.MINIFY_CSS, true);
             case "js" -> new WebAssetSpec("application/javascript; charset=utf-8",
-                    fileName.equals("serviceworker.js") ? CACHE_SHORT : CACHE_LONG, AssetTransform.NONE, true);
+                    fileName.equals("serviceworker.js") ? CACHE_SHORT : CACHE_LONG, AssetTransform.MINIFY_JS, true);
             case "json" -> new WebAssetSpec("application/json; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, true);
             case "xml" -> new WebAssetSpec("application/xml; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, false);
             case "xsl" -> new WebAssetSpec("application/xml; charset=utf-8", CACHE_SHORT, AssetTransform.NONE, true);
@@ -77,6 +78,7 @@ public final class WebAssetUploader {
         byte[] raw = switch (spec.transform()) {
             case MINIFY_HTML -> HTMLMinifier.minifyHTMLToBytes(file.toFile());
             case MINIFY_CSS -> CSSMinifier.minifyCSSToBytes(file.toFile());
+            case MINIFY_JS -> JSMinifier.minifyJSToBytes(file.toFile());
             case NONE -> Files.readAllBytes(file);
         };
         metrics.rawWebBytes.addAndGet(raw.length);

@@ -27,7 +27,7 @@ import org.slf4j.LoggerFactory;
  * invalidations, and live IndexNow API calls.
  * Usage:
  *   mvn exec:java@local
- *   mvn exec:java@local -Dexec.args="--serve" (starts local web server on <a href="http://localhost:8080">...</a>)
+ *   mvn exec:java@local -Dexec.args="--serve" (starts local web server on <a href="http://localhost:8081">...</a>)
  */
 public class LocalDevPipeline {
 

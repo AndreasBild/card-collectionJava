@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Collections;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -75,10 +74,6 @@ public class ValuationOverridesLoader {
     public boolean hasOverride(String cardId) {
         if (cardId == null || cardId.isBlank()) return false;
         return overrides.containsKey(cardId.toLowerCase().trim());
-    }
-
-    public Map<String, ValuationOverride> getAllOverrides() {
-        return Collections.unmodifiableMap(overrides);
     }
 
     public int size() {
