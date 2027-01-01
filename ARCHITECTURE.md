@@ -144,7 +144,6 @@ flowchart TD
 ├── AGENTS.md                         # Lean root governance kernel (<= 35 lines)
 ├── ARCHITECTURE.md                   # System topology, workflow rules, and invariants
 ├── README.md                         # Project overview & quickstart
-├── llms.txt                          # Static AI crawler manifest ref (live llms*.txt generated in output/)
 ├── output/                           # Generated site artifacts (.html, .avif, sitemaps, llms*.txt, rss.xml)
 │   └── generation-timestamps.properties # Build-cache tracking file
 ├── content/json/                     # JSON datasets (cards.json, url-redirects.json, market-data-cache.json, etc.)
@@ -157,7 +156,7 @@ flowchart TD
     │   │   │                         # SimpleLazyConstant, TimestampTracker, UrlRedirects
     │   │   ├── deploy/               # BrotliCompressor, CSSMinifier, HTMLMinifier, JSMinifier,
     │   │   │                         # DeploymentMetrics, S3Uploader, WebAssetUploader
-    │   │   ├── firebase/             # FirebaseConfigManager, FirestoreRatingInjector, FirestoreRatingSeeder
+    │   │   ├── firebase/             # FirebaseConfigManager, FirestoreRatingInjector
     │   │   ├── market/               # CardDataLoader, CardMarketEnricher, CardPricingService, MarketDataCache,
     │   │   │                         # MarketPriceFetcher, Point130Client, PsaCertScraper, SportsCardsProParser,
     │   │   │                         # TcdbParser, MrtorteBeckettEnricher, BeckettValueCache, ValuationOverridesLoader
