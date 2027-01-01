@@ -19,7 +19,6 @@ build/
 # Static Site Output & Heavy Asset Dumps
 output/
 images/
-gradingImages/
 cards/
 MissingImages.txt
 server.log

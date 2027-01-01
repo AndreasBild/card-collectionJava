@@ -23,7 +23,7 @@
 - **📱 PWA Offline & Security Hardened:** Offline AVIF image caching (LRU 250), Service Worker navigation preload, app shortcuts, strict Content Security Policy (CSP), and permissions policies.
 - **☁️ Cloud & Discovery Integration:**
   - **AWS S3 & CloudFront:** Static asset hosting and automatic CDN cache invalidation.
-  - **Google Firebase Firestore:** Real-time community rating injection and seeding.
+  - **Google Firebase Firestore:** Real-time community rating injection.
   - **IndexNow API:** Instant indexing submissions to search engines on publish.
 
 ---
@@ -32,7 +32,6 @@
 
 - 📘 [**ARCHITECTURE.md**](ARCHITECTURE.md) – Detailed system architecture, data DAG, and the 6-stage development lifecycle.
 - 🤖 [**AGENTS.md**](AGENTS.md) – Operational guidelines, Java 27 invariants, and Antigravity governance.
-- 📜 [**llms.txt**](llms.txt) – Static AI crawler manifest reference (live `output/llms.txt` and `output/llms-full.txt` are generated at build time by [`SiteDiscoveryFiles`](src/main/java/de/maulmann/seo/SiteDiscoveryFiles.java)).
 
 ---
 
@@ -78,7 +77,7 @@ src/main/
 ├── java/de/maulmann/
 │   ├── core/                      # Shared utilities, templates, file/timestamp tracking & UrlRedirects
 │   ├── deploy/                    # Minifiers, GZIP/Brotli compressors, S3/CloudFront uploaders
-│   ├── firebase/                  # Firebase config, Firestore rating injector & seeder
+│   ├── firebase/                  # Firebase config & Firestore rating injector
 │   ├── market/                    # Pricing loaders, Point130/PSA/TCDB/SportsCardsPro/Beckett enrichers
 │   ├── media/                     # AVIF ImageConverter, CardImageResolver, missing-scan reports, SVG sparklines
 │   ├── model/                     # Immutable records (CardData, CardJson, CardIndex, PopReport, PricePoint, stats)
