@@ -500,13 +500,7 @@ public class StaticPageGenerator {
                 Files.copy(cssSource, cssDir.resolve("main.css"), StandardCopyOption.REPLACE_EXISTING);
             }
 
-            // 2. Copy llms.txt from root
-            Path llmsSource = Paths.get("llms.txt");
-            if (Files.exists(llmsSource)) {
-                Files.copy(llmsSource, Paths.get(pathOutput, "llms.txt"), StandardCopyOption.REPLACE_EXISTING);
-            }
-
-            // 3. Copy PWA assets
+            // 2. Copy PWA assets
             Path pwaSourceDir = Paths.get("src/main/resources/pwa");
             if (Files.exists(pwaSourceDir)) {
                 try (var stream = Files.walk(pwaSourceDir)) {
@@ -529,7 +523,7 @@ public class StaticPageGenerator {
                 }
             }
 
-            // 4. Copy Favicon assets
+            // 3. Copy Favicon assets
             Path faviconSourceDir = Paths.get("src/main/resources/favicon");
             if (Files.exists(faviconSourceDir)) {
                 try (var stream = Files.walk(faviconSourceDir)) {
@@ -545,7 +539,7 @@ public class StaticPageGenerator {
                 }
             }
 
-            // 5. Copy SEO assets (sitemap.xsl)
+            // 4. Copy SEO assets (sitemap.xsl)
             Path seoSourceDir = Paths.get("src/main/resources/seo");
             if (Files.exists(seoSourceDir)) {
                 try (var stream = Files.walk(seoSourceDir)) {
@@ -561,7 +555,7 @@ public class StaticPageGenerator {
                 }
             }
 
-            // 6. Copy OpenSearch definition
+            // 5. Copy OpenSearch definition
             Path opensearchSource = Paths.get("src/main/resources/opensearch.xml");
             if (Files.exists(opensearchSource)) {
                 Files.copy(opensearchSource, Paths.get(pathOutput, "opensearch.xml"), StandardCopyOption.REPLACE_EXISTING);
