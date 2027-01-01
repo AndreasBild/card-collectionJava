@@ -22,7 +22,7 @@ ${topNavHtml?no_esc}
                 <#if (stats.formattedEstimatedValue)?? && (stats.totalEstimatedValue > 0)>
                     <span class="vault-valuation-badge" title="Estimated Total Collection Market Valuation">&#x1F4B0; <strong>${stats.formattedEstimatedValue}</strong></span>
                 </#if>
-                <span class="vault-count-badge"><strong>${(stats.totalCards)!"1,000+"}</strong> Cards</span>
+                <span class="vault-count-badge"><strong>${(stats.totalCards)!"0"}</strong> Cards</span>
                 <span class="vault-count-badge gold"><strong>${(stats.count1of1)!0}</strong> 1/1s</span>
             </div>
             <span class="summary-toggle-icon" aria-hidden="true">&#x25BE;</span>

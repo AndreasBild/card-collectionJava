@@ -277,7 +277,9 @@ public class SitemapGenerator {
             Map<String, Object> data = new HashMap<>();
 
             String title = "HTML Sitemap | Juwan Howard Private Collection";
-            String description = "An organized overview of all pages in the Juwan Howard Super Collector private collection, including over 1,000 unique trading cards.";
+            int totalCardPages = seasonGroups.values().stream().mapToInt(List::size).sum();
+            String description = "An organized overview of all pages in the Juwan Howard Super Collector private collection, including "
+                    + String.format(Locale.US, "%,d", totalCardPages) + " unique trading cards.";
 
             String headHtml = SharedTemplates.getHead(title, description, "", "sitemap.html", CardUtils.DEFAULT_IMAGE);
             String topNavHtml = SharedTemplates.getTopNav("", "sitemap");

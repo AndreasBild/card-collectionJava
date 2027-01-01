@@ -72,14 +72,22 @@ public class FileGenerator {
     public static void buildCollectionOverview() {
         try {
             log.info("Building Juwan-Howard-Collection.html...");
-            Map<String, Object> data = SharedTemplates.createBaseData("Juwan Howard Private Collection | Juwan Howard Super Collector", "Explore the Juwan Howard Masterpiece Collection. A massive private collection featuring 1,000+ unique cards, including 1/1 Masterpieces, PMGs, Rubies, and rare 90s basketball inserts.", "Juwan-Howard-Collection.html", "collection", "");
+            List<CardJson> jsonCards = getCachedCards();
+            Map<String, Object> stats = computeCollectionStats(jsonCards);
+            String totalCards = String.valueOf(stats.get("totalCards"));
+            Object count1of1 = stats.get("count1of1");
+            Object countAutographs = stats.get("countAutographs");
+
+            Map<String, Object> data = SharedTemplates.createBaseData(
+                    "Juwan Howard Private Collection | Juwan Howard Super Collector",
+                    "Explore the Juwan Howard Masterpiece Collection: " + totalCards + " unique cards, including " + count1of1 + " One-of-One cards, " + countAutographs + " certified autographs, PMGs, Rubies, and rare 90s basketball inserts.",
+                    "Juwan-Howard-Collection.html", "collection", "");
 
             List<Map<String, String>> bcItems = new ArrayList<>();
             bcItems.add(Map.of("name", "Home", "link", BASE_URL + "/"));
             bcItems.add(Map.of("name", "Collection", "link", BASE_URL + "/Juwan-Howard-Collection.html"));
             data.put("breadcrumbHtml", SharedTemplates.getBreadcrumb(bcItems));
 
-            List<CardJson> jsonCards = getCachedCards();
             List<CardJson> masterpieceCards = jsonCards.stream()
                     .filter(CardStatsService::isOneOfOneMasterpiece)
                     .limit(10)
@@ -99,7 +107,7 @@ public class FileGenerator {
             collectionPage.put("@type", "CollectionPage");
             collectionPage.put("@id", BASE_URL + "/Juwan-Howard-Collection.html");
             collectionPage.put("name", "Juwan Howard Private Collection");
-            collectionPage.put("description", "A massive private collection featuring 1,000+ unique cards, including 1/1 Masterpieces, PMGs, Rubies, and rare 90s basketball inserts.");
+            collectionPage.put("description", "A private collection featuring " + totalCards + " unique Juwan Howard cards, including " + count1of1 + " One-of-One cards, " + countAutographs + " certified autographs, PMGs, Rubies, and rare 90s basketball inserts.");
             collectionPage.set("publisher", JsonLd.person("Mauli Maulmann", null));
             collectionPage.set("mainEntity", itemList);
 
@@ -107,7 +115,7 @@ public class FileGenerator {
                     JsonLd.LD_JSON_OPEN,
                     JsonLd.graph(JsonLd.breadcrumb(bcItems, BASE_URL + "/Juwan-Howard-Collection.html#breadcrumb"), collectionPage));
             data.put("jsonLd", jsonLd);
-            data.put("stats", computeCollectionStats(jsonCards));
+            data.put("stats", stats);
             List<Map<String, String>> seasons = new ArrayList<>();
             int cumulativeTotal = 0;
 
@@ -204,7 +212,7 @@ public class FileGenerator {
 
     // --- 3. STATISCHE SEITEN BAUEN ---
     public static void buildStaticPages() {
-        StaticPageGenerator.buildStaticPages(getCachedCards(), timestampTracker, pathOutput);
+        StaticPageGenerator.buildStaticPages(getCachedCards(), timestampTracker, pathSource, pathOutput);
     }
 
     // --- 4. RAINBOWS & BINDER DELEGATION ---

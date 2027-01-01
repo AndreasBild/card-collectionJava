@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Locale;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -134,5 +135,46 @@ class HtmlSnapshotTest {
         assertNotNull(flipContainer, "Card detail page must contain .flip-container");
         assertNotNull(flipContainer.selectFirst(".flip-face-front"), "Flip container must have front face");
         assertNotNull(flipContainer.selectFirst(".flip-face-back"), "Flip container must have back face");
+    }
+
+    @Test
+    @DisplayName("Golden Master: Home page, overviews, and static manifests must use exact counts with no vague phrasing")
+    void testExactCollectionCountsWithoutVaguePhrasing() throws Exception {
+        String exactCount = String.format(Locale.US, "%,d", FileGenerator.getCachedCards().size());
+        List<String> forbiddenPhrases = List.of(
+                "over a thousand",
+                "1,000+",
+                "over 1,000",
+                "around 1,000",
+                "around a thousand"
+        );
+
+        List<Path> filesToCheck = List.of(
+                OUTPUT_DIR.resolve("index.html"),
+                OUTPUT_DIR.resolve("Juwan-Howard-Collection.html"),
+                OUTPUT_DIR.resolve("sitemap.html"),
+                Paths.get("src/main/resources/pwa/manifest.json"),
+                Paths.get("src/main/resources/opensearch.xml")
+        );
+
+        for (Path path : filesToCheck) {
+            assertTrue(Files.exists(path), path + " must exist");
+            String content = Files.readString(path);
+            String lower = content.toLowerCase(Locale.ROOT);
+            for (String phrase : forbiddenPhrases) {
+                assertFalse(lower.contains(phrase), path + " must not contain vague phrase: " + phrase);
+            }
+        }
+
+        List<Path> exactCountFiles = List.of(
+                OUTPUT_DIR.resolve("index.html"),
+                OUTPUT_DIR.resolve("Juwan-Howard-Collection.html"),
+                Paths.get("src/main/resources/pwa/manifest.json"),
+                Paths.get("src/main/resources/opensearch.xml")
+        );
+        for (Path path : exactCountFiles) {
+            String content = Files.readString(path);
+            assertTrue(content.contains(exactCount), path + " must include exact deduplicated count " + exactCount);
+        }
     }
 }
