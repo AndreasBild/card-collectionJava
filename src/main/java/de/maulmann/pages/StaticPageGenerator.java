@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.regex.Pattern;
@@ -43,14 +44,90 @@ public class StaticPageGenerator {
     private static final ObjectMapper MAPPER = new ObjectMapper();
     private static final Pattern PATTERN_SCRIPT_LDJSON = Pattern.compile("(?s)<script type=\"application/ld\\+json\">.*?</script>");
 
+    public static Map<String, Object> buildHomeStats(List<CardJson> allCards, String pathSource) {
+        List<CardJson> safeCards = allCards != null ? allCards : List.of();
+        Map<String, Object> baseStats = CardStatsService.computeCollectionStats(safeCards);
+        Map<String, Object> homeStats = new HashMap<>(baseStats);
+
+        int rawTotalCards = safeCards.size();
+        String totalCards = String.format(Locale.US, "%,d", rawTotalCards);
+        int seasonCount = (int) safeCards.stream()
+                .map(CardJson::season)
+                .filter(s -> s != null && !s.isBlank())
+                .distinct()
+                .count();
+        int count1of1 = baseStats.get("count1of1") instanceof Number n ? n.intValue() : 0;
+        int countTrueMasterpieces = (int) safeCards.stream()
+                .filter(CardStatsService::isOneOfOneMasterpiece)
+                .count();
+        int countPlatesAndProofs = Math.max(0, count1of1 - countTrueMasterpieces);
+        int countPmg = (int) safeCards.stream()
+                .filter(c -> {
+                    String variant = c.variant() != null ? c.variant().toLowerCase(Locale.ROOT) : "";
+                    String theme = c.theme() != null ? c.theme().toLowerCase(Locale.ROOT) : "";
+                    return variant.contains("precious metal gems") || theme.contains("precious metal gems") || variant.contains("pmg");
+                })
+                .count();
+
+        int baseballCount = countJsonCards(pathSource, "baseball.json");
+        int flawlessCount = countJsonCards(pathSource, "flawless.json");
+        int paniniCount = countJsonCards(pathSource, "panini.json");
+        int wantlistCount = countJsonCards(pathSource, "wantlist.json");
+        int rawTotalArchiveCards = rawTotalCards + baseballCount + flawlessCount + paniniCount + wantlistCount;
+
+        homeStats.put("rawTotalCards", rawTotalCards);
+        homeStats.put("totalCards", totalCards);
+        homeStats.put("seasonCount", seasonCount);
+        homeStats.put("count1of1", count1of1);
+        homeStats.put("countTrueMasterpieces", countTrueMasterpieces);
+        homeStats.put("countPlatesAndProofs", countPlatesAndProofs);
+        homeStats.put("countPmg", countPmg);
+        homeStats.put("baseballCount", baseballCount);
+        homeStats.put("flawlessCount", flawlessCount);
+        homeStats.put("paniniCount", paniniCount);
+        homeStats.put("wantlistCount", wantlistCount);
+        homeStats.put("rawTotalArchiveCards", rawTotalArchiveCards);
+        homeStats.put("totalArchiveCards", String.format(Locale.US, "%,d", rawTotalArchiveCards));
+        return homeStats;
+    }
+
+    private static int countJsonCards(String pathSource, String fileName) {
+        if (pathSource == null || pathSource.isBlank()) {
+            return 0;
+        }
+        Path jsonPath = Paths.get(pathSource, "json", fileName);
+        if (!Files.exists(jsonPath)) {
+            return 0;
+        }
+        return CardDataLoader.loadCardsFromJson(jsonPath.toString()).size();
+    }
+
     public static void buildStaticPages(List<CardJson> allCards, TimestampTracker timestampTracker, String pathOutput) {
+        buildStaticPages(allCards, timestampTracker, FileGenerator.pathSource, pathOutput);
+    }
+
+    public static void buildStaticPages(List<CardJson> allCards, TimestampTracker timestampTracker, String pathSource, String pathOutput) {
         try {
             log.info("Building index.html & error.html...");
 
+            Map<String, Object> homeStats = buildHomeStats(allCards, pathSource);
+            String totalCards = String.valueOf(homeStats.get("totalCards"));
+            int seasonCount = ((Number) homeStats.get("seasonCount")).intValue();
+            int count1of1 = ((Number) homeStats.get("count1of1")).intValue();
+            int countAutographs = ((Number) homeStats.get("countAutographs")).intValue();
+            int countPatches = ((Number) homeStats.get("countPatches")).intValue();
+            int countPmg = ((Number) homeStats.get("countPmg")).intValue();
+
+            String indexDescription = "Welcome to the ultimate Juwan Howard Private Collection. A Super Collector showcase featuring "
+                    + totalCards + " unique cards across " + seasonCount + " seasons, including "
+                    + count1of1 + " One-of-One cards, " + countAutographs + " autographs, "
+                    + countPmg + " PMGs, Rubies, and rare 90s basketball inserts.";
+
             Map<String, Object> indexData = SharedTemplates.createBaseData(
                     "Juwan Howard Super Collector | Private Collection",
-                    "Welcome to the ultimate Juwan Howard Private Collection. A Super Collector showcase featuring 1,000+ unique cards, including 1/1 Masterpieces, PMGs, Rubies, and rare 90s basketball inserts.",
+                    indexDescription,
                     "index.html", "index", "");
+            indexData.put("homeStats", homeStats);
 
             String indexHeroPreload = "<link rel=\"preload\" as=\"image\" type=\"image/avif\" " +
                     "href=\"images/1997-98/Juwan-Howard-Washington-Bullets-1997-98-Fleer-Fleer-Metal-Universe-Base-Set-Precious-Metal-Gems-Red-33-PMG-sn47-front-200w.avif\" " +
@@ -63,7 +140,7 @@ public class StaticPageGenerator {
 
             indexData.put("headHtml", SharedTemplates.getHead(
                     "Juwan Howard Super Collector | Private Collection",
-                    "Welcome to the ultimate Juwan Howard Private Collection. A Super Collector showcase featuring 1,000+ unique cards, including 1/1 Masterpieces, PMGs, Rubies, and rare 90s basketball inserts.",
+                    indexDescription,
                     "", "index.html", FileGenerator.DEFAULT_IMAGE, indexHeroPreload));
 
             List<Map<String, String>> indexBreadcrumbItems = new ArrayList<>();
@@ -77,7 +154,7 @@ public class StaticPageGenerator {
             website.put("@type", "WebSite");
             website.put("name", "Maulmann Trading Cards");
             website.put("url", BASE_URL);
-            website.put("description", "Private collection of the Juwan Howard Super Collector");
+            website.put("description", "Private collection of the Juwan Howard Super Collector featuring " + totalCards + " unique Juwan Howard cards across " + seasonCount + " seasons.");
             ObjectNode searchAction = website.putObject("potentialAction");
             searchAction.put("@type", "SearchAction");
             ObjectNode searchTarget = searchAction.putObject("target");
@@ -99,7 +176,7 @@ public class StaticPageGenerator {
             ObjectNode indexCollection = JsonLd.object();
             indexCollection.put("@type", "CollectionPage");
             indexCollection.put("name", "Juwan Howard Masterpiece Collection");
-            indexCollection.put("description", "A massive private collection of rare Juwan Howard basketball cards.");
+            indexCollection.put("description", "A private collection of " + totalCards + " unique Juwan Howard basketball cards across " + seasonCount + " seasons, including " + count1of1 + " One-of-One cards, " + countAutographs + " certified autographs, and " + countPatches + " game-used patches.");
 
             String indexJsonLd = JsonLd.scriptBlock(
                     JsonLd.LD_JSON_OPEN,

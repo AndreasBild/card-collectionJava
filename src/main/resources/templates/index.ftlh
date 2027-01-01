@@ -723,31 +723,28 @@ ${topNavHtml?no_esc}
         <div class="seo-box">
             <h2>Juwan Howard Super Collector | Private Collection</h2>
             <p>Welcome to Maulmann Trading Cards, the ultimate digital archive for the Juwan Howard Super Collector.
-                This
-                exclusive Private Collection features over a thousand unique Juwan Howard cards, showcasing his historic
+                This exclusive Private Collection features <strong>${(homeStats.totalCards)!"0"} unique Juwan Howard cards</strong>
+                across <strong>${(homeStats.seasonCount)!0} seasons</strong>, including
+                <strong>${(homeStats.countAutographs)!0} certified autographs</strong>,
+                <strong>${(homeStats.countPatches)!0} game-used patches</strong>, and
+                <strong>${(homeStats.countRookies)!0} rookie cards</strong>, showcasing his historic
                 career from Michigan's Fab Five to his NBA championships with the Miami Heat.</p>
             <p>As a dedicated Super Collector, we specialize in high-end hobby grails, including:</p>
             <ul>
-                <li><strong>1/1 Masterpieces:</strong> Unique One-of-One cards, Printing Plates, and Superfractor
-                    autographs.
-                </li>
-                <li><strong>Precious Metal Gems (PMG):</strong> Iconic SkyBox Metal Universe PMG Red and the holy grail
-                    Green parallels.
-                </li>
-                <li><strong>Rare 90s Inserts:</strong> SkyBox Premium Star Rubies, Flair Showcase Legacy Collection, and
-                    E-X Credentials.
-                </li>
+                <li><strong>1/1 Masterpieces (${(homeStats.count1of1)!0} Cards):</strong> ${(homeStats.countTrueMasterpieces)!0} true One-of-One cards (Superfractors, Platinum, Gold Vinyl, Nebula) and ${(homeStats.countPlatesAndProofs)!0} Printing Plates &amp; Proofs.</li>
+                <li><strong>Precious Metal Gems (${(homeStats.countPmg)!0} PMGs):</strong> Iconic SkyBox Metal Universe parallels including 1997-98 PMG Red (/100), the holy grail 1997-98 PMG Green (first 10/100), 1997-98 Championship (/50), and 1998-99 PMG (/50).</li>
+                <li><strong>Rare 90s Inserts &amp; Low-Numbered Parallels:</strong> ${(homeStats.countUltraSp)!0} Ultra Short Prints (/10 or less) and ${(homeStats.countSerialized)!0} serial-numbered cards (/100 or less), including SkyBox Premium Star Rubies, Flair Showcase Legacy Collection, and E-X Credentials.</li>
             </ul>
             <p><strong>Specialized Galleries:</strong> Curated subsets like:</p>
             <ul>
                 <li><a href="Baseball.html" title="2005 Upper Deck Ultimate Signature Edition" class="plain">2005 Upper
-                        Deck Ultimate Signature Edition "Immortal Inscriptions"</a></li>
+                        Deck Ultimate Signature Edition "Immortal Inscriptions"</a> (${(homeStats.baseballCount)!0} cards)</li>
                 <li><a href="Flawless.html" title="2008 Upper Deck Exquisite Basketball Flawless Autographs"
-                       class="plain">2008 Upper Deck Exquisite Basketball Flawless Autographs</a></li>
+                       class="plain">2008 Upper Deck Exquisite Basketball Flawless Autographs</a> (${(homeStats.flawlessCount)!0} cards)</li>
                 <li><a href="Panini.html" title="2012-13 Panini Flawless Basketball Autographs" class="plain">2012-13
-                        Panini Flawless Basketball Autographs</a></li>
+                        Panini Flawless Basketball Autographs</a> (${(homeStats.paniniCount)!0} cards)</li>
             </ul>
-            <p>Explore our <a href="Wantlist.html" title="Juwan Howard Card Wantlist" class="plain">Wantlist</a> to see
+            <p>Explore our <a href="Wantlist.html" title="Juwan Howard Card Wantlist" class="plain">Wantlist</a> (${(homeStats.wantlistCount)!0} cards) to see
                 the rare 1/1s and PMGs we are still hunting for.</p>
         </div>
         <div class="ai-summary archive-box">

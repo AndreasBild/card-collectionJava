@@ -126,6 +126,7 @@ flowchart TD
 ├── .agents/
 │   ├── hooks.json                    # SessionStart + PreToolUse deterministic guards
 │   ├── rules/
+│   │   ├── exact-collection-counts.md # Glob-triggered exact card count rule
 │   │   └── url-stability.md          # Glob-triggered SEO URL stability invariant
 │   ├── scripts/
 │   │   ├── session-start.sh          # Injects live git branch & dirty-file summary

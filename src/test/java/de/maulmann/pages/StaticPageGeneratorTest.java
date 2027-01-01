@@ -6,12 +6,15 @@ import static org.junit.jupiter.api.Assertions.*;
 import de.maulmann.core.TimestampTracker;
 import de.maulmann.model.CardJson;
 import de.maulmann.model.CardStatsService;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 @DisplayName("StaticPageGenerator Tests")
 class StaticPageGeneratorTest {
@@ -159,5 +162,73 @@ class StaticPageGeneratorTest {
                         coll + ".html should label Sport column as Basketball");
             }
         }
+    }
+
+    @Test
+    @DisplayName("buildHomeStats should compute exact deduplicated main and secondary collection counts")
+    void testBuildHomeStatsComputesExactCounts(@TempDir Path tempDir) throws Exception {
+        Path jsonDir = Files.createDirectories(tempDir.resolve("json"));
+        Files.writeString(jsonDir.resolve("baseball.json"), "[{\"player\":\"Ken Griffey Jr.\"}]");
+        Files.writeString(jsonDir.resolve("flawless.json"), "[{\"player\":\"Michael Jordan\"},{\"player\":\"Kobe Bryant\"}]");
+        Files.writeString(jsonDir.resolve("panini.json"), "[{\"player\":\"Julius Erving\"}]");
+        Files.writeString(jsonDir.resolve("wantlist.json"), "[{\"player\":\"Juwan Howard\"},{\"player\":\"Juwan Howard\"},{\"player\":\"Juwan Howard\"}]");
+
+        CardJson masterpiece = CardJson.builder()
+                .player("Juwan Howard")
+                .season("2023-24")
+                .brand("Topps Chrome")
+                .variant("Superfractor")
+                .serialNumber("1")
+                .printRun(1)
+                .isAutograph(true)
+                .build();
+        CardJson plate = CardJson.builder()
+                .player("Juwan Howard")
+                .season("2023-24")
+                .brand("Panini")
+                .variant("Cyan Printing Plate")
+                .serialNumber("1/1")
+                .printRun(1)
+                .build();
+        CardJson pmg = CardJson.builder()
+                .player("Juwan Howard")
+                .season("1997-98")
+                .brand("Fleer Metal Universe")
+                .variant("Precious Metal Gems Red")
+                .serialNumber("47")
+                .printRun(100)
+                .isPatch(true)
+                .build();
+        CardJson rookie = CardJson.builder()
+                .player("Juwan Howard")
+                .season("1994-95")
+                .brand("Topps Finest")
+                .variant("Base")
+                .printRun(5)
+                .isRookie(true)
+                .build();
+
+        Map<String, Object> stats = StaticPageGenerator.buildHomeStats(
+                List.of(masterpiece, plate, pmg, rookie),
+                tempDir.toString());
+
+        assertEquals("4", stats.get("totalCards"));
+        assertEquals(4, stats.get("rawTotalCards"));
+        assertEquals(3, stats.get("seasonCount"));
+        assertEquals(2, stats.get("count1of1"));
+        assertEquals(1, stats.get("countTrueMasterpieces"));
+        assertEquals(1, stats.get("countPlatesAndProofs"));
+        assertEquals(1, stats.get("countPmg"));
+        assertEquals(1, stats.get("countAutographs"));
+        assertEquals(1, stats.get("countPatches"));
+        assertEquals(1, stats.get("countRookies"));
+        assertEquals(3, stats.get("countUltraSp"));
+        assertEquals(4, stats.get("countSerialized"));
+        assertEquals(1, stats.get("baseballCount"));
+        assertEquals(2, stats.get("flawlessCount"));
+        assertEquals(1, stats.get("paniniCount"));
+        assertEquals(3, stats.get("wantlistCount"));
+        assertEquals(11, stats.get("rawTotalArchiveCards"));
+        assertEquals("11", stats.get("totalArchiveCards"));
     }
 }
